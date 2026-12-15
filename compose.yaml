@@ -1,0 +1,47 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      MIDAD_PUBLIC_ORIGIN: https://${MIDAD_DOMAIN:?Set MIDAD_DOMAIN in .env}
+      MIDAD_SIGNUP_CODE: ${MIDAD_SIGNUP_CODE:?Set a private invitation code in .env}
+      MIDAD_LIBRARY_MAX_BYTES: ${MIDAD_LIBRARY_MAX_BYTES:-1073741824}
+      MIDAD_LIBRARY_MAX_BOOKS: ${MIDAD_LIBRARY_MAX_BOOKS:-100}
+    volumes:
+      - midad-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 4g
+    cpus: 2
+    stop_grace_period: 2m
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+    # No host port: only the HTTPS proxy can reach the API.
+  proxy:
+    image: caddy:2.11
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      MIDAD_DOMAIN: ${MIDAD_DOMAIN:?Set MIDAD_DOMAIN in .env}
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+volumes:
+  midad-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "riyad",
+    "pages": 278,
+    "normalizedWordMatch": true,
+    "bytes": 1014104,
+    "sha256": "ba6ad5dfbda9d7603cdc2b124b4bf32c60651b0c935f2e3724e1454864f5701e",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "muwatta",
+    "pages": 384,
+    "normalizedWordMatch": true,
+    "bytes": 1266659,
+    "sha256": "d4f07beaebc53ca4a0f55e5612f2ae293800d67dba5983ac95b31dbc4e7fea88",
+    "minimumPointSize": 15.75,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "adab",
+    "pages": 167,
+    "normalizedWordMatch": true,
+    "bytes": 592625,
+    "sha256": "a5f761db29a725e87fb27350cd74a9d882093bf1692bf089fe73e6d45c825baf",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "umdat-ahkam",
+    "pages": 68,
+    "normalizedWordMatch": true,
+    "bytes": 245480,
+    "sha256": "376ca4369da348f9a3bfaa82711a4c9c3eaab7652302cba94fc21e3d8aac8dcd",
+    "minimumPointSize": 15.75,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "bulugh",
+    "pages": 149,
+    "normalizedWordMatch": true,
+    "bytes": 487659,
+    "sha256": "94fb1b57a7d24e2f23b5e883bfb880674474f287e566c15505142b4519e9f8ba",
+    "minimumPointSize": 15.5,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "quduri",
+    "pages": 95,
+    "normalizedWordMatch": true,
+    "bytes": 352953,
+    "sha256": "6794c115de3281e0ca6ba0512b60b73d4b2a5fe313b04796b84af8072784d17a",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "umdat-fiqh",
+    "pages": 64,
+    "normalizedWordMatch": true,
+    "bytes": 254456,
+    "sha256": "45383df2d98714a17dec723d311c636d712afcb25d9d8ea3da2580915f6e5206",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "bidayat-mujtahid",
+    "pages": 660,
+    "normalizedWordMatch": true,
+    "bytes": 2399863,
+    "sha256": "8b50480e736226621b0e226f5d2389ecded430faaeada7cec6a8020c1258fac6",
+    "minimumPointSize": 15.0,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "ibn-hisham",
+    "pages": 621,
+    "normalizedWordMatch": true,
+    "bytes": 2276977,
+    "sha256": "71c9006c8c1561ec432258aebeb12694da2b0928e2674c7e9913793587f550e3",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "prophets-kathir",
+    "pages": 388,
+    "normalizedWordMatch": true,
+    "bytes": 1488087,
+    "sha256": "2a8ba5cb6ea8dd4644d239861424271f8383f360115903f180d0a7129364ffc3",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "arbain",
+    "pages": 9,
+    "normalizedWordMatch": true,
+    "bytes": 50314,
+    "sha256": "a94015f8ea97df6d96dc51af658affd246db8ca0e0af6fccf98a5c2be77b4bee",
+    "minimumPointSize": 16.0,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "tibyan",
+    "pages": 51,
+    "normalizedWordMatch": true,
+    "bytes": 208673,
+    "sha256": "1f84b91e47d9f7679323cf678fbdd2c3be2b74e8069e84e04abdcb28c7f9b0d9",
+    "minimumPointSize": 14.75,
+    "maximumPointSize": 16.0
+  },
+  {
+    "id": "bustan",
+    "pages": 41,
+    "normalizedWordMatch": true,
+    "bytes": 165136,
+    "sha256": "8c49d48989d7ed2d7ea882bf9c135a2aefe23f29c4a212fb301af3e3a1192b3f",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "shamail",
+    "pages": 54,
+    "normalizedWordMatch": true,
+    "bytes": 197066,
+    "sha256": "f3cd8bdd89785850ad796626b8155f25cf9c4662159f6c5c427aaa85ed7be9ae",
+    "minimumPointSize": 15.75,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "waraqat",
+    "pages": 4,
+    "normalizedWordMatch": true,
+    "bytes": 34390,
+    "sha256": "87c5b0528038e60e27ea0b2d8908ce449c5a186f1243edf2d731e8abcefcd9fb",
+    "minimumPointSize": 15.75,
+    "maximumPointSize": 16.0
+  },
+  {
+    "id": "tahawiyya",
+    "pages": 6,
+    "normalizedWordMatch": true,
+    "bytes": 40758,
+    "sha256": "6c6fad99cf62a3604d649ed51bee766d38259a9481ef7fd8de8993c7fe0762f6",
+    "minimumPointSize": 16.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "nukhba",
+    "pages": 5,
+    "normalizedWordMatch": true,
+    "bytes": 39160,
+    "sha256": "062f77973323cffef9a7bfe1b70142216bfda2916b59c429f7db13b78367c2a5",
+    "minimumPointSize": 15.5,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "alfiyya",
+    "pages": 25,
+    "normalizedWordMatch": true,
+    "bytes": 109815,
+    "sha256": "a369fd691cad3352b8578f24118d872b5a45aba52723a8c21a502093e35399b5",
+    "minimumPointSize": 16.0,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "akhlaq",
+    "pages": 35,
+    "normalizedWordMatch": true,
+    "bytes": 154520,
+    "sha256": "96ab6e263b69d2b6294d5030b7f692d4c76675c60ad23322fe4cc628f6f671c9",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "bidaya-hidaya",
+    "pages": 33,
+    "normalizedWordMatch": true,
+    "bytes": 146522,
+    "sha256": "f74a4e954b30d2a171c47d757384ca2736470ecde0c1a552823734d637d9e27d",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.25
+  },
+  {
+    "id": "munqidh",
+    "pages": 28,
+    "normalizedWordMatch": true,
+    "bytes": 124225,
+    "sha256": "c96432b687e70af1f6efe9e3ee8cfc375583a13cfee00f55fbc7d21ebfbb838b",
+    "minimumPointSize": 15.75,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "usul-tafsir",
+    "pages": 21,
+    "normalizedWordMatch": true,
+    "bytes": 98082,
+    "sha256": "0962b58e84301e0d1acb085da62d7ba7f8780eb932d8e0bf970e972b37791561",
+    "minimumPointSize": 15.25,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "ahl-quran",
+    "pages": 30,
+    "normalizedWordMatch": true,
+    "bytes": 124751,
+    "sha256": "974d04b7697f7866615daf08e878276205f0a804fe80ba7acc4ea1afb47cea12",
+    "minimumPointSize": 15.75,
+    "maximumPointSize": 16.5
+  },
+  {
+    "id": "adab-fatwa",
+    "pages": 19,
+    "normalizedWordMatch": true,
+    "bytes": 89831,
+    "sha256": "fa31b3d665dba8b2f999b6da9b0eaf90c9ac3ea90223051b2e815a538f1c98e6",
+    "minimumPointSize": 15.5,
+    "maximumPointSize": 16.5
+  }
+]

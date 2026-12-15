@@ -1,0 +1,416 @@
+{
+  "revision": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+  "books": [
+    {
+      "id": "riyad",
+      "pages": 278,
+      "words": 126553,
+      "pdfBytes": 1014104,
+      "pdfSha256": "ba6ad5dfbda9d7603cdc2b124b4bf32c60651b0c935f2e3724e1454864f5701e",
+      "textSha256": "44a5ab66345edb73e9ea833ebb5617089077d250cb7bc1f96b94529e3b6e0be2",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "NO_MAJOR_ISSUES",
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "muwatta",
+      "pages": 384,
+      "words": 155627,
+      "pdfBytes": 1266659,
+      "pdfSha256": "d4f07beaebc53ca4a0f55e5612f2ae293800d67dba5983ac95b31dbc4e7fea88",
+      "textSha256": "1fe325077e48c95b2d7cfc03d7e05971978eb49098ede804dcc2b8c3f1b83bcb",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PAGINATION",
+        "HTML_TAGS",
+        "CLEANED_VERSION",
+        "PRIMARY_VERSION"
+      ],
+      "excludedEditorialCharacters": 554684,
+      "unmappedSourceWords": 155627
+    },
+    {
+      "id": "adab",
+      "pages": 167,
+      "words": 79691,
+      "pdfBytes": 592625,
+      "pdfSha256": "a5f761db29a725e87fb27350cd74a9d882093bf1692bf089fe73e6d45c825baf",
+      "textSha256": "abc33ebef168857a1727afa41521edf3c4f5d97bd325a26e1d56c66e976e2174",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "umdat-ahkam",
+      "pages": 68,
+      "words": 26352,
+      "pdfBytes": 245480,
+      "pdfSha256": "376ca4369da348f9a3bfaa82711a4c9c3eaab7652302cba94fc21e3d8aac8dcd",
+      "textSha256": "617f3a3101297a430db74ed6607b8df95d4bbe12457aac95fada90066da16bb0",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "UPSTREAM_REVIEW_NOT_RECORDED"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 25688
+    },
+    {
+      "id": "bulugh",
+      "pages": 149,
+      "words": 56672,
+      "pdfBytes": 487659,
+      "pdfSha256": "94fb1b57a7d24e2f23b5e883bfb880674474f287e566c15505142b4519e9f8ba",
+      "textSha256": "b6beaeca2771d13571218ec07e10e10bff77daade69b31f332293e6a4b482942",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 55696
+    },
+    {
+      "id": "quduri",
+      "pages": 95,
+      "words": 42722,
+      "pdfBytes": 352953,
+      "pdfSha256": "6794c115de3281e0ca6ba0512b60b73d4b2a5fe313b04796b84af8072784d17a",
+      "textSha256": "b0ac9ad19c17e6a08c719b5adeb75b104f4a2620e343ed30ced9cc020829b3a7",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 189
+    },
+    {
+      "id": "umdat-fiqh",
+      "pages": 64,
+      "words": 29424,
+      "pdfBytes": 254456,
+      "pdfSha256": "45383df2d98714a17dec723d311c636d712afcb25d9d8ea3da2580915f6e5206",
+      "textSha256": "f95120decd7d62aacb2bb6e59b2506e1ebac3c9a302dd5422bfba332efac26d8",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "bidayat-mujtahid",
+      "pages": 660,
+      "words": 306426,
+      "pdfBytes": 2399863,
+      "pdfSha256": "8b50480e736226621b0e226f5d2389ecded430faaeada7cec6a8020c1258fac6",
+      "textSha256": "aa3082bc5e00b94e9e847f216d67ec82d4a38e92b304049c185a7d64ecb8f194",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "ibn-hisham",
+      "pages": 621,
+      "words": 281440,
+      "pdfBytes": 2276977,
+      "pdfSha256": "71c9006c8c1561ec432258aebeb12694da2b0928e2674c7e9913793587f550e3",
+      "textSha256": "6b89ccbdc9c6253efbfee5d560a2aeed415ab4c30e45b960dc79b924d4c538a6",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "prophets-kathir",
+      "pages": 388,
+      "words": 171272,
+      "pdfBytes": 1488087,
+      "pdfSha256": "2a8ba5cb6ea8dd4644d239861424271f8383f360115903f180d0a7129364ffc3",
+      "textSha256": "35042e0677aaf1df674534eac9453248c111f3aa4b60457d92225d0ba69c15ca",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "arbain",
+      "pages": 9,
+      "words": 3465,
+      "pdfBytes": 50314,
+      "pdfSha256": "a94015f8ea97df6d96dc51af658affd246db8ca0e0af6fccf98a5c2be77b4bee",
+      "textSha256": "a7388677a54d272aa6ff48714b3c9f90933379a9d5cd2541a6d922e05e3b5f2e",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "MISSING_PARTS",
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 2065
+    },
+    {
+      "id": "tibyan",
+      "pages": 51,
+      "words": 22614,
+      "pdfBytes": 208673,
+      "pdfSha256": "1f84b91e47d9f7679323cf678fbdd2c3be2b74e8069e84e04abdcb28c7f9b0d9",
+      "textSha256": "a9d467b0123076b079ce73d2b0352a7b052aa5306ef625ef45d6a1ca6f105625",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "bustan",
+      "pages": 41,
+      "words": 17290,
+      "pdfBytes": 165136,
+      "pdfSha256": "8c49d48989d7ed2d7ea882bf9c135a2aefe23f29c4a212fb301af3e3a1192b3f",
+      "textSha256": "6c6fab9a2f038d0cc5c6ea9492b6174649748b5f91f0d238d275f4a4c3c51fe8",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "shamail",
+      "pages": 54,
+      "words": 24417,
+      "pdfBytes": 197066,
+      "pdfSha256": "f3cd8bdd89785850ad796626b8155f25cf9c4662159f6c5c427aaa85ed7be9ae",
+      "textSha256": "bbcf9541c7d0975e51f87fd987c94138acaa35039d44002d876fe6dc1afc2e43",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "waraqat",
+      "pages": 4,
+      "words": 1659,
+      "pdfBytes": 34390,
+      "pdfSha256": "87c5b0528038e60e27ea0b2d8908ce449c5a186f1243edf2d731e8abcefcd9fb",
+      "textSha256": "ad912b27ef03e2371b2fb7b3310dc0a4a9f2b9629f0a0c3d217c6a7c2ea59bcf",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "tahawiyya",
+      "pages": 6,
+      "words": 2300,
+      "pdfBytes": 40758,
+      "pdfSha256": "6c6fad99cf62a3604d649ed51bee766d38259a9481ef7fd8de8993c7fe0762f6",
+      "textSha256": "d5aeb3757146567208313cb8994e7a79553ffb7fb36948d4c096a53cdc90aba0",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "nukhba",
+      "pages": 5,
+      "words": 2014,
+      "pdfBytes": 39160,
+      "pdfSha256": "062f77973323cffef9a7bfe1b70142216bfda2916b59c429f7db13b78367c2a5",
+      "textSha256": "b81c6ab97bde128cc5fb1fc4181f61ca6f8cf14a1dcd06ca389bf1e2f97460aa",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "alfiyya",
+      "pages": 25,
+      "words": 9907,
+      "pdfBytes": 109815,
+      "pdfSha256": "a369fd691cad3352b8578f24118d872b5a45aba52723a8c21a502093e35399b5",
+      "textSha256": "cf1b6e11e6e6a1772fec43562e702ba0f3e7ff9cb255c21d08f82f8eb9bf80e2",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "akhlaq",
+      "pages": 35,
+      "words": 15821,
+      "pdfBytes": 154520,
+      "pdfSha256": "96ab6e263b69d2b6294d5030b7f692d4c76675c60ad23322fe4cc628f6f671c9",
+      "textSha256": "3f9c25b305d37a45d449c2cd2bab6764f7dde3ec50765dde12f7f886bcfc6d9a",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "bidaya-hidaya",
+      "pages": 33,
+      "words": 14328,
+      "pdfBytes": 146522,
+      "pdfSha256": "f74a4e954b30d2a171c47d757384ca2736470ecde0c1a552823734d637d9e27d",
+      "textSha256": "37e382b6bc12c0a47c89919020f11d92ca9d089d831b28c8c825709284f78263",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "munqidh",
+      "pages": 28,
+      "words": 11083,
+      "pdfBytes": 124225,
+      "pdfSha256": "c96432b687e70af1f6efe9e3ee8cfc375583a13cfee00f55fbc7d21ebfbb838b",
+      "textSha256": "f4b86dd17a5ed4d8ff024dffc054766abfab29148dcc7d3f0616666858150951",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "usul-tafsir",
+      "pages": 21,
+      "words": 8942,
+      "pdfBytes": 98082,
+      "pdfSha256": "0962b58e84301e0d1acb085da62d7ba7f8780eb932d8e0bf970e972b37791561",
+      "textSha256": "5977c03f3d223b6d79178cd97d543a6211278c08f176ff4680264314cdf39adf",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "ahl-quran",
+      "pages": 30,
+      "words": 12640,
+      "pdfBytes": 124751,
+      "pdfSha256": "974d04b7697f7866615daf08e878276205f0a804fe80ba7acc4ea1afb47cea12",
+      "textSha256": "3f565cc71bbace907ec735af3f09a6344a500b689c87e9e3583f0cee0eb09d07",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 8111
+    },
+    {
+      "id": "adab-fatwa",
+      "pages": 19,
+      "words": 8124,
+      "pdfBytes": 89831,
+      "pdfSha256": "fa31b3d665dba8b2f999b6da9b0eaf90c9ac3ea90223051b2e815a538f1c98e6",
+      "textSha256": "992ccec6dca3b2d50095f21aa5a0104bb635a4d2e7eba33fc9febef96a57f6bf",
+      "parser": "PDFium bounded page text",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    }
+  ]
+}

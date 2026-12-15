@@ -1,0 +1,1650 @@
+{
+  "checkedAt": "2026-10-22",
+  "works": [
+    {
+      "id": "nawawi40",
+      "title": "الأربعون النووية",
+      "author": "الإمام النووي",
+      "category": "حديث",
+      "kind": "متن",
+      "coverage": "متن الأربعين — إصدار دار السلام، 32 صفحة",
+      "editions": [
+        "islamhouse-5271"
+      ],
+      "items": [
+        {
+          "id": "islamhouse-5271",
+          "title": "الأربعون النووية",
+          "arabic": "الأربعون النووية",
+          "author": "الإمام النووي",
+          "provider": "IslamHouse · دار السلام",
+          "category": "حديث",
+          "source": "https://islamhouse.com/ar/books/5271/",
+          "rights": "Free PDF download offered by IslamHouse for reading. Publisher rights remain with their owners; no public-domain or redistribution license is asserted.",
+          "rightsType": "publisher-free-download",
+          "pages": 32,
+          "year": "طبعة دار السلام كما يعرضها المصدر",
+          "publisher": "دار السلام",
+          "subjects": [
+            "حديث",
+            "الأربعون النووية"
+          ],
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://d1.islamhouse.com/data/ar/ih_books/parts/Forty_Nawawi_Hadith/ar_Forty_Nawawi_Hadith_Dar_Alsalam.pdf",
+              "bytes": 597094,
+              "label": "Source PDF",
+              "importable": true
+            }
+          ],
+          "quality": "lo",
+          "download": "https://d1.islamhouse.com/data/ar/ih_books/parts/Forty_Nawawi_Hadith/ar_Forty_Nawawi_Hadith_Dar_Alsalam.pdf",
+          "workId": "nawawi40",
+          "workTitle": "الأربعون النووية",
+          "coverage": "متن الأربعين — إصدار دار السلام، 32 صفحة",
+          "kind": "متن",
+          "cover": "./assets/core/islamhouse-5271.jpg",
+          "prepared": true,
+          "storedBytes": 597077,
+          "storedHash": "69a3387080e8bfd9b74b29e9921334b40c3357a9379aea2600c0e6aaa4978e00"
+        }
+      ]
+    },
+    {
+      "id": "riyad",
+      "title": "رياض الصالحين",
+      "author": "الإمام النووي",
+      "category": "حديث",
+      "kind": "مجموعة أحاديث",
+      "coverage": "طبعة كاملة في ملف واحد، مع الاحتفاظ بتفاصيل المحقق في المصدر",
+      "editions": [
+        "aub_aco000277"
+      ],
+      "items": [
+        {
+          "id": "aub_aco000277",
+          "title": "Riyāḍ al-ṣāliḥīn min kalām sayyid al-mursalīn",
+          "author": "Nawāwī, 1233-1277, author. · ʻImārah, Muṣṭafá Muḥammad, Compiler.",
+          "provider": "American University of Beirut",
+          "subjects": [
+            "Hadith -- Early works to 1800",
+            "Islam -- Customs and practices -- Early works to 1800 -- Early works to 1800"
+          ],
+          "category": "حديث",
+          "pages": 720,
+          "year": "1375 H. = 1956 H",
+          "publisher": "Dār Iḥyāʼ al-Kutub al-ʻArabiyah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco000277/1",
+          "cover": "./assets/core/aub_aco000277.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco000277/aub_aco000277_lo.pdf",
+              "bytes": 75288391,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco000277/aub_aco000277_hi.pdf",
+              "bytes": 422079877,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "رياض الصالحين من كلام سيد المرسلين",
+          "arabicAuthor": "نووي،, 1233-1277،, author · عمارة، مصطفى محمد،, معد.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/aub_aco000277/aub_aco000277_lo.pdf",
+          "workId": "riyad",
+          "workTitle": "رياض الصالحين",
+          "coverage": "طبعة كاملة في ملف واحد، مع الاحتفاظ بتفاصيل المحقق في المصدر",
+          "kind": "مجموعة أحاديث",
+          "prepared": true,
+          "storedBytes": 75288391,
+          "storedHash": "e97f2f17794072acfd92b3ad19cd58c34116239efe1a7835bb0450b4d073ba3c"
+        }
+      ]
+    },
+    {
+      "id": "bukhari",
+      "title": "صحيح البخاري",
+      "author": "الإمام محمد بن إسماعيل البخاري",
+      "category": "حديث",
+      "kind": "مجموعة أحاديث",
+      "coverage": "ملف الكتاب المعروض للتنزيل لدى IslamHouse — ليس مختصراً أو شرحاً بديلاً",
+      "editions": [
+        "islamhouse-72992"
+      ],
+      "items": [
+        {
+          "id": "islamhouse-72992",
+          "title": "صحيح البخاري",
+          "arabic": "صحيح البخاري",
+          "author": "محمد بن إسماعيل البخاري",
+          "provider": "IslamHouse · وزارة الشؤون الإسلامية / دار السلام بحسب صفحة المصدر",
+          "category": "حديث",
+          "source": "https://islamhouse.com/ar/books/72992",
+          "rights": "Free PDF download offered by IslamHouse for reading. Publisher rights remain with their owners; no public-domain or redistribution license is asserted.",
+          "rightsType": "publisher-free-download",
+          "pages": 1672,
+          "year": "تراجع صفحة العنوان في النسخة الأصلية",
+          "publisher": "بيانات الإصدار في الملف الأصلي",
+          "subjects": [
+            "حديث",
+            "صحيح البخاري"
+          ],
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Sahih_AlBukhari.pdf",
+              "bytes": 39049497,
+              "label": "Source PDF",
+              "importable": true
+            }
+          ],
+          "quality": "lo",
+          "download": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Sahih_AlBukhari.pdf",
+          "workId": "bukhari",
+          "workTitle": "صحيح البخاري",
+          "coverage": "ملف الكتاب المعروض للتنزيل لدى IslamHouse — ليس مختصراً أو شرحاً بديلاً",
+          "kind": "مجموعة أحاديث",
+          "cover": "./assets/core/islamhouse-72992.jpg",
+          "prepared": true,
+          "storedBytes": 39049497,
+          "storedHash": "41e26930317d941b575c6ba10f92869e2084f27952af3e85e86fdd006fbc03db"
+        }
+      ]
+    },
+    {
+      "id": "muslim",
+      "title": "صحيح مسلم",
+      "author": "الإمام مسلم بن الحجاج",
+      "category": "حديث",
+      "kind": "مجموعة أحاديث",
+      "coverage": "المجلدان الأول والثاني من الطبعة المفهرسة",
+      "editions": [
+        "columbia_aco003751",
+        "columbia_aco003752"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco003751",
+          "title": "Ṣaḥīḥ Muslim",
+          "author": "Muslim ibn al-Ḥajjāj al-Qushayrī, approximately 821-875",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islam -- Traditions"
+          ],
+          "category": "حديث",
+          "pages": 680,
+          "year": "1349 A.H.[1931 A.D.]",
+          "publisher": "ʻIsá al-Bābī al-Ḥalabī",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003751/1",
+          "cover": "./assets/core/columbia_aco003751.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003751/columbia_aco003751_lo.pdf",
+              "bytes": 96634429,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003751/columbia_aco003751_hi.pdf",
+              "bytes": 432338019,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "صحيح مسلم v.1",
+          "arabicAuthor": "مسلم بن الحجاج القشيري،, approximately 821-875",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco003751/columbia_aco003751_lo.pdf",
+          "workId": "muslim",
+          "workTitle": "صحيح مسلم",
+          "coverage": "المجلدان الأول والثاني من الطبعة المفهرسة",
+          "kind": "مجموعة أحاديث",
+          "prepared": true,
+          "storedBytes": 96634429,
+          "storedHash": "f6aeb641237f0ec3afd89742394345c5d9a2b31cc607f7c6f4a4d9c1e25ddd3d"
+        },
+        {
+          "id": "columbia_aco003752",
+          "title": "Ṣaḥīḥ Muslim",
+          "author": "Muslim ibn al-Ḥajjāj al-Qushayrī, approximately 821-875",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islam -- Traditions"
+          ],
+          "category": "حديث",
+          "pages": 584,
+          "year": "1349 A.H.[1931 A.D.]",
+          "publisher": "ʻIsá al-Bābī al-Ḥalabī",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003752/1",
+          "cover": "./assets/core/columbia_aco003752.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003752/columbia_aco003752_lo.pdf",
+              "bytes": 78791693,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003752/columbia_aco003752_hi.pdf",
+              "bytes": 352049329,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "صحيح مسلم v.2",
+          "arabicAuthor": "مسلم بن الحجاج القشيري،, approximately 821-875",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco003752/columbia_aco003752_lo.pdf",
+          "workId": "muslim",
+          "workTitle": "صحيح مسلم",
+          "coverage": "المجلدان الأول والثاني من الطبعة المفهرسة",
+          "kind": "مجموعة أحاديث",
+          "prepared": true,
+          "storedBytes": 78791693,
+          "storedHash": "ab9f8e284b6838f1f65c992ebfa8584b6ff7848c809b3f998a2fdc9715e2bd5e"
+        }
+      ]
+    },
+    {
+      "id": "muwatta",
+      "title": "الموطأ",
+      "author": "الإمام مالك بن أنس",
+      "category": "حديث",
+      "kind": "حديث وفقه",
+      "coverage": "طبعة تاريخية في ملف واحد؛ تراجع الرواية وبيانات الطبعة في المصدر",
+      "editions": [
+        "columbia_aco000415"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco000415",
+          "title": "Hādhā Muwaṭṭaʼ imām al-aʼimmah Imām Dār al-Hijrah wa-al- ʻālim bi-al-sunnah al-Imām Mālik ibn Anas ibn Mālik ibn Abī ʻĀmir",
+          "author": "Mālik ibn Anas, -795",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law"
+          ],
+          "category": "حديث",
+          "pages": 440,
+          "year": "1320 [1902]",
+          "publisher": "Muṣṭafá Afandī Fahmī wa-Sharīkīhi",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco000415/1",
+          "cover": "./assets/core/columbia_aco000415.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000415/columbia_aco000415_lo.pdf",
+              "bytes": 68453594,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000415/columbia_aco000415_hi.pdf",
+              "bytes": 419615840,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "هاذا موطأ امام الائمة امام دار الهجرة والعالم بالسنة الامام مالك بن انس بن مالك بن ابي عامر.",
+          "arabicAuthor": "مالن بن انس،, -795",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco000415/columbia_aco000415_lo.pdf",
+          "workId": "muwatta",
+          "workTitle": "الموطأ",
+          "coverage": "طبعة تاريخية في ملف واحد؛ تراجع الرواية وبيانات الطبعة في المصدر",
+          "kind": "حديث وفقه",
+          "prepared": true,
+          "storedBytes": 68453594,
+          "storedHash": "189c2de0a7a1891064da877307973e643125858f71040578683d243d562abb62"
+        }
+      ]
+    },
+    {
+      "id": "bulugh",
+      "title": "بلوغ المرام من أدلة الأحكام",
+      "author": "ابن حجر العسقلاني",
+      "category": "حديث",
+      "kind": "أحاديث الأحكام",
+      "coverage": "متن في ملف واحد",
+      "editions": [
+        "columbia_aco000354"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco000354",
+          "title": "Bulūgh al-marām min adillat al-aḥkām",
+          "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islam -- Coutumes et pratiques",
+            "Islam -- Traditions"
+          ],
+          "category": "حديث",
+          "pages": 208,
+          "year": "1932",
+          "publisher": "",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco000354/1",
+          "cover": "./assets/core/columbia_aco000354.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000354/columbia_aco000354_lo.pdf",
+              "bytes": 22320651,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000354/columbia_aco000354_hi.pdf",
+              "bytes": 161153308,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "بلوغ المرام من أدلة الأحكام",
+          "arabicAuthor": "إبن حجر العسقلاني، أحمد بن علي،, 1372-1449",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco000354/columbia_aco000354_lo.pdf",
+          "workId": "bulugh",
+          "workTitle": "بلوغ المرام من أدلة الأحكام",
+          "coverage": "متن في ملف واحد",
+          "kind": "أحاديث الأحكام",
+          "prepared": true,
+          "storedBytes": 22320651,
+          "storedHash": "5e971e50e46466d03954dc09277f4aae048b4d97cd13067c95bbb583cc2eb00a"
+        }
+      ]
+    },
+    {
+      "id": "umdat-ahkam",
+      "title": "عمدة الأحكام",
+      "author": "عبد الغني المقدسي",
+      "category": "حديث",
+      "kind": "أحاديث الأحكام",
+      "coverage": "المتن، وليس شرح إحكام الأحكام",
+      "editions": [
+        "columbia_aco000697"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco000697",
+          "title": "Matn ʻUmdat al-aḥkām min kalām khayr al-anām ʻalayhi al-ṣalāh wa-al-salām",
+          "author": "Jammāʻīlī, ʻAbd al-Ghanī ibn ʻAbd al-Wāḥid, 1146-1203",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law -- Popular works",
+            "Islamic law"
+          ],
+          "category": "حديث",
+          "pages": 140,
+          "year": "[1380, 1960/61]",
+          "publisher": "Maktabat al-Maʻārif",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco000697/1",
+          "cover": "./assets/core/columbia_aco000697.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000697/columbia_aco000697_lo.pdf",
+              "bytes": 11267330,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000697/columbia_aco000697_hi.pdf",
+              "bytes": 82451850,
+              "label": "High resolution",
+              "importable": true
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "متن عمدة الاحكام من كلام خير الانام عليه الصلاه والسلام /",
+          "arabicAuthor": "جماعيلي، عبد الغني بن عبد الواحد،, 1146-1203",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco000697/columbia_aco000697_lo.pdf",
+          "workId": "umdat-ahkam",
+          "workTitle": "عمدة الأحكام",
+          "coverage": "المتن، وليس شرح إحكام الأحكام",
+          "kind": "أحاديث الأحكام",
+          "prepared": true,
+          "storedBytes": 11267330,
+          "storedHash": "b5e04dd71c26930102147b97203825707ecec4dacba7902cf9d8dbe9c1f8b8eb"
+        }
+      ]
+    },
+    {
+      "id": "adab",
+      "title": "الأدب المفرد",
+      "author": "الإمام البخاري",
+      "category": "حديث",
+      "kind": "الآداب والأخلاق",
+      "coverage": "طبعة مفهرسة في ملف واحد؛ أحاديثه ليست كلها على شرط الصحيح",
+      "editions": [
+        "aub_aco000984"
+      ],
+      "items": [
+        {
+          "id": "aub_aco000984",
+          "title": "al- Adab al-mufrad",
+          "author": "Bukhārī, Muḥammad ibn Ismāʻīl, 810-870, author. · ʻAbd al-Bāqī, Muḥammad Fuʼād, compiler.",
+          "provider": "American University of Beirut",
+          "subjects": [
+            "Hadith -- Texts -- Early works to 1800",
+            "Religious life -- Islam -- Early works to 1800",
+            "Islamic ethics -- Early works to 1800"
+          ],
+          "category": "حديث",
+          "pages": 360,
+          "year": "1375 [H.], [1955? M.]",
+          "publisher": "Quṣayy Muḥibb al-Dīn al-Khatīb",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco000984/1",
+          "cover": "./assets/core/aub_aco000984.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco000984/aub_aco000984_lo.pdf",
+              "bytes": 37190166,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco000984/aub_aco000984_hi.pdf",
+              "bytes": 194347861,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "الأدب المفرد /‪‪‪‪‪‪‪",
+          "arabicAuthor": "البخاري، محمد بن إسماعيل،‪‪‪‪‪‪‪, 810-870،, مؤلف.‪‪‪‪‪‪‪ · عبد الباقي، محمد فؤاد،‪‪‪‪‪‪‪, معد.‪‪‪‪‪‪‪",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/aub_aco000984/aub_aco000984_lo.pdf",
+          "workId": "adab",
+          "workTitle": "الأدب المفرد",
+          "coverage": "طبعة مفهرسة في ملف واحد؛ أحاديثه ليست كلها على شرط الصحيح",
+          "kind": "الآداب والأخلاق",
+          "prepared": true,
+          "storedBytes": 37190166,
+          "storedHash": "70d0e80cf00386bd0d7c3392363e6332ad2e73fcf4010b822b239696db25aabe"
+        }
+      ]
+    },
+    {
+      "id": "four-madhhabs",
+      "title": "الفقه على المذاهب الأربعة",
+      "author": "عبد الرحمن الجزيري",
+      "category": "فقه",
+      "kind": "فقه مقارن",
+      "coverage": "المتاح من هذه الطبعة: المجلدات 1–3. لا يمثل ذلك ادعاء اكتمال الطبعات ذات خمسة أجزاء",
+      "complete": false,
+      "editions": [
+        "columbia_aco003601",
+        "columbia_aco003602",
+        "columbia_aco003603"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco003601",
+          "title": "Kitāb al-fiqh ʻalā al-madhāhib al-arbaʻah",
+          "author": "Jazīrī, ʻAbd al-Raḥmān.",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law"
+          ],
+          "category": "فقه",
+          "pages": 728,
+          "year": "1347-1954 A.H. 1928-1935",
+          "publisher": "Maṭbaʻat Dār al-Kutub al-Miṣrīyah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003601/1",
+          "cover": "./assets/core/columbia_aco003601.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003601/columbia_aco003601_lo.pdf",
+              "bytes": 76159296,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003601/columbia_aco003601_hi.pdf",
+              "bytes": 317382637,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "‏كتاب الفقه على المذاهب الأربعة /‏ v.1",
+          "arabicAuthor": "جزائري، عبد الرحمن.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco003601/columbia_aco003601_lo.pdf",
+          "workId": "four-madhhabs",
+          "workTitle": "الفقه على المذاهب الأربعة",
+          "coverage": "المتاح من هذه الطبعة: المجلدات 1–3. لا يمثل ذلك ادعاء اكتمال الطبعات ذات خمسة أجزاء",
+          "kind": "فقه مقارن",
+          "prepared": true,
+          "storedBytes": 76159296,
+          "storedHash": "af5aec1461a184a058d83cbfc36bba50dc3080c5eead78bde37ee122e5f7778d"
+        },
+        {
+          "id": "columbia_aco003602",
+          "title": "Kitāb al-fiqh ʻalā al-madhāhib al-arbaʻah",
+          "author": "Jazīrī, ʻAbd al-Raḥmān.",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law"
+          ],
+          "category": "فقه",
+          "pages": 508,
+          "year": "1347-1954 A.H. 1928-1935",
+          "publisher": "Maṭbaʻat Dār al-Kutub al-Miṣrīyah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003602/1",
+          "cover": "./assets/core/columbia_aco003602.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003602/columbia_aco003602_lo.pdf",
+              "bytes": 52410019,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003602/columbia_aco003602_hi.pdf",
+              "bytes": 206646065,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "‏كتاب الفقه على المذاهب الأربعة /‏ v.2",
+          "arabicAuthor": "جزائري، عبد الرحمن.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco003602/columbia_aco003602_lo.pdf",
+          "workId": "four-madhhabs",
+          "workTitle": "الفقه على المذاهب الأربعة",
+          "coverage": "المتاح من هذه الطبعة: المجلدات 1–3. لا يمثل ذلك ادعاء اكتمال الطبعات ذات خمسة أجزاء",
+          "kind": "فقه مقارن",
+          "prepared": true,
+          "storedBytes": 52410019,
+          "storedHash": "a0182f1caae77c04e3ac6eeecc3b027f0ea8dbeeeae24657abbd7be56d5e2309"
+        },
+        {
+          "id": "columbia_aco003603",
+          "title": "Kitāb al-fiqh ʻalā al-madhāhib al-arbaʻah",
+          "author": "Jazīrī, ʻAbd al-Raḥmān.",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law"
+          ],
+          "category": "فقه",
+          "pages": 504,
+          "year": "1347-1954 A.H. 1928-1935",
+          "publisher": "Maṭbaʻat Dār al-Kutub al-Miṣrīyah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003603/1",
+          "cover": "./assets/core/columbia_aco003603.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003603/columbia_aco003603_lo.pdf",
+              "bytes": 50966615,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003603/columbia_aco003603_hi.pdf",
+              "bytes": 220726370,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "‏كتاب الفقه على المذاهب الأربعة /‏ v.3",
+          "arabicAuthor": "جزائري، عبد الرحمن.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco003603/columbia_aco003603_lo.pdf",
+          "workId": "four-madhhabs",
+          "workTitle": "الفقه على المذاهب الأربعة",
+          "coverage": "المتاح من هذه الطبعة: المجلدات 1–3. لا يمثل ذلك ادعاء اكتمال الطبعات ذات خمسة أجزاء",
+          "kind": "فقه مقارن",
+          "prepared": true,
+          "storedBytes": 50966615,
+          "storedHash": "dbc0df51b9c0699292c9e2ab3df8e19062cb632e0e2f8618166d3cd0271aeca2"
+        }
+      ]
+    },
+    {
+      "id": "bidayat-mujtahid",
+      "title": "بداية المجتهد ونهاية المقتصد",
+      "author": "ابن رشد",
+      "category": "فقه",
+      "kind": "فقه مقارن",
+      "coverage": "جزآن في مجلد مصور واحد بحسب الفهرس",
+      "editions": [
+        "auc_aco000870"
+      ],
+      "items": [
+        {
+          "id": "auc_aco000870",
+          "title": "Bid āyat al-mujtahid wa-nihāyat al-muqtaṣid",
+          "author": "Averroës, 1126-1198",
+          "provider": "The American University in Cairo",
+          "subjects": [
+            "Islamic law -- Interpretation and construction -- Early works to 1800",
+            "Malikites"
+          ],
+          "category": "فقه",
+          "pages": 824,
+          "year": "19--",
+          "publisher": "ṭubiʻ bi-Maṭbaʻat Muḥammad ʻAlī Ṣubayḥ",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/auc_aco000870/1",
+          "cover": "./assets/core/auc_aco000870.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/auc_aco000870/auc_aco000870_lo.pdf",
+              "bytes": 168226242,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/auc_aco000870/auc_aco000870_hi.pdf",
+              "bytes": 644255714,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "بداية المجتهد ونهاية المقتصد /‪ 2 v.in 1",
+          "arabicAuthor": "",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/auc_aco000870/auc_aco000870_lo.pdf",
+          "workId": "bidayat-mujtahid",
+          "workTitle": "بداية المجتهد ونهاية المقتصد",
+          "coverage": "جزآن في مجلد مصور واحد بحسب الفهرس",
+          "kind": "فقه مقارن",
+          "prepared": true,
+          "storedBytes": 168226242,
+          "storedHash": "7d74e20a58e5fb4a072d29901f0483fd48f4696c833e9d5e015d60fcdcedda2b"
+        }
+      ]
+    },
+    {
+      "id": "quduri",
+      "title": "مختصر القدوري",
+      "author": "أبو الحسين القدوري",
+      "category": "فقه",
+      "kind": "متن — الفقه الحنفي",
+      "coverage": "متن في ملف واحد",
+      "editions": [
+        "columbia_aco000619"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco000619",
+          "title": "Mukhtaṣar al-Qudūrī",
+          "author": "Qudūrī, Aḥmad ibn Muḥammad, 972 or 973-1037",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law"
+          ],
+          "category": "فقه",
+          "pages": 142,
+          "year": "1309 [1892]",
+          "publisher": "al-Maṭbaʻah al-ʻUthmānīyah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco000619/1",
+          "cover": "./assets/core/columbia_aco000619.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000619/columbia_aco000619_lo.pdf",
+              "bytes": 13169611,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000619/columbia_aco000619_hi.pdf",
+              "bytes": 92345800,
+              "label": "High resolution",
+              "importable": true
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "مختصر القدوري.",
+          "arabicAuthor": "قدوري، احمد بن محمد،, 972 or 973-1037",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco000619/columbia_aco000619_lo.pdf",
+          "workId": "quduri",
+          "workTitle": "مختصر القدوري",
+          "coverage": "متن في ملف واحد",
+          "kind": "متن — الفقه الحنفي",
+          "prepared": true,
+          "storedBytes": 13169611,
+          "storedHash": "a4d56cd5fc2ccea790494bda7c15fa34b615a00b977d21c6e0a0227f9f909949"
+        }
+      ]
+    },
+    {
+      "id": "umdat-fiqh",
+      "title": "عمدة الفقه",
+      "author": "ابن قدامة المقدسي",
+      "category": "فقه",
+      "kind": "متن — الفقه الحنبلي",
+      "coverage": "متن في ملف واحد",
+      "editions": [
+        "columbia_aco003834"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco003834",
+          "title": "Kitāb ʻumdat al-fiqh",
+          "author": "Ibn Qudāmah, Muwaffaq al-Dīn ʻAbd Allāh ibn Aḥmad, 1147-1223",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Islamic law",
+            "Hanbalites"
+          ],
+          "category": "فقه",
+          "pages": 186,
+          "year": "1352 [1933 or 1934]",
+          "publisher": "Maṭbaʻat al-Manār",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003834/1",
+          "cover": "./assets/core/columbia_aco003834.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003834/columbia_aco003834_lo.pdf",
+              "bytes": 12268856,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003834/columbia_aco003834_hi.pdf",
+              "bytes": 52278303,
+              "label": "High resolution",
+              "importable": true
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "كتاب عمدة الفقه :",
+          "arabicAuthor": "ابن قدامة، موفق الدين عبد الله بن احمد،, 1147-1223",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco003834/columbia_aco003834_lo.pdf",
+          "workId": "umdat-fiqh",
+          "workTitle": "عمدة الفقه",
+          "coverage": "متن في ملف واحد",
+          "kind": "متن — الفقه الحنبلي",
+          "prepared": true,
+          "storedBytes": 12268856,
+          "storedHash": "25796316a78b6b88998b1d649c65cee40d973626d3d42647b536172d15438c8e"
+        }
+      ]
+    },
+    {
+      "id": "ibn-hisham",
+      "title": "السيرة النبوية لابن هشام",
+      "author": "عبد الملك بن هشام",
+      "category": "السيرة",
+      "kind": "سيرة نبوية",
+      "coverage": "أربعة مجلدات من طبعة واحدة — ليست تهذيب السيرة",
+      "editions": [
+        "aub_aco002989",
+        "aub_aco002990",
+        "aub_aco002991",
+        "aub_aco002992"
+      ],
+      "items": [
+        {
+          "id": "aub_aco002989",
+          "title": "al- Sīrah al-Nabawīyah li-Ibn Hishām",
+          "author": "Ibn Hishām, ʻAbd al-Malik, -834, author. · Saqqā, Muṣṭafá, compiler. · Ibyārī, Ibrāhīm, compiler. · Shalabī, ʻAbd al-Ḥafīẓ, compiler.",
+          "provider": "American University of Beirut",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Biography",
+            "Sīrah al-Nabawīyah -- Early works to 1800"
+          ],
+          "category": "السيرة",
+          "pages": 498,
+          "year": "1355 H. = 1936 M",
+          "publisher": "Maṭbaʻat Muṣṭafá al-Bābī al-Ḥalabī wa-Awlāduh",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco002989/1",
+          "cover": "./assets/core/aub_aco002989.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002989/aub_aco002989_lo.pdf",
+              "bytes": 61386164,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002989/aub_aco002989_hi.pdf",
+              "bytes": 239876718,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "السيرة النبوية لإبن هشام v.1",
+          "arabicAuthor": "ابن هشام، عبد الملك،, -834،, مؤلف. · السقا، مصطفى،, معد. · الابياري، ابراهيم،, معد. · شلبي، عبد الحفيظ،, معد.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/aub_aco002989/aub_aco002989_lo.pdf",
+          "workId": "ibn-hisham",
+          "workTitle": "السيرة النبوية لابن هشام",
+          "coverage": "أربعة مجلدات من طبعة واحدة — ليست تهذيب السيرة",
+          "kind": "سيرة نبوية",
+          "prepared": true,
+          "storedBytes": 61386164,
+          "storedHash": "e037718bdbbe3bac0005ffb2fdfb0e1d75510204529f0b49efb6c8c2d975d59b"
+        },
+        {
+          "id": "aub_aco002990",
+          "title": "al- Sīrah al-Nabawīyah li-Ibn Hishām",
+          "author": "Ibn Hishām, ʻAbd al-Malik, -834, author. · Saqqā, Muṣṭafá, compiler. · Ibyārī, Ibrāhīm, compiler. · Shalabī, ʻAbd al-Ḥafīẓ, compiler.",
+          "provider": "American University of Beirut",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Biography",
+            "Sīrah al-Nabawīyah -- Early works to 1800"
+          ],
+          "category": "السيرة",
+          "pages": 448,
+          "year": "1355 H. = 1936 M",
+          "publisher": "Maṭbaʻat Muṣṭafá al-Bābī al-Ḥalabī wa-Awlāduh",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco002990/1",
+          "cover": "./assets/core/aub_aco002990.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002990/aub_aco002990_lo.pdf",
+              "bytes": 54978669,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002990/aub_aco002990_hi.pdf",
+              "bytes": 219040337,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "السيرة النبوية لإبن هشام v.2",
+          "arabicAuthor": "ابن هشام، عبد الملك،, -834،, مؤلف. · السقا، مصطفى،, معد. · الابياري، ابراهيم،, معد. · شلبي، عبد الحفيظ،, معد.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/aub_aco002990/aub_aco002990_lo.pdf",
+          "workId": "ibn-hisham",
+          "workTitle": "السيرة النبوية لابن هشام",
+          "coverage": "أربعة مجلدات من طبعة واحدة — ليست تهذيب السيرة",
+          "kind": "سيرة نبوية",
+          "prepared": true,
+          "storedBytes": 54978669,
+          "storedHash": "043be4e1a2ae8c04607004ed97e1630255a99c821f39641b2c91a56901539ed5"
+        },
+        {
+          "id": "aub_aco002991",
+          "title": "al- Sīrah al-Nabawīyah li-Ibn Hishām",
+          "author": "Ibn Hishām, ʻAbd al-Malik, -834, author. · Saqqā, Muṣṭafá, compiler. · Ibyārī, Ibrāhīm, compiler. · Shalabī, ʻAbd al-Ḥafīẓ, compiler.",
+          "provider": "American University of Beirut",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Biography",
+            "Sīrah al-Nabawīyah -- Early works to 1800"
+          ],
+          "category": "السيرة",
+          "pages": 438,
+          "year": "1355 H. = 1936 M",
+          "publisher": "Maṭbaʻat Muṣṭafá al-Bābī al-Ḥalabī wa-Awlāduh",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco002991/1",
+          "cover": "./assets/core/aub_aco002991.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002991/aub_aco002991_lo.pdf",
+              "bytes": 53664311,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002991/aub_aco002991_hi.pdf",
+              "bytes": 210256262,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "السيرة النبوية لإبن هشام v.3",
+          "arabicAuthor": "ابن هشام، عبد الملك،, -834،, مؤلف. · السقا، مصطفى،, معد. · الابياري، ابراهيم،, معد. · شلبي، عبد الحفيظ،, معد.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/aub_aco002991/aub_aco002991_lo.pdf",
+          "workId": "ibn-hisham",
+          "workTitle": "السيرة النبوية لابن هشام",
+          "coverage": "أربعة مجلدات من طبعة واحدة — ليست تهذيب السيرة",
+          "kind": "سيرة نبوية",
+          "prepared": true,
+          "storedBytes": 53664311,
+          "storedHash": "8ef187896981b279b842c9d66edcbf88e629599de4ca67c1084261b28b1851ea"
+        },
+        {
+          "id": "aub_aco002992",
+          "title": "al- Sīrah al-Nabawīyah li-Ibn Hishām",
+          "author": "Ibn Hishām, ʻAbd al-Malik, -834, author. · Saqqā, Muṣṭafá, compiler. · Ibyārī, Ibrāhīm, compiler. · Shalabī, ʻAbd al-Ḥafīẓ, compiler.",
+          "provider": "American University of Beirut",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Biography",
+            "Sīrah al-Nabawīyah -- Early works to 1800"
+          ],
+          "category": "السيرة",
+          "pages": 376,
+          "year": "1355 H. = 1936 M",
+          "publisher": "Maṭbaʻat Muṣṭafá al-Bābī al-Ḥalabī wa-Awlāduh",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco002992/1",
+          "cover": "./assets/core/aub_aco002992.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002992/aub_aco002992_lo.pdf",
+              "bytes": 47232712,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/aub_aco002992/aub_aco002992_hi.pdf",
+              "bytes": 184435668,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "السيرة النبوية لإبن هشام v.4",
+          "arabicAuthor": "ابن هشام، عبد الملك،, -834،, مؤلف. · السقا، مصطفى،, معد. · الابياري، ابراهيم،, معد. · شلبي، عبد الحفيظ،, معد.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/aub_aco002992/aub_aco002992_lo.pdf",
+          "workId": "ibn-hisham",
+          "workTitle": "السيرة النبوية لابن هشام",
+          "coverage": "أربعة مجلدات من طبعة واحدة — ليست تهذيب السيرة",
+          "kind": "سيرة نبوية",
+          "prepared": true,
+          "storedBytes": 47232712,
+          "storedHash": "a23b2e09121a39161411752a34b8af2269773e261e97f2a08d6573d6f5e73196"
+        }
+      ]
+    },
+    {
+      "id": "shamail",
+      "title": "مختصر الشمائل المحمدية",
+      "author": "أصل الكتاب للإمام الترمذي",
+      "category": "السيرة",
+      "kind": "مختصر — الشمائل",
+      "coverage": "مختصر مفهرس بهذا العنوان؛ لا يقدم بوصفه أصل الشمائل كاملاً",
+      "editions": [
+        "princeton_aco000745"
+      ],
+      "items": [
+        {
+          "id": "princeton_aco000745",
+          "title": "Mukhtaṣar al-Shamāʼil al-Muḥammadīyah",
+          "author": "Tirmidhī, Muḥammad ibn ʻĪsá, -892 · Qummī, ʻAbbās.",
+          "provider": "Princeton University Libraries",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Early works to 1800",
+            "Tirmidhī, Muḥammad ibn ʻĪsá -- -892 -- Shamāʼil",
+            "Prophet -- Muḥammad -- -632",
+            "Shamāʼil (Tirmidhī, Muḥammad ibn ʻĪsá)",
+            "Religious life -- Islam -- Early works to 1800",
+            "Religious life -- Islam"
+          ],
+          "category": "السيرة",
+          "pages": 52,
+          "year": "1365 [1986]",
+          "publisher": "Muʼassasat Dar Rāh-i Ḥaqq",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/princeton_aco000745/1",
+          "cover": "./assets/core/princeton_aco000745.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/princeton_aco000745/princeton_aco000745_lo.pdf",
+              "bytes": 4004784,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/princeton_aco000745/princeton_aco000745_hi.pdf",
+              "bytes": 24459959,
+              "label": "High resolution",
+              "importable": true
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "مختصر الشمائل المحمدية",
+          "arabicAuthor": "ترمذي، محمد بن عيسى،, -892 · قمي، عباس.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/princeton_aco000745/princeton_aco000745_lo.pdf",
+          "workId": "shamail",
+          "workTitle": "مختصر الشمائل المحمدية",
+          "coverage": "مختصر مفهرس بهذا العنوان؛ لا يقدم بوصفه أصل الشمائل كاملاً",
+          "kind": "مختصر — الشمائل",
+          "prepared": true,
+          "storedBytes": 4004784,
+          "storedHash": "2856e790008534e3aad39bb57b18eef8c29196a7cba247c8da0b23433a1387c7"
+        }
+      ]
+    },
+    {
+      "id": "prophets-kathir",
+      "title": "قصص الأنبياء",
+      "author": "ابن كثير",
+      "category": "قصص الأنبياء",
+      "kind": "قصص وتفسير وتاريخ",
+      "coverage": "إصدار متاح من المصدر في ملف واحد؛ أخبار التاريخ ليست كلها في درجة واحدة من الثبوت",
+      "editions": [
+        "islamhouse-2430"
+      ],
+      "items": [
+        {
+          "id": "islamhouse-2430",
+          "title": "قصص الأنبياء — ابن كثير",
+          "arabic": "قصص الأنبياء — ابن كثير",
+          "author": "إسماعيل بن عمر ابن كثير",
+          "provider": "IslamHouse",
+          "category": "قصص الأنبياء",
+          "source": "https://islamhouse.com/ar/books/2430",
+          "rights": "Free PDF download offered by IslamHouse for reading. Publisher rights remain with their owners; no public-domain or redistribution license is asserted.",
+          "rightsType": "publisher-free-download",
+          "pages": 747,
+          "year": "تراجع صفحة العنوان في النسخة الأصلية",
+          "publisher": "بيانات الإصدار في الملف الأصلي",
+          "subjects": [
+            "قصص الأنبياء",
+            "ابن كثير"
+          ],
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Prophets_Stories.pdf",
+              "bytes": 12588834,
+              "label": "Source PDF",
+              "importable": true
+            }
+          ],
+          "quality": "lo",
+          "download": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Prophets_Stories.pdf",
+          "workId": "prophets-kathir",
+          "workTitle": "قصص الأنبياء",
+          "coverage": "إصدار متاح من المصدر في ملف واحد؛ أخبار التاريخ ليست كلها في درجة واحدة من الثبوت",
+          "kind": "قصص وتفسير وتاريخ",
+          "cover": "./assets/core/islamhouse-2430.jpg",
+          "prepared": true,
+          "storedBytes": 12588834,
+          "storedHash": "3d07bbb7ff8174d5189ae4ae48a66d1b447bfc4b90166b3f7072b94ab0edd7bc"
+        }
+      ]
+    },
+    {
+      "id": "prophets-najjar",
+      "title": "قصص الأنبياء — النجار",
+      "author": "عبد الوهاب النجار",
+      "category": "قصص الأنبياء",
+      "kind": "دراسة قصص الأنبياء",
+      "coverage": "مصدر إضافي في هذا الباب، مع بيان المؤلف وعدم خلطه بكتاب ابن كثير",
+      "editions": [
+        "columbia_aco000655"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco000655",
+          "title": "Qiṣaṣ al-anbiyāʼ",
+          "author": "Najjār, ʻAbd al-Wahhāb.",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Prophets, Pre-Islamic"
+          ],
+          "category": "قصص الأنبياء",
+          "pages": 566,
+          "year": "1936",
+          "publisher": "Maṭbaʻat al-Naṣr",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco000655/1",
+          "cover": "./assets/core/columbia_aco000655.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000655/columbia_aco000655_lo.pdf",
+              "bytes": 57030311,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000655/columbia_aco000655_hi.pdf",
+              "bytes": 339832800,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "قصص الانبياء /",
+          "arabicAuthor": "نجار، عبد الوهاب.",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco000655/columbia_aco000655_lo.pdf",
+          "workId": "prophets-najjar",
+          "workTitle": "قصص الأنبياء — النجار",
+          "coverage": "مصدر إضافي في هذا الباب، مع بيان المؤلف وعدم خلطه بكتاب ابن كثير",
+          "kind": "دراسة قصص الأنبياء",
+          "prepared": true,
+          "storedBytes": 57030311,
+          "storedHash": "e0f680ab4f3201f70e5aa7f489a52ee2a062c311da2713e98b8a8a9b1df55887"
+        }
+      ]
+    },
+    {
+      "id": "usd-ghabah",
+      "title": "أسد الغابة في معرفة الصحابة",
+      "author": "ابن الأثير",
+      "category": "الصحابة",
+      "kind": "معجم تراجم الصحابة",
+      "coverage": "خمسة مجلدات من مجموعة كورنيل",
+      "editions": [
+        "cornell_aco000327",
+        "cornell_aco000328",
+        "cornell_aco000329",
+        "cornell_aco000330",
+        "cornell_aco000331"
+      ],
+      "items": [
+        {
+          "id": "cornell_aco000327",
+          "title": "Usd al-ghābah fī maʻrifat al-ṣaḥābah",
+          "author": "Ibn al-Athīr, ʻIzz al-Dīn, 1160-1233 · Wahbī, Muṣṭafá.",
+          "provider": "Cornell University Libraries",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Companions",
+            "Prophet -- Muḥammad -- -632",
+            "Friends and associates"
+          ],
+          "category": "الصحابة",
+          "pages": 438,
+          "year": "1869-1871",
+          "publisher": "[Jamʻīyat al-Maʻārif]",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/cornell_aco000327/1",
+          "cover": "./assets/core/cornell_aco000327.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000327/cornell_aco000327_lo.pdf",
+              "bytes": 36261600,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000327/cornell_aco000327_hi.pdf",
+              "bytes": 186941219,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "اسد الغابة في معرفة الصحابة v.1",
+          "arabicAuthor": "ابن الاثير، عاز الدين،, 1160-1233",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/cornell_aco000327/cornell_aco000327_lo.pdf",
+          "workId": "usd-ghabah",
+          "workTitle": "أسد الغابة في معرفة الصحابة",
+          "coverage": "خمسة مجلدات من مجموعة كورنيل",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 36261600,
+          "storedHash": "df7a699c6e73a02b59714dd3a7412c18a64d12c103f49cc2f4a3fb62ccd4e69f"
+        },
+        {
+          "id": "cornell_aco000328",
+          "title": "Usd al-ghābah fī maʻrifat al-ṣaḥābah",
+          "author": "Ibn al-Athīr, ʻIzz al-Dīn, 1160-1233 · Wahbī, Muṣṭafá.",
+          "provider": "Cornell University Libraries",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Companions",
+            "Prophet -- Muḥammad -- -632",
+            "Friends and associates"
+          ],
+          "category": "الصحابة",
+          "pages": 432,
+          "year": "1869-1871",
+          "publisher": "[Jamʻīyat al-Maʻārif]",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/cornell_aco000328/1",
+          "cover": "./assets/core/cornell_aco000328.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000328/cornell_aco000328_lo.pdf",
+              "bytes": 37856762,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000328/cornell_aco000328_hi.pdf",
+              "bytes": 208154222,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "اسد الغابة في معرفة الصحابة v.2",
+          "arabicAuthor": "ابن الاثير، عاز الدين،, 1160-1233",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/cornell_aco000328/cornell_aco000328_lo.pdf",
+          "workId": "usd-ghabah",
+          "workTitle": "أسد الغابة في معرفة الصحابة",
+          "coverage": "خمسة مجلدات من مجموعة كورنيل",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 37856762,
+          "storedHash": "c2fb1e13d1be539812e1735950edddc1eeb6ce3d0e54c1b5d8e7e4518614971c"
+        },
+        {
+          "id": "cornell_aco000329",
+          "title": "Usd al-ghābah fī maʻrifat al-ṣaḥābah",
+          "author": "Ibn al-Athīr, ʻIzz al-Dīn, 1160-1233 · Wahbī, Muṣṭafá.",
+          "provider": "Cornell University Libraries",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Companions",
+            "Prophet -- Muḥammad -- -632",
+            "Friends and associates"
+          ],
+          "category": "الصحابة",
+          "pages": 456,
+          "year": "1869-1871",
+          "publisher": "[Jamʻīyat al-Maʻārif]",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/cornell_aco000329/1",
+          "cover": "./assets/core/cornell_aco000329.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000329/cornell_aco000329_lo.pdf",
+              "bytes": 39995887,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000329/cornell_aco000329_hi.pdf",
+              "bytes": 215590725,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "اسد الغابة في معرفة الصحابة v.3",
+          "arabicAuthor": "ابن الاثير، عاز الدين،, 1160-1233",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/cornell_aco000329/cornell_aco000329_lo.pdf",
+          "workId": "usd-ghabah",
+          "workTitle": "أسد الغابة في معرفة الصحابة",
+          "coverage": "خمسة مجلدات من مجموعة كورنيل",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 39995887,
+          "storedHash": "a2b2ba888789c2ab6ac1cf92aeacf241bd59088b0571ce1b8775511f5ad2fa5b"
+        },
+        {
+          "id": "cornell_aco000330",
+          "title": "Usd al-ghābah fī maʻrifat al-ṣaḥābah",
+          "author": "Ibn al-Athīr, ʻIzz al-Dīn, 1160-1233 · Wahbī, Muṣṭafá.",
+          "provider": "Cornell University Libraries",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Companions",
+            "Prophet -- Muḥammad -- -632",
+            "Friends and associates"
+          ],
+          "category": "الصحابة",
+          "pages": 472,
+          "year": "1869-1871",
+          "publisher": "[Jamʻīyat al-Maʻārif]",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/cornell_aco000330/1",
+          "cover": "./assets/core/cornell_aco000330.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000330/cornell_aco000330_lo.pdf",
+              "bytes": 40808505,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000330/cornell_aco000330_hi.pdf",
+              "bytes": 228302497,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "اسد الغابة في معرفة الصحابة v.4",
+          "arabicAuthor": "ابن الاثير، عاز الدين،, 1160-1233",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/cornell_aco000330/cornell_aco000330_lo.pdf",
+          "workId": "usd-ghabah",
+          "workTitle": "أسد الغابة في معرفة الصحابة",
+          "coverage": "خمسة مجلدات من مجموعة كورنيل",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 40808505,
+          "storedHash": "3864b4730644ab07e7eb38e9f020d05f2d645eec67940c793d9f41d128fa4650"
+        },
+        {
+          "id": "cornell_aco000331",
+          "title": "Usd al-ghābah fī maʻrifat al-ṣaḥābah",
+          "author": "Ibn al-Athīr, ʻIzz al-Dīn, 1160-1233 · Wahbī, Muṣṭafá.",
+          "provider": "Cornell University Libraries",
+          "subjects": [
+            "Prophet -- Muḥammad -- -632 -- Companions",
+            "Prophet -- Muḥammad -- -632",
+            "Friends and associates"
+          ],
+          "category": "الصحابة",
+          "pages": 698,
+          "year": "1869-1871",
+          "publisher": "[Jamʻīyat al-Maʻārif]",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/cornell_aco000331/1",
+          "cover": "./assets/core/cornell_aco000331.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000331/cornell_aco000331_lo.pdf",
+              "bytes": 59590948,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/cornell_aco000331/cornell_aco000331_hi.pdf",
+              "bytes": 311549637,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "اسد الغابة في معرفة الصحابة v.5",
+          "arabicAuthor": "ابن الاثير، عاز الدين،, 1160-1233",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/cornell_aco000331/cornell_aco000331_lo.pdf",
+          "workId": "usd-ghabah",
+          "workTitle": "أسد الغابة في معرفة الصحابة",
+          "coverage": "خمسة مجلدات من مجموعة كورنيل",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 59590948,
+          "storedHash": "407a51aba69a48d90baec38d4a955df1cd836b16a1ad1279cfa427a08e1ab988"
+        }
+      ]
+    },
+    {
+      "id": "isabah",
+      "title": "الإصابة في تمييز الصحابة",
+      "author": "ابن حجر العسقلاني",
+      "category": "الصحابة",
+      "kind": "معجم تراجم الصحابة",
+      "coverage": "الأجزاء 1–8 في أربعة ملفات مزدوجة من مجموعة كولومبيا",
+      "editions": [
+        "columbia_aco001472",
+        "columbia_aco001473",
+        "columbia_aco001474",
+        "columbia_aco001475"
+      ],
+      "items": [
+        {
+          "id": "columbia_aco001472",
+          "title": "Kitāb al-iṣābah fī tamyīz al-Ṣaḥābah",
+          "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Hadith -- Authorities"
+          ],
+          "category": "الصحابة",
+          "pages": 584,
+          "year": "1323-1325 [1905-1907]",
+          "publisher": "Maṭbaʻat al-Saʻādah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco001472/1",
+          "cover": "./assets/core/columbia_aco001472.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001472/columbia_aco001472_lo.pdf",
+              "bytes": 82101168,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001472/columbia_aco001472_hi.pdf",
+              "bytes": 591407754,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "كتاب الاصابة في تمييز الصحابة v.1-2",
+          "arabicAuthor": "ابن حجر العسقلاني، احمد بن علي،, 1372-1449",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco001472/columbia_aco001472_lo.pdf",
+          "workId": "isabah",
+          "workTitle": "الإصابة في تمييز الصحابة",
+          "coverage": "الأجزاء 1–8 في أربعة ملفات مزدوجة من مجموعة كولومبيا",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 82101168,
+          "storedHash": "4ce6cf103c4d23230120b7e52616d572ce5f3b657c8c647b4977348abbb1f021"
+        },
+        {
+          "id": "columbia_aco001473",
+          "title": "Kitāb al-iṣābah fī tamyīz al-Ṣaḥābah",
+          "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Hadith -- Authorities"
+          ],
+          "category": "الصحابة",
+          "pages": 624,
+          "year": "1323-1325 [1905-1907]",
+          "publisher": "Maṭbaʻat al-Saʻādah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco001473/1",
+          "cover": "./assets/core/columbia_aco001473.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001473/columbia_aco001473_lo.pdf",
+              "bytes": 86183293,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001473/columbia_aco001473_hi.pdf",
+              "bytes": 582909706,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "كتاب الاصابة في تمييز الصحابة v.3-4",
+          "arabicAuthor": "ابن حجر العسقلاني، احمد بن علي،, 1372-1449",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco001473/columbia_aco001473_lo.pdf",
+          "workId": "isabah",
+          "workTitle": "الإصابة في تمييز الصحابة",
+          "coverage": "الأجزاء 1–8 في أربعة ملفات مزدوجة من مجموعة كولومبيا",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 86183293,
+          "storedHash": "b2f395ebe5bf9833f7f3ff890c983b6973f01487c5f72bc65767bf76da9eba70"
+        },
+        {
+          "id": "columbia_aco001474",
+          "title": "Kitāb al-iṣābah fī tamyīz al-Ṣaḥābah",
+          "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Hadith -- Authorities"
+          ],
+          "category": "الصحابة",
+          "pages": 716,
+          "year": "1323-1325 [1905-1907]",
+          "publisher": "Maṭbaʻat al-Saʻādah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco001474/1",
+          "cover": "./assets/core/columbia_aco001474.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001474/columbia_aco001474_lo.pdf",
+              "bytes": 97468113,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001474/columbia_aco001474_hi.pdf",
+              "bytes": 641861830,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "كتاب الاصابة في تمييز الصحابة v.5-6",
+          "arabicAuthor": "ابن حجر العسقلاني، احمد بن علي،, 1372-1449",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco001474/columbia_aco001474_lo.pdf",
+          "workId": "isabah",
+          "workTitle": "الإصابة في تمييز الصحابة",
+          "coverage": "الأجزاء 1–8 في أربعة ملفات مزدوجة من مجموعة كولومبيا",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 97468113,
+          "storedHash": "64de5f0bdc2b83f863fada47cda1e3baad3e8c33801ecab023c5ec02cf6e1a0a"
+        },
+        {
+          "id": "columbia_aco001475",
+          "title": "Kitāb al-iṣābah fī tamyīz al-Ṣaḥābah",
+          "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+          "provider": "Columbia University Libraries",
+          "subjects": [
+            "Hadith -- Authorities"
+          ],
+          "category": "الصحابة",
+          "pages": 524,
+          "year": "1323-1325 [1905-1907]",
+          "publisher": "Maṭbaʻat al-Saʻādah",
+          "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+          "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco001475/1",
+          "cover": "./assets/core/columbia_aco001475.jpg",
+          "pdfs": [
+            {
+              "quality": "lo",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001475/columbia_aco001475_lo.pdf",
+              "bytes": 73644861,
+              "label": "Smaller download",
+              "importable": true
+            },
+            {
+              "quality": "hi",
+              "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001475/columbia_aco001475_hi.pdf",
+              "bytes": 479149298,
+              "label": "High resolution",
+              "importable": false
+            }
+          ],
+          "stale": false,
+          "checkedAt": "2026-10-22",
+          "arabic": "كتاب الاصابة في تمييز الصحابة v.7-8",
+          "arabicAuthor": "ابن حجر العسقلاني، احمد بن علي،, 1372-1449",
+          "quality": "lo",
+          "download": "https://mc.dlib.nyu.edu/files/books/columbia_aco001475/columbia_aco001475_lo.pdf",
+          "workId": "isabah",
+          "workTitle": "الإصابة في تمييز الصحابة",
+          "coverage": "الأجزاء 1–8 في أربعة ملفات مزدوجة من مجموعة كولومبيا",
+          "kind": "معجم تراجم الصحابة",
+          "prepared": true,
+          "storedBytes": 73644861,
+          "storedHash": "96cca6b6a0cb41adf39b66cb249c5e5a2502445f58445b42ccb5edf86b034275"
+        }
+      ]
+    }
+  ]
+}

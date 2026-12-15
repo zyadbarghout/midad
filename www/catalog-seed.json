@@ -1,0 +1,230 @@
+{
+  "provider": "NYU Arabic Collections Online",
+  "checkedAt": "2026-10-22",
+  "items": [
+    {
+      "id": "aub_aco000964",
+      "title": "Ṭirāz al-bayqūnīyah fī ‘ilm muṣṭalaḥ al-ḥadīth",
+      "author": "Nashwī, Maḥmūd Aḥmad ‘Umar, compiler. · Bayqūnī, Ṭāhā ibn Muḥammad, active 17th century",
+      "provider": "American University of Beirut",
+      "subjects": [
+        "Bayqūnī, Ṭāhā ibn Muḥammad -- active 17th century -- Manẓūmah al-Bayqūnīyah",
+        "Hadith -- Terminology -- Early works to 1800"
+      ],
+      "category": "Hadith studies",
+      "pages": 24,
+      "year": "1348 H., [1929? M.]",
+      "publisher": "Maktabat wa-Maṭba‘at Muḥammad ‘Alī Ṣubayḥ wa-Awlāduh",
+      "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+      "source": "https://sites.dlib.nyu.edu/viewer/books/aub_aco000964/1",
+      "cover": "./assets/catalog/aub_aco000964.jpg",
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://mc.dlib.nyu.edu/files/books/aub_aco000964/aub_aco000964_lo.pdf",
+          "bytes": 1971486,
+          "label": "Smaller download",
+          "importable": true
+        },
+        {
+          "quality": "hi",
+          "url": "https://mc.dlib.nyu.edu/files/books/aub_aco000964/aub_aco000964_hi.pdf",
+          "bytes": 13145982,
+          "label": "High resolution",
+          "importable": true
+        }
+      ],
+      "stale": false,
+      "checkedAt": "2026-10-22",
+      "arabic": "طراز البيقونية في علم مصطلح الحديث",
+      "arabicAuthor": "النشوي، محمود احمد عمر،, معد. · البيقوني، طه بن محمد،, اشتهر في القرن 17"
+    },
+    {
+      "id": "columbia_aco003142",
+      "title": "al- Muqaddimah al-Ājurrūmīyah",
+      "author": "Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "provider": "Columbia University Libraries",
+      "subjects": [
+        "Arabic language -- Grammar"
+      ],
+      "category": "Arabic language",
+      "pages": 38,
+      "year": "1283 A.H. [1866 A.D.]",
+      "publisher": "publisher not identified",
+      "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+      "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003142/1",
+      "cover": "./assets/catalog/columbia_aco003142.jpg",
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003142/columbia_aco003142_lo.pdf",
+          "bytes": 2812778,
+          "label": "Smaller download",
+          "importable": true
+        },
+        {
+          "quality": "hi",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003142/columbia_aco003142_hi.pdf",
+          "bytes": 14254244,
+          "label": "High resolution",
+          "importable": true
+        }
+      ],
+      "stale": false,
+      "checkedAt": "2026-10-22",
+      "arabic": "المقدمة الأجرومية",
+      "arabicAuthor": "ابن آجروم، محمد بن محمد،, 1273 or 1274-1323"
+    },
+    {
+      "id": "columbia_aco000354",
+      "title": "Bulūgh al-marām min adillat al-aḥkām",
+      "author": "Ibn Ḥajar al-ʻAsqalānī, Aḥmad ibn ʻAlī, 1372-1449",
+      "provider": "Columbia University Libraries",
+      "subjects": [
+        "Islam -- Coutumes et pratiques",
+        "Islam -- Traditions"
+      ],
+      "category": "Islamic & Arabic studies",
+      "pages": 208,
+      "year": "1932",
+      "publisher": "",
+      "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+      "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco000354/1",
+      "cover": "./assets/catalog/columbia_aco000354.jpg",
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000354/columbia_aco000354_lo.pdf",
+          "bytes": 22320651,
+          "label": "Smaller download",
+          "importable": true
+        },
+        {
+          "quality": "hi",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco000354/columbia_aco000354_hi.pdf",
+          "bytes": 161153308,
+          "label": "High resolution",
+          "importable": false
+        }
+      ],
+      "stale": false,
+      "checkedAt": "2026-10-22",
+      "arabic": "بلوغ المرام من أدلة الأحكام",
+      "arabicAuthor": "إبن حجر العسقلاني، أحمد بن علي،, 1372-1449"
+    },
+    {
+      "id": "princeton_aco001081",
+      "title": "al- Manhij al-ḥadīth fī muṣṭalaḥ al-Ḥadīth",
+      "author": "Qamūdī, Muṣṭafá.",
+      "provider": "Princeton University Libraries",
+      "subjects": [
+        "Hadith -- Terminology"
+      ],
+      "category": "Hadith studies",
+      "pages": 60,
+      "year": "None",
+      "publisher": "",
+      "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+      "source": "https://sites.dlib.nyu.edu/viewer/books/princeton_aco001081/1",
+      "cover": "./assets/catalog/princeton_aco001081.jpg",
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://mc.dlib.nyu.edu/files/books/princeton_aco001081/princeton_aco001081_lo.pdf",
+          "bytes": 6062187,
+          "label": "Smaller download",
+          "importable": true
+        },
+        {
+          "quality": "hi",
+          "url": "https://mc.dlib.nyu.edu/files/books/princeton_aco001081/princeton_aco001081_hi.pdf",
+          "bytes": 23426327,
+          "label": "High resolution",
+          "importable": true
+        }
+      ],
+      "stale": false,
+      "checkedAt": "2026-10-22",
+      "arabic": "المنهج الحديث في مصطلح الحديث.‎‎‎",
+      "arabicAuthor": "قمودي، مصطفى. ‎‎‎"
+    },
+    {
+      "id": "columbia_aco003569",
+      "title": "Sharḥ al-Kafrāwī ʻalá matn al-Ājurrūmīyah",
+      "author": "Kafrāwī, Ḥasan ibn ʻAlī, -1787 or 1788 · Ibn Ājurrūm, Muḥammad ibn Muḥammad, 1273 or 1274-1323",
+      "provider": "Columbia University Libraries",
+      "subjects": [
+        "Ibn Ājurrūm, Muḥammad ibn Muḥammad -- 1273 or 1274-1323 -- Ajurrūmīyah",
+        "Ajurrūmīyah (Ibn Ājurrūm, Muḥammad ibn Muḥammad)",
+        "Arabic language -- Grammar -- Early works to 1800",
+        "Arabic language -- Grammar"
+      ],
+      "category": "Arabic language",
+      "pages": 190,
+      "year": "1262 [1845]",
+      "publisher": "Dār al-Ṭibāʻah al-ʻĀmirah",
+      "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+      "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco003569/1",
+      "cover": "./assets/catalog/columbia_aco003569.jpg",
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003569/columbia_aco003569_lo.pdf",
+          "bytes": 20020015,
+          "label": "Smaller download",
+          "importable": true
+        },
+        {
+          "quality": "hi",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco003569/columbia_aco003569_hi.pdf",
+          "bytes": 77805697,
+          "label": "High resolution",
+          "importable": true
+        }
+      ],
+      "stale": false,
+      "checkedAt": "2026-10-22",
+      "arabic": "شرح الكفراوي على متن الاجرومية",
+      "arabicAuthor": "كفراوي، حسن بن علي،, -1787 or 1788 · ابن آجروم، محمد بن محمد،, 1273 or 1274-1323"
+    },
+    {
+      "id": "columbia_aco001018",
+      "title": "Sharḥ Tanqīḥ al-fuṣūl fī-al-uṣūl",
+      "author": "Qarāfī, Aḥmad ibn Idrīs, -1285 · Ibn Qāsim al-ʻAbbādī, Aḥmad, -approximately 1585",
+      "provider": "Columbia University Libraries",
+      "subjects": [
+        "Qarāfī, Aḥmad ibn Idrīs -- -1285 -- Tanqīḥ al-fuṣūl fī ikhtiṣār al-Maḥṣūl fī al-uṣūl",
+        "Imām al-Ḥaramayn al-Juwaynī, ʻAbd al-Malik ibn ʻAbd Allāh -- 1028-1085 -- Waraqāt",
+        "Maḥallī, Jalāl al-Dīn Muḥammad ibn Aḥmad -- 1389-1459 -- Sharḥ al-Waraqāt fī al-uṣūl",
+        "Islamic lawlxInterpertation and construction -- Early works to 1800"
+      ],
+      "category": "Fiqh & Usul",
+      "pages": 228,
+      "year": "1306 [1889]",
+      "publisher": "al-Maṭb. al-Khayrīyah",
+      "rights": "NYU believes the materials displayed on this site are all in the    public domain. However, if you believe that you are the    copyright owner of any material displayed here, please see our    takedown policy: http://dlib.nyu.edu/aco/takedownpolicy/",
+      "source": "https://sites.dlib.nyu.edu/viewer/books/columbia_aco001018/1",
+      "cover": "./assets/catalog/columbia_aco001018.jpg",
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001018/columbia_aco001018_lo.pdf",
+          "bytes": 38257546,
+          "label": "Smaller download",
+          "importable": true
+        },
+        {
+          "quality": "hi",
+          "url": "https://mc.dlib.nyu.edu/files/books/columbia_aco001018/columbia_aco001018_hi.pdf",
+          "bytes": 241266786,
+          "label": "High resolution",
+          "importable": false
+        }
+      ],
+      "stale": false,
+      "checkedAt": "2026-10-22",
+      "arabic": "شرح تنقيح الفصول في الأصول",
+      "arabicAuthor": "قرافي، أحمد بن إدريس. · ابن قاسم العبادي، أحمد."
+    }
+  ]
+}

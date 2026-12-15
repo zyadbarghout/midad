@@ -1,0 +1,22 @@
+{
+  "chat_template.jinja": "86e90f392a2779c96c96b5848248981a05750e7a11e0380b092a8c35e2c3e32f",
+  "config.json": "bff3460ae530573ad2e276627be86cab1b6859754b76e8b196410f17e7f0b7d5",
+  "generation_config.json": "9be3d455b3013931e620c820219307ecb4c2ebd976ad0cd836614b141b6bb749",
+  "hf_logits_processor.py": "37bb9612db8840eeda67f3bc9a2d8837aeebc3b206315229671d6d56c570704c",
+  "hf_nemotron_parse_config.py": "5f4d2530457e41dc100df1fa614485aec8c94715f25cd69ba6e6ebdaf4611899",
+  "hf_nemotron_parse_modeling.py": "ec43d337be2797e2ad137326a68578af67694763eac304fd85b604b6775b93cc",
+  "hf_nemotron_parse_processor.py": "983fa8aeb0d872da01296035b30d60c84fd857879a37c939c5c7203bad3c8b81",
+  "hf_prefix_geometry.py": "41406f33399fd39bd0601fd2acd320f87fec5f9865f13fbcb4e4577d94b97048",
+  "latex2html.py": "d3efc436b39344d3d9443b92a099c67ba9492b23fb13045638d7aaf331e49ec6",
+  "LICENSE": "3375384ee1050a54d69c98c74d6499841166cd7db823ed90358f430df8c39856",
+  "postprocessing.py": "cef5a7379720d479f7fd6fe47fb0e83097ff47bc053f751e747134c882d5a3fe",
+  "preprocessor_config.json": "e54d5b99600ed4f5b02311ca0839dfcd035a134c2095910c158ebe0b6e279088",
+  "processor_config.json": "7bfa73fa09027c890634d28f4249e097a8974eafc4feb1c695364a96254992ca",
+  "README.md": "fe1b4f0eb2eeb0703296d6e6b19fbfd68db44bd7bcef0a3e0488746c0169fd09",
+  "special_tokens_map.json": "7073bb56328d2b66724495a7cf53841fccdcc9efcafb1e1b7cc916baa80e3c8c",
+  "THIRD_PARTY_NOTICES.md": "3ffde205eb8d5d6458dcd1b6bc3d59b2b92d650b95e1e56f75dbed2bbed78b64",
+  "tokenizer.json": "590eb1159b8daded71fc9cbb181422e325da77eea1edc724bab9ef62533a80be",
+  "TOKENIZER_ATTRIBUTION.md": "9a1cb165c21860d78a05a8b4aacb24de025719e2c3ed33ee86d1722ccaec442a",
+  "tokenizer_config.json": "701dad9bcc5f964a6fa020e7d5018c71efc93aad79d471cfca541b9bb4f6d012",
+  "model.safetensors": "dd8e24ccc094caa26ee6bfb53540381f492dc641143aa9dbeeb910e73425ab0b"
+}

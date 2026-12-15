@@ -1,0 +1,7 @@
+# Reuse the CUDA torch 2.8.0 environment installed by setup-voice.ps1 -LocalModel.
+-c constraints-local.txt
+transformers==5.20.2
+torchvision==0.23.0
+Pillow>=11,<13
+bitsandbytes==0.50.2
+peft==0.21.2

@@ -1,0 +1,5 @@
+# Optional independent local OCR. Model setup is separate from account libraries.
+rapidocr==3.10.0
+onnxruntime==1.31.0
+easyocr==1.7.2
+python-bidi==0.6.12

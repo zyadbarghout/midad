@@ -1,0 +1,225 @@
+{
+  "version": "0.3.0",
+  "assets": [
+    {
+      "path": "assets/audio/ajurrumiyya-1.mp3",
+      "bytes": 5841920,
+      "sha256": "160a91839f1fd5ddde6de97e172118c8aff79a18760dbb0abf8001adaef1eb4d"
+    },
+    {
+      "path": "assets/audio/ajurrumiyya-2.mp3",
+      "bytes": 4655104,
+      "sha256": "15e95ed581563da7982a68cbcba4b4b79a1ea172f3aaccc88e5a0384fd23c083"
+    },
+    {
+      "path": "assets/audio/ajurrumiyya-3.mp3",
+      "bytes": 5422592,
+      "sha256": "a3d61b3e7e6cd51e71ba03398c59d25391b30c5e5628f4d8ad12a6fe5658b7fd"
+    },
+    {
+      "path": "assets/books/ajurrumiyya-1866.pdf",
+      "bytes": 2812778,
+      "sha256": "80b5be98d3ca123d6f0113c4f9f1dc40d0e13111decad8f74ce673d7b12f5493"
+    },
+    {
+      "path": "assets/books/ajurrumiyya-cover.webp",
+      "bytes": 5416,
+      "sha256": "f12ccce9dd9b95423b06d90e6b9f91ca63eb463ed2929ed9d29ec19e166cafef"
+    },
+    {
+      "path": "assets/books/dimyati-waraqat-1315.pdf",
+      "bytes": 2487364,
+      "sha256": "dbc71b110522715c98918f18398e16af8e1013f02fd5025e0a3a38da67bbc577"
+    },
+    {
+      "path": "assets/books/waraqat-cover.webp",
+      "bytes": 658,
+      "sha256": "93e88111bdb831dbaa1c84e286a84716871d4301a1d8978317b0208fead46eb6"
+    },
+    {
+      "path": "assets/catalog/aub_aco000964.jpg",
+      "bytes": 7206,
+      "sha256": "ede8c135e19a79780325d9b32fa90e228206c4a837bdcc357bd989f55f745c1d"
+    },
+    {
+      "path": "assets/catalog/columbia_aco000354.jpg",
+      "bytes": 9182,
+      "sha256": "96d884de19d007e32d67d9d6744ee4c64e88b4897ac6667c2a804d72d32aff6f"
+    },
+    {
+      "path": "assets/catalog/columbia_aco001018.jpg",
+      "bytes": 22216,
+      "sha256": "4fb7abc23b0b2b0195ef4aaeeb6ac6f9cd66842bd099a3b4a4851982e63e6aae"
+    },
+    {
+      "path": "assets/catalog/columbia_aco003142.jpg",
+      "bytes": 5647,
+      "sha256": "13b6f732828fa58c003b6cb7332419f9d348f1ad16a9223fb80c6a1e21982f4e"
+    },
+    {
+      "path": "assets/catalog/columbia_aco003569.jpg",
+      "bytes": 9775,
+      "sha256": "25d4f96adb28420e66a0fca56a1e67708c97a07823e0cc547ec6f7b651d14216"
+    },
+    {
+      "path": "assets/catalog/princeton_aco001081.jpg",
+      "bytes": 7601,
+      "sha256": "07c978fc269808020840260659c96a7261f01eb5f1cfd901ca223dbae457a443"
+    },
+    {
+      "path": "assets/core/aub_aco000277.jpg",
+      "bytes": 11177,
+      "sha256": "5709621359a92e56d3b1786cda54e60aff637eccf47c9a97072f7937baf454a7"
+    },
+    {
+      "path": "assets/core/aub_aco000984.jpg",
+      "bytes": 7963,
+      "sha256": "99a6ed019b6f85965f0f591e21f91ed1a3053bbed87cca61a92f96c173b78ac9"
+    },
+    {
+      "path": "assets/core/aub_aco002989.jpg",
+      "bytes": 14575,
+      "sha256": "e5bcb08de5aa5853d209a86867da0c9441f05d00206851cdc1e457627536ed63"
+    },
+    {
+      "path": "assets/core/aub_aco002990.jpg",
+      "bytes": 14974,
+      "sha256": "dbc2fc2585ce9e1a8e0ce3a81dbc45297676048f02777323947743572d13b27c"
+    },
+    {
+      "path": "assets/core/aub_aco002991.jpg",
+      "bytes": 13459,
+      "sha256": "aada3895d976f386256c17948408a779832b43d794125ebfbd413b2427836a11"
+    },
+    {
+      "path": "assets/core/aub_aco002992.jpg",
+      "bytes": 14242,
+      "sha256": "261714beeb4e74e7a931e293819471d5567ce1ef5c647997cacca6e0288febca"
+    },
+    {
+      "path": "assets/core/auc_aco000870.jpg",
+      "bytes": 10918,
+      "sha256": "c9971ae2a5f457e2f8f15bd22cd324fb093553e50d361df8087c56452cd22daa"
+    },
+    {
+      "path": "assets/core/columbia_aco000354.jpg",
+      "bytes": 13059,
+      "sha256": "4e18075fed90b7303e314913be3a5d97a3e1c8b987012752386e5a50c36814e6"
+    },
+    {
+      "path": "assets/core/columbia_aco000415.jpg",
+      "bytes": 24907,
+      "sha256": "efd6ce91bfee1996eca819375c7224a3b818abf6c2d9e535eb07de450662ef2d"
+    },
+    {
+      "path": "assets/core/columbia_aco000619.jpg",
+      "bytes": 10971,
+      "sha256": "32473e0c8315afe2a11386116ffde2a7090e38fcbb62433b2892c4b4fe2faecd"
+    },
+    {
+      "path": "assets/core/columbia_aco000655.jpg",
+      "bytes": 9892,
+      "sha256": "8d81e6a68771455c62090380d588713b79b21dc49e105285293a6e3ee35c37c8"
+    },
+    {
+      "path": "assets/core/columbia_aco000697.jpg",
+      "bytes": 10087,
+      "sha256": "40053815f25bc3a3c8f387757189415b1371320b0e9a922d31e7edaec4b6d9a9"
+    },
+    {
+      "path": "assets/core/columbia_aco001472.jpg",
+      "bytes": 10547,
+      "sha256": "0faa725f4031af2007f30df2a981a8ebe40f44796784eff4f30d118b78591be8"
+    },
+    {
+      "path": "assets/core/columbia_aco001473.jpg",
+      "bytes": 10849,
+      "sha256": "86a43f0ccd2f3e1002c1070ed9bf6f6eb81379670a9c686ee2827916175ebb3a"
+    },
+    {
+      "path": "assets/core/columbia_aco001474.jpg",
+      "bytes": 10917,
+      "sha256": "fb1ac76c14a650eb517e8a2dacae95c3253b834eded6bd71d934d73ba6e4e3d0"
+    },
+    {
+      "path": "assets/core/columbia_aco001475.jpg",
+      "bytes": 9616,
+      "sha256": "b2f3b9dd7a515dfdf25e68097edd2f7ddda51234cebc241eeaa8e0c01c27298b"
+    },
+    {
+      "path": "assets/core/columbia_aco003601.jpg",
+      "bytes": 9389,
+      "sha256": "2930b741de29101776cc2bbe86ad8b82285c3bd9a9b7feb10de7c26817cbd6c0"
+    },
+    {
+      "path": "assets/core/columbia_aco003602.jpg",
+      "bytes": 9867,
+      "sha256": "40dae0eab153ac869a43047bed58edc504abe0b7fff263ac00431501e8223f25"
+    },
+    {
+      "path": "assets/core/columbia_aco003603.jpg",
+      "bytes": 8849,
+      "sha256": "22f8abdc8a636578fcfff73ec32c4616b876fcb03787783cdc0cd5887d2e6cb4"
+    },
+    {
+      "path": "assets/core/columbia_aco003751.jpg",
+      "bytes": 9153,
+      "sha256": "6ee8f761c729a1ee1d018314a6572a3639a746a063c4658a47e4dff07ce7633c"
+    },
+    {
+      "path": "assets/core/columbia_aco003752.jpg",
+      "bytes": 8741,
+      "sha256": "87ca7d50bd8aac69e716035b1a2606d0ca221651f2c4b3494468903f3442e415"
+    },
+    {
+      "path": "assets/core/columbia_aco003834.jpg",
+      "bytes": 12232,
+      "sha256": "8cb617e2e3b5e36672a2ea5be0866fcf631c6ed02c5304d1bf5f73c1f8a6fc01"
+    },
+    {
+      "path": "assets/core/cornell_aco000327.jpg",
+      "bytes": 17046,
+      "sha256": "2283dd514028b791cb45fa1aed8649f869a627d624050a552cac8374a99e64aa"
+    },
+    {
+      "path": "assets/core/cornell_aco000328.jpg",
+      "bytes": 13893,
+      "sha256": "c565ac7e4c6f85a50580b98cda58d529a89ef4d7bb645aac39f027e5538d87f6"
+    },
+    {
+      "path": "assets/core/cornell_aco000329.jpg",
+      "bytes": 18597,
+      "sha256": "9aeec2a471f2970527f1b393125b7339e6ecf6af5ccfd41f6e45cc1ecdfef339"
+    },
+    {
+      "path": "assets/core/cornell_aco000330.jpg",
+      "bytes": 15864,
+      "sha256": "66339a25c8f8abae733d43be3c1b87e6fbbd9058e14fb0a0bfebc96dced292b6"
+    },
+    {
+      "path": "assets/core/cornell_aco000331.jpg",
+      "bytes": 18770,
+      "sha256": "c3831f1d6905465d9df5908b752ab6d98234d5e7ab6633f4a975605b2b79cc50"
+    },
+    {
+      "path": "assets/core/islamhouse-2430.jpg",
+      "bytes": 13619,
+      "sha256": "9b04b64b4ad71d80066242adb77cb632c07131c6b8da23eb3cb9f34af18ec1d1"
+    },
+    {
+      "path": "assets/core/islamhouse-5271.jpg",
+      "bytes": 11681,
+      "sha256": "bd69dfc0900f35d70ecf2119bf2eb9657ee3b5597c82d25fa370f2b1bd9f8501"
+    },
+    {
+      "path": "assets/core/islamhouse-72992.jpg",
+      "bytes": 35719,
+      "sha256": "76bd6ca1e7bc229d0fe50988dbf18bbcfccf5557798f1088f348cc3ef9cb3da9"
+    },
+    {
+      "path": "assets/core/princeton_aco000745.jpg",
+      "bytes": 11504,
+      "sha256": "48fb875bbb26c01939db4e75b3622c7c0aa2d1c816ff0ef760888adc30be9de8"
+    }
+  ]
+}

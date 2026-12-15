@@ -1,0 +1,6 @@
+reportlab==4.5.1
+arabic-reshaper==3.0.0
+python-bidi>=0.6,<0.7
+uharfbuzz==0.57.0
+fonttools==4.69.1
+pypdfium2>=4.30,<6

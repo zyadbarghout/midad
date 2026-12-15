@@ -1,0 +1,4 @@
+-r requirements.txt
+httpx>=0.28,<1
+voicetut-tts @ https://github.com/MohammedAly22/VoiceTuT-TTS/archive/44cba00cd3ddb04b5213353e19e960045e332da7.zip
+# The OmniVoice backbone is installed by tools/setup-voice.ps1 after PyTorch.

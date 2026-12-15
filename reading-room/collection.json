@@ -1,0 +1,317 @@
+[
+  {
+    "id": "riyad",
+    "title": "رياض الصالحين",
+    "author": "النووي",
+    "version": "0676Nawawi.RiyadSalihin.Shamela0012014-ara1",
+    "edition": "http://www.worldcat.org/oclc/962919075 (1998 edition) :: شعيب الأرنؤوط :: مؤسسة الرسالة، بيروت، لبنان",
+    "pages": 278,
+    "issues": [
+      "NO_MAJOR_ISSUES",
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0676Nawawi/0676Nawawi.RiyadSalihin/0676Nawawi.RiyadSalihin.Shamela0012014-ara1.mARkdown"
+  },
+  {
+    "id": "muwatta",
+    "title": "الموطأ",
+    "author": "مالك بن أنس",
+    "version": "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1",
+    "edition": "http://www.worldcat.org/oclc/1006303916 :: محمد مصطفى الأعظمي :: مؤسسة زايد بن سلطان آل نهيان للأعمال الخيرية والإنسانية - أبو ظبي - الإمارات",
+    "pages": 384,
+    "issues": [
+      "PAGINATION",
+      "HTML_TAGS",
+      "CLEANED_VERSION",
+      "PRIMARY_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0179MalikIbnAnas/0179MalikIbnAnas.Muwatta/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.completed"
+  },
+  {
+    "id": "adab",
+    "title": "الأدب المفرد",
+    "author": "البخاري",
+    "version": "0256Bukhari.AdabMufrad.JK000011-ara1",
+    "edition": "محمد فؤاد عبدالباقي :: بيروت :: 1409 - 1989 :: دار البشائر الإسلامية",
+    "pages": 167,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0256Bukhari/0256Bukhari.AdabMufrad/0256Bukhari.AdabMufrad.JK000011-ara1"
+  },
+  {
+    "id": "umdat-ahkam",
+    "title": "عمدة الأحكام",
+    "author": "عبد الغني المقدسي",
+    "version": "0600CabdGhaniMaqdisi.CumdatAhkam.Shamela0006075-ara1",
+    "edition": "محمود الأرناؤوط :: دار الثقافة العربية، دمشق - بيروت، مؤسسة قرطبة، مدينة الأندلس",
+    "pages": 68,
+    "issues": [
+      "UPSTREAM_REVIEW_NOT_RECORDED"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0600CabdGhaniMaqdisi/0600CabdGhaniMaqdisi.CumdatAhkam/0600CabdGhaniMaqdisi.CumdatAhkam.Shamela0006075-ara1"
+  },
+  {
+    "id": "bulugh",
+    "title": "بلوغ المرام",
+    "author": "ابن حجر العسقلاني",
+    "version": "0852IbnHajarCasqalani.BulughMaram.Shamela0009111-ara1",
+    "edition": "سمير بن أمين الزهري :: دار الفلق - الرياض",
+    "pages": 149,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.BulughMaram/0852IbnHajarCasqalani.BulughMaram.Shamela0009111-ara1"
+  },
+  {
+    "id": "quduri",
+    "title": "مختصر القدوري",
+    "author": "أبو الحسين القدوري",
+    "version": "0428AbuHusaynQuduri.Mukhtasar.Sham19Y0124336-ara1",
+    "edition": "كامل محمد محمد عويضة :: الأولى، 1418ه - 1997م :: دار الكتب العلمية",
+    "pages": 95,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0428AbuHusaynQuduri/0428AbuHusaynQuduri.Mukhtasar/0428AbuHusaynQuduri.Mukhtasar.Sham19Y0124336-ara1"
+  },
+  {
+    "id": "umdat-fiqh",
+    "title": "عمدة الفقه",
+    "author": "ابن قدامة المقدسي",
+    "version": "0620IbnQudamaMaqdisi.CumdatFiqh.JK000287-ara1",
+    "edition": "عبد الله سفر العبدلي , محمد دغيليب العتيبي :: الطائف :: مكتبة الطرفين",
+    "pages": 64,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0620IbnQudamaMaqdisi/0620IbnQudamaMaqdisi.CumdatFiqh/0620IbnQudamaMaqdisi.CumdatFiqh.JK000287-ara1"
+  },
+  {
+    "id": "bidayat-mujtahid",
+    "title": "بداية المجتهد ونهاية المقتصد",
+    "author": "ابن رشد الحفيد",
+    "version": "0595IbnRushdHafid.BidayatMujtahid.JK000222-ara1",
+    "edition": "بيروت :: دار الفكر",
+    "pages": 660,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0595IbnRushdHafid/0595IbnRushdHafid.BidayatMujtahid/0595IbnRushdHafid.BidayatMujtahid.JK000222-ara1"
+  },
+  {
+    "id": "ibn-hisham",
+    "title": "السيرة النبوية لابن هشام",
+    "author": "ابن هشام",
+    "version": "0213IbnHisham.SiraNabawiyya.Shamela0023833-ara1",
+    "edition": "مصطفى السقا وإبراهيم الأبياري وعبد الحفيظ الشلبي :: شركة مكتبة ومطبعة مصطفى البابي الحلبي وأولاده بمصر",
+    "pages": 621,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0213IbnHisham/0213IbnHisham.SiraNabawiyya/0213IbnHisham.SiraNabawiyya.Shamela0023833-ara1.completed"
+  },
+  {
+    "id": "prophets-kathir",
+    "title": "قصص الأنبياء لابن كثير",
+    "author": "ابن كثير",
+    "version": "0774IbnKathir.QisasAnbiya.Shia003721Vols-ara1",
+    "edition": "مصطفى عبد الواحد :: 1388 - 1968 م",
+    "pages": 388,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0774IbnKathir/0774IbnKathir.QisasAnbiya/0774IbnKathir.QisasAnbiya.Shia003721Vols-ara1"
+  },
+  {
+    "id": "arbain",
+    "title": "الأربعون النووية",
+    "author": "النووي",
+    "version": "0676Nawawi.ArbacunaNawawiyya.Shamela0012836-ara1",
+    "edition": "دار المنهاج للنشر والتوزيع، لبنان - بيروت",
+    "pages": 9,
+    "issues": [
+      "MISSING_PARTS",
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0676Nawawi/0676Nawawi.ArbacunaNawawiyya/0676Nawawi.ArbacunaNawawiyya.Shamela0012836-ara1.mARkdown"
+  },
+  {
+    "id": "tibyan",
+    "title": "التبيان في آداب حملة القرآن",
+    "author": "النووي",
+    "version": "0676Nawawi.Tibyan.JK000125-ara1",
+    "edition": "دمشق :: 1403هـ - 1983م :: الوكالة العامة للتوزيع",
+    "pages": 51,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0676Nawawi/0676Nawawi.Tibyan/0676Nawawi.Tibyan.JK000125-ara1"
+  },
+  {
+    "id": "bustan",
+    "title": "بستان العارفين",
+    "author": "النووي",
+    "version": "0676Nawawi.BustanCarifin.JK009329-ara1",
+    "edition": "بسام عبد الوهاب الجابي :: بيروت/ لبنان :: 1424 هـ - 2003م :: دار ابن حزم",
+    "pages": 41,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0676Nawawi/0676Nawawi.BustanCarifin/0676Nawawi.BustanCarifin.JK009329-ara1"
+  },
+  {
+    "id": "shamail",
+    "title": "الشمائل المحمدية",
+    "author": "الترمذي",
+    "version": "0279Tirmidhi.ShamailMuhammadiyya.JK000139-ara1",
+    "edition": "سيد عباس الجليمي :: بيروت :: 1412 :: مؤسسة الكتب الثقافية",
+    "pages": 54,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0279Tirmidhi/0279Tirmidhi.ShamailMuhammadiyya/0279Tirmidhi.ShamailMuhammadiyya.JK000139-ara1"
+  },
+  {
+    "id": "waraqat",
+    "title": "الورقات",
+    "author": "الجويني",
+    "version": "0478ImamHaramaynJuwayni.Waraqat.JK000308-ara1",
+    "edition": "د. عبد اللطيف محمد العبد",
+    "pages": 4,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0478ImamHaramaynJuwayni/0478ImamHaramaynJuwayni.Waraqat/0478ImamHaramaynJuwayni.Waraqat.JK000308-ara1"
+  },
+  {
+    "id": "tahawiyya",
+    "title": "متن العقيدة الطحاوية",
+    "author": "الطحاوي",
+    "version": "0321Tahawi.MatnCaqida.JK000126-ara1",
+    "edition": "محمد ناصر الدين الألباني :: بيروت :: 1398هـ - 1978م :: المكتب الإسلامي",
+    "pages": 6,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0321Tahawi/0321Tahawi.MatnCaqida/0321Tahawi.MatnCaqida.JK000126-ara1"
+  },
+  {
+    "id": "nukhba",
+    "title": "نخبة الفكر في مصطلح أهل الأثر",
+    "author": "ابن حجر العسقلاني",
+    "version": "0852IbnHajarCasqalani.NukhbatFikar.JK000434-ara1",
+    "edition": "ضمن كتاب سبل السلام :: بيروت :: دار إحياء التراث العرب",
+    "pages": 5,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0852IbnHajarCasqalani/0852IbnHajarCasqalani.NukhbatFikar/0852IbnHajarCasqalani.NukhbatFikar.JK000434-ara1"
+  },
+  {
+    "id": "alfiyya",
+    "title": "ألفية ابن مالك",
+    "author": "ابن مالك",
+    "version": "0672IbnMalik.Alfiyya.Shamela0008522-ara1",
+    "edition": "دار التعاون",
+    "pages": 25,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0672IbnMalik/0672IbnMalik.Alfiyya/0672IbnMalik.Alfiyya.Shamela0008522-ara1"
+  },
+  {
+    "id": "akhlaq",
+    "title": "الأخلاق والسير في مداواة النفوس",
+    "author": "ابن حزم",
+    "version": "0456IbnHazm.AkhlaqWaSiyar.JK000426-ara1",
+    "edition": "بلا :: بيروت :: 1399هـ - 1979م :: دار الآفاق الجديدة",
+    "pages": 35,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0456IbnHazm/0456IbnHazm.AkhlaqWaSiyar/0456IbnHazm.AkhlaqWaSiyar.JK000426-ara1"
+  },
+  {
+    "id": "bidaya-hidaya",
+    "title": "بداية الهداية",
+    "author": "الغزالي",
+    "version": "0505Ghazali.BidayatHidaya.Shamela0012718-ara1",
+    "edition": "الدكتور محمد زينهم محمد عزب :: مكتبة مدبولي، القاهرة",
+    "pages": 33,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0505Ghazali/0505Ghazali.BidayatHidaya/0505Ghazali.BidayatHidaya.Shamela0012718-ara1"
+  },
+  {
+    "id": "munqidh",
+    "title": "المنقذ من الضلال",
+    "author": "الغزالي",
+    "version": "0505Ghazali.Munqidh.JK009330-ara1",
+    "edition": "محمد محمد جابر :: بيروت / لبنان :: لا يوجد :: المكتبة الثقافية",
+    "pages": 28,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0505Ghazali/0505Ghazali.Munqidh/0505Ghazali.Munqidh.JK009330-ara1"
+  },
+  {
+    "id": "usul-tafsir",
+    "title": "مقدمة في أصول التفسير",
+    "author": "ابن تيمية",
+    "version": "0728IbnTaymiyya.MuqaddimaFiUsulTafsir.Shamela0012081-ara1",
+    "edition": "دار مكتبة الحياة، بيروت، لبنان",
+    "pages": 21,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0728IbnTaymiyya/0728IbnTaymiyya.MuqaddimaFiUsulTafsir/0728IbnTaymiyya.MuqaddimaFiUsulTafsir.Shamela0012081-ara1"
+  },
+  {
+    "id": "ahl-quran",
+    "title": "أخلاق أهل القرآن",
+    "author": "الآجري",
+    "version": "0360AbuBakrAjurri.AkhlaqAhlQuran.Shamela0010531-ara1",
+    "edition": "الشيخ محمد عمرو عبد اللطيف بإشراف المكتب السلفي لتحقيق التراث :: دار الكتب العلمية، بيروت - لبنان",
+    "pages": 30,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0360AbuBakrAjurri/0360AbuBakrAjurri.AkhlaqAhlQuran/0360AbuBakrAjurri.AkhlaqAhlQuran.Shamela0010531-ara1"
+  },
+  {
+    "id": "adab-fatwa",
+    "title": "آداب الفتوى",
+    "author": "النووي",
+    "version": "0676Nawawi.AdabFatwa.JK000237-ara1",
+    "edition": "بسام عبد الوهاب الجابي :: دمشق :: 1408 :: دار الفكر",
+    "pages": 19,
+    "issues": [
+      "PRIMARY_VERSION",
+      "CLEANED_VERSION"
+    ],
+    "source": "https://github.com/OpenITI/RELEASE/blob/cfc4157a3cf2054c0888f133970a4eaa3e22e58c/data/0676Nawawi/0676Nawawi.AdabFatwa/0676Nawawi.AdabFatwa.JK000237-ara1"
+  }
+]

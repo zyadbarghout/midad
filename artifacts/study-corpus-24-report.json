@@ -1,0 +1,418 @@
+{
+  "format": "midad-study-corpus-report",
+  "revision": "cfc4157a3cf2054c0888f133970a4eaa3e22e58c",
+  "normalization": "NFKC; remove combining marks; compare letters and numbers in order. Punctuation/layout are excluded.",
+  "books": [
+    {
+      "id": "riyad",
+      "pages": 278,
+      "words": 126553,
+      "pdfBytes": 2101237,
+      "pdfSha256": "63969d5cc82e9e5080e8217b1da2f4641212a6daffd246078145a881bec49655",
+      "textSha256": "44a5ab66345edb73e9ea833ebb5617089077d250cb7bc1f96b94529e3b6e0be2",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "NO_MAJOR_ISSUES",
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "muwatta",
+      "pages": 384,
+      "words": 155627,
+      "pdfBytes": 2633773,
+      "pdfSha256": "caef05a4ea182b1424dfe85a59bb01c7659ae82b2f7351fc1176ba36a76397f7",
+      "textSha256": "1fe325077e48c95b2d7cfc03d7e05971978eb49098ede804dcc2b8c3f1b83bcb",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PAGINATION",
+        "HTML_TAGS",
+        "CLEANED_VERSION",
+        "PRIMARY_VERSION"
+      ],
+      "excludedEditorialCharacters": 554684,
+      "unmappedSourceWords": 155627
+    },
+    {
+      "id": "adab",
+      "pages": 167,
+      "words": 79691,
+      "pdfBytes": 1288999,
+      "pdfSha256": "1d9ac207124893f5e006fec04b7c8d60be6318af41755bd5c22e2d4d7d1d5911",
+      "textSha256": "abc33ebef168857a1727afa41521edf3c4f5d97bd325a26e1d56c66e976e2174",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "umdat-ahkam",
+      "pages": 68,
+      "words": 26352,
+      "pdfBytes": 521095,
+      "pdfSha256": "52a588e52a95c8ddcbdc96ad20c97f5d3188be37761f8498a8ca4ce2ad5cb46b",
+      "textSha256": "617f3a3101297a430db74ed6607b8df95d4bbe12457aac95fada90066da16bb0",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "UPSTREAM_REVIEW_NOT_RECORDED"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 25688
+    },
+    {
+      "id": "bulugh",
+      "pages": 149,
+      "words": 56672,
+      "pdfBytes": 1051659,
+      "pdfSha256": "d5f0d71ce644575c7791323ac29e2a735c439ec002ec4474abd69eff8e8e56e7",
+      "textSha256": "b6beaeca2771d13571218ec07e10e10bff77daade69b31f332293e6a4b482942",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 55696
+    },
+    {
+      "id": "quduri",
+      "pages": 95,
+      "words": 42722,
+      "pdfBytes": 725449,
+      "pdfSha256": "f2297bae7fab1cd6a3fa8793b17e402a4b01dc37195ebf68d86697ce8b9b0582",
+      "textSha256": "b0ac9ad19c17e6a08c719b5adeb75b104f4a2620e343ed30ced9cc020829b3a7",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 189
+    },
+    {
+      "id": "umdat-fiqh",
+      "pages": 64,
+      "words": 29424,
+      "pdfBytes": 522544,
+      "pdfSha256": "6417c58326c6616ab21e6508fcdce9b8fd26e3776d4c2be57272d48399bd753c",
+      "textSha256": "f95120decd7d62aacb2bb6e59b2506e1ebac3c9a302dd5422bfba332efac26d8",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "bidayat-mujtahid",
+      "pages": 660,
+      "words": 306426,
+      "pdfBytes": 4859823,
+      "pdfSha256": "5a57d7ce4546ea5387cf457956d1212f42e3c6e7704f25ce6f372156bc300cc9",
+      "textSha256": "aa3082bc5e00b94e9e847f216d67ec82d4a38e92b304049c185a7d64ecb8f194",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "ibn-hisham",
+      "pages": 621,
+      "words": 281440,
+      "pdfBytes": 4663773,
+      "pdfSha256": "b498c4f7cdd24e433e5accb070a62b18be9ded9c4a613e82b3428a26b0b1fc9e",
+      "textSha256": "6b89ccbdc9c6253efbfee5d560a2aeed415ab4c30e45b960dc79b924d4c538a6",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "prophets-kathir",
+      "pages": 388,
+      "words": 171272,
+      "pdfBytes": 2991240,
+      "pdfSha256": "f0fd7bedd730f379d7e7de4d4cdc5e0d513a003f10c271eeb113a5cb84704441",
+      "textSha256": "35042e0677aaf1df674534eac9453248c111f3aa4b60457d92225d0ba69c15ca",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "arbain",
+      "pages": 9,
+      "words": 3465,
+      "pdfBytes": 110024,
+      "pdfSha256": "11fe2249dcc0ae36c68a7ef80c434ee71243b51fbbe8087b3feb9b58b5ccdf8b",
+      "textSha256": "a7388677a54d272aa6ff48714b3c9f90933379a9d5cd2541a6d922e05e3b5f2e",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "MISSING_PARTS",
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 2065
+    },
+    {
+      "id": "tibyan",
+      "pages": 51,
+      "words": 22614,
+      "pdfBytes": 421067,
+      "pdfSha256": "a695515d7a19fecce48f67eb414205f680155b1f4901c78a9b42eb042b84854d",
+      "textSha256": "a9d467b0123076b079ce73d2b0352a7b052aa5306ef625ef45d6a1ca6f105625",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "bustan",
+      "pages": 41,
+      "words": 17290,
+      "pdfBytes": 341778,
+      "pdfSha256": "cbbdbca940622b727b17c692c218752079e19e7b42e5559787cfcb6a1c76315e",
+      "textSha256": "6c6fab9a2f038d0cc5c6ea9492b6174649748b5f91f0d238d275f4a4c3c51fe8",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "shamail",
+      "pages": 54,
+      "words": 24417,
+      "pdfBytes": 437686,
+      "pdfSha256": "219d1bf5efcb13a747dc42abc1cd4cb06e13bc82b78c960aaa1e0eb86a9400ad",
+      "textSha256": "bbcf9541c7d0975e51f87fd987c94138acaa35039d44002d876fe6dc1afc2e43",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "waraqat",
+      "pages": 4,
+      "words": 1659,
+      "pdfBytes": 78995,
+      "pdfSha256": "49ddf972e0a2dfd7c34b00476b58c4b596a23edca3c9c450a59ed2108c9423ee",
+      "textSha256": "ad912b27ef03e2371b2fb7b3310dc0a4a9f2b9629f0a0c3d217c6a7c2ea59bcf",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "tahawiyya",
+      "pages": 6,
+      "words": 2300,
+      "pdfBytes": 90510,
+      "pdfSha256": "d3243606eeca12a2926ba68fc46616f0034db35109c23b091a0a7eb74895f425",
+      "textSha256": "d5aeb3757146567208313cb8994e7a79553ffb7fb36948d4c096a53cdc90aba0",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "nukhba",
+      "pages": 5,
+      "words": 2014,
+      "pdfBytes": 88858,
+      "pdfSha256": "764667b2d0b5f3c79b8c4df7e06d1e0daa23a834554785e275dbd1681137ed44",
+      "textSha256": "b81c6ab97bde128cc5fb1fc4181f61ca6f8cf14a1dcd06ca389bf1e2f97460aa",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "alfiyya",
+      "pages": 25,
+      "words": 9907,
+      "pdfBytes": 228332,
+      "pdfSha256": "4dd0cc19cc16a6a0389c68aebc90f03d733e5911e05d9cf7814895648a4fac93",
+      "textSha256": "cf1b6e11e6e6a1772fec43562e702ba0f3e7ff9cb255c21d08f82f8eb9bf80e2",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "akhlaq",
+      "pages": 35,
+      "words": 15821,
+      "pdfBytes": 312302,
+      "pdfSha256": "c64c10150be0b0a9f4c2ebcda4f1e064bf21e134ec344b489c81ee253bb8e15e",
+      "textSha256": "3f9c25b305d37a45d449c2cd2bab6764f7dde3ec50765dde12f7f886bcfc6d9a",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "bidaya-hidaya",
+      "pages": 33,
+      "words": 14328,
+      "pdfBytes": 293890,
+      "pdfSha256": "1cef74c19d66e4aaac8cbbed2f59f7191ecbd59422527268dc6b70db1ba3b9a8",
+      "textSha256": "37e382b6bc12c0a47c89919020f11d92ca9d089d831b28c8c825709284f78263",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "munqidh",
+      "pages": 28,
+      "words": 11083,
+      "pdfBytes": 260271,
+      "pdfSha256": "cabc79b99de95aee81458ae8009545cc94cd1db06171e9692bcf7fecbe7d640c",
+      "textSha256": "f4b86dd17a5ed4d8ff024dffc054766abfab29148dcc7d3f0616666858150951",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "usul-tafsir",
+      "pages": 21,
+      "words": 8942,
+      "pdfBytes": 202944,
+      "pdfSha256": "57d1db102fe547a0c9ba5451e7f14f20ce6ac1f4cd797eb5fb85911fca71fb1a",
+      "textSha256": "5977c03f3d223b6d79178cd97d543a6211278c08f176ff4680264314cdf39adf",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    },
+    {
+      "id": "ahl-quran",
+      "pages": 30,
+      "words": 12640,
+      "pdfBytes": 271269,
+      "pdfSha256": "624f9c41b6b20c0b885b5b08963e10aa4cd768afd158a355a61dc42372c1523b",
+      "textSha256": "3f565cc71bbace907ec735af3f09a6344a500b689c87e9e3583f0cee0eb09d07",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 8111
+    },
+    {
+      "id": "adab-fatwa",
+      "pages": 19,
+      "words": 8124,
+      "pdfBytes": 185907,
+      "pdfSha256": "9729bfd7445ce63a1edc94da729f01ed937e7c270709e8f183a36be2feab8204",
+      "textSha256": "992ccec6dca3b2d50095f21aa5a0104bb635a4d2e7eba33fc9febef96a57f6bf",
+      "parser": "pypdf glyph maps in logical content order",
+      "normalizedWordFidelity": 1.0,
+      "editoriallyVerified": false,
+      "sourceIssues": [
+        "PRIMARY_VERSION",
+        "CLEANED_VERSION"
+      ],
+      "excludedEditorialCharacters": 0,
+      "unmappedSourceWords": 0
+    }
+  ]
+}

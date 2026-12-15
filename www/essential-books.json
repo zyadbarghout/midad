@@ -1,0 +1,301 @@
+{
+  "checkedAt": "2026-10-22",
+  "description": "Selected foundational works and reference collections in the requested Sunni study traditions. Editions, abridgments and available volumes are identified separately.",
+  "works": [
+    {
+      "id": "nawawi40",
+      "title": "الأربعون النووية",
+      "author": "الإمام النووي",
+      "category": "حديث",
+      "kind": "متن",
+      "coverage": "متن الأربعين — إصدار دار السلام، 32 صفحة",
+      "editions": [
+        "islamhouse-5271"
+      ]
+    },
+    {
+      "id": "riyad",
+      "title": "رياض الصالحين",
+      "author": "الإمام النووي",
+      "category": "حديث",
+      "kind": "مجموعة أحاديث",
+      "coverage": "طبعة كاملة في ملف واحد، مع الاحتفاظ بتفاصيل المحقق في المصدر",
+      "editions": [
+        "aub_aco000277"
+      ]
+    },
+    {
+      "id": "bukhari",
+      "title": "صحيح البخاري",
+      "author": "الإمام محمد بن إسماعيل البخاري",
+      "category": "حديث",
+      "kind": "مجموعة أحاديث",
+      "coverage": "ملف الكتاب المعروض للتنزيل لدى IslamHouse — ليس مختصراً أو شرحاً بديلاً",
+      "editions": [
+        "islamhouse-72992"
+      ]
+    },
+    {
+      "id": "muslim",
+      "title": "صحيح مسلم",
+      "author": "الإمام مسلم بن الحجاج",
+      "category": "حديث",
+      "kind": "مجموعة أحاديث",
+      "coverage": "المجلدان الأول والثاني من الطبعة المفهرسة",
+      "editions": [
+        "columbia_aco003751",
+        "columbia_aco003752"
+      ]
+    },
+    {
+      "id": "muwatta",
+      "title": "الموطأ",
+      "author": "الإمام مالك بن أنس",
+      "category": "حديث",
+      "kind": "حديث وفقه",
+      "coverage": "طبعة تاريخية في ملف واحد؛ تراجع الرواية وبيانات الطبعة في المصدر",
+      "editions": [
+        "columbia_aco000415"
+      ]
+    },
+    {
+      "id": "bulugh",
+      "title": "بلوغ المرام من أدلة الأحكام",
+      "author": "ابن حجر العسقلاني",
+      "category": "حديث",
+      "kind": "أحاديث الأحكام",
+      "coverage": "متن في ملف واحد",
+      "editions": [
+        "columbia_aco000354"
+      ]
+    },
+    {
+      "id": "umdat-ahkam",
+      "title": "عمدة الأحكام",
+      "author": "عبد الغني المقدسي",
+      "category": "حديث",
+      "kind": "أحاديث الأحكام",
+      "coverage": "المتن، وليس شرح إحكام الأحكام",
+      "editions": [
+        "columbia_aco000697"
+      ]
+    },
+    {
+      "id": "adab",
+      "title": "الأدب المفرد",
+      "author": "الإمام البخاري",
+      "category": "حديث",
+      "kind": "الآداب والأخلاق",
+      "coverage": "طبعة مفهرسة في ملف واحد؛ أحاديثه ليست كلها على شرط الصحيح",
+      "editions": [
+        "aub_aco000984"
+      ]
+    },
+    {
+      "id": "four-madhhabs",
+      "title": "الفقه على المذاهب الأربعة",
+      "author": "عبد الرحمن الجزيري",
+      "category": "فقه",
+      "kind": "فقه مقارن",
+      "coverage": "المتاح من هذه الطبعة: المجلدات 1–3. لا يمثل ذلك ادعاء اكتمال الطبعات ذات خمسة أجزاء",
+      "complete": false,
+      "editions": [
+        "columbia_aco003601",
+        "columbia_aco003602",
+        "columbia_aco003603"
+      ]
+    },
+    {
+      "id": "bidayat-mujtahid",
+      "title": "بداية المجتهد ونهاية المقتصد",
+      "author": "ابن رشد",
+      "category": "فقه",
+      "kind": "فقه مقارن",
+      "coverage": "جزآن في مجلد مصور واحد بحسب الفهرس",
+      "editions": [
+        "auc_aco000870"
+      ]
+    },
+    {
+      "id": "quduri",
+      "title": "مختصر القدوري",
+      "author": "أبو الحسين القدوري",
+      "category": "فقه",
+      "kind": "متن — الفقه الحنفي",
+      "coverage": "متن في ملف واحد",
+      "editions": [
+        "columbia_aco000619"
+      ]
+    },
+    {
+      "id": "umdat-fiqh",
+      "title": "عمدة الفقه",
+      "author": "ابن قدامة المقدسي",
+      "category": "فقه",
+      "kind": "متن — الفقه الحنبلي",
+      "coverage": "متن في ملف واحد",
+      "editions": [
+        "columbia_aco003834"
+      ]
+    },
+    {
+      "id": "ibn-hisham",
+      "title": "السيرة النبوية لابن هشام",
+      "author": "عبد الملك بن هشام",
+      "category": "السيرة",
+      "kind": "سيرة نبوية",
+      "coverage": "أربعة مجلدات من طبعة واحدة — ليست تهذيب السيرة",
+      "editions": [
+        "aub_aco002989",
+        "aub_aco002990",
+        "aub_aco002991",
+        "aub_aco002992"
+      ]
+    },
+    {
+      "id": "shamail",
+      "title": "مختصر الشمائل المحمدية",
+      "author": "أصل الكتاب للإمام الترمذي",
+      "category": "السيرة",
+      "kind": "مختصر — الشمائل",
+      "coverage": "مختصر مفهرس بهذا العنوان؛ لا يقدم بوصفه أصل الشمائل كاملاً",
+      "editions": [
+        "princeton_aco000745"
+      ]
+    },
+    {
+      "id": "prophets-kathir",
+      "title": "قصص الأنبياء",
+      "author": "ابن كثير",
+      "category": "قصص الأنبياء",
+      "kind": "قصص وتفسير وتاريخ",
+      "coverage": "إصدار متاح من المصدر في ملف واحد؛ أخبار التاريخ ليست كلها في درجة واحدة من الثبوت",
+      "editions": [
+        "islamhouse-2430"
+      ]
+    },
+    {
+      "id": "prophets-najjar",
+      "title": "قصص الأنبياء — النجار",
+      "author": "عبد الوهاب النجار",
+      "category": "قصص الأنبياء",
+      "kind": "دراسة قصص الأنبياء",
+      "coverage": "مصدر إضافي في هذا الباب، مع بيان المؤلف وعدم خلطه بكتاب ابن كثير",
+      "editions": [
+        "columbia_aco000655"
+      ]
+    },
+    {
+      "id": "usd-ghabah",
+      "title": "أسد الغابة في معرفة الصحابة",
+      "author": "ابن الأثير",
+      "category": "الصحابة",
+      "kind": "معجم تراجم الصحابة",
+      "coverage": "خمسة مجلدات من مجموعة كورنيل",
+      "editions": [
+        "cornell_aco000327",
+        "cornell_aco000328",
+        "cornell_aco000329",
+        "cornell_aco000330",
+        "cornell_aco000331"
+      ]
+    },
+    {
+      "id": "isabah",
+      "title": "الإصابة في تمييز الصحابة",
+      "author": "ابن حجر العسقلاني",
+      "category": "الصحابة",
+      "kind": "معجم تراجم الصحابة",
+      "coverage": "الأجزاء 1–8 في أربعة ملفات مزدوجة من مجموعة كولومبيا",
+      "editions": [
+        "columbia_aco001472",
+        "columbia_aco001473",
+        "columbia_aco001474",
+        "columbia_aco001475"
+      ]
+    }
+  ],
+  "externalSources": {
+    "islamhouse-5271": {
+      "id": "islamhouse-5271",
+      "title": "الأربعون النووية",
+      "arabic": "الأربعون النووية",
+      "author": "الإمام النووي",
+      "provider": "IslamHouse · دار السلام",
+      "category": "حديث",
+      "source": "https://islamhouse.com/ar/books/5271/",
+      "rights": "Free PDF download offered by IslamHouse for reading. Publisher rights remain with their owners; no public-domain or redistribution license is asserted.",
+      "rightsType": "publisher-free-download",
+      "pages": 32,
+      "year": "طبعة دار السلام كما يعرضها المصدر",
+      "publisher": "دار السلام",
+      "subjects": [
+        "حديث",
+        "الأربعون النووية"
+      ],
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://d1.islamhouse.com/data/ar/ih_books/parts/Forty_Nawawi_Hadith/ar_Forty_Nawawi_Hadith_Dar_Alsalam.pdf",
+          "bytes": 597077,
+          "label": "Source PDF",
+          "importable": true
+        }
+      ]
+    },
+    "islamhouse-72992": {
+      "id": "islamhouse-72992",
+      "title": "صحيح البخاري",
+      "arabic": "صحيح البخاري",
+      "author": "محمد بن إسماعيل البخاري",
+      "provider": "IslamHouse · وزارة الشؤون الإسلامية / دار السلام بحسب صفحة المصدر",
+      "category": "حديث",
+      "source": "https://islamhouse.com/ar/books/72992",
+      "rights": "Free PDF download offered by IslamHouse for reading. Publisher rights remain with their owners; no public-domain or redistribution license is asserted.",
+      "rightsType": "publisher-free-download",
+      "pages": 1672,
+      "year": "تراجع صفحة العنوان في النسخة الأصلية",
+      "publisher": "بيانات الإصدار في الملف الأصلي",
+      "subjects": [
+        "حديث",
+        "صحيح البخاري"
+      ],
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Sahih_AlBukhari.pdf",
+          "bytes": 39049497,
+          "label": "Source PDF",
+          "importable": true
+        }
+      ]
+    },
+    "islamhouse-2430": {
+      "id": "islamhouse-2430",
+      "title": "قصص الأنبياء — ابن كثير",
+      "arabic": "قصص الأنبياء — ابن كثير",
+      "author": "إسماعيل بن عمر ابن كثير",
+      "provider": "IslamHouse",
+      "category": "قصص الأنبياء",
+      "source": "https://islamhouse.com/ar/books/2430",
+      "rights": "Free PDF download offered by IslamHouse for reading. Publisher rights remain with their owners; no public-domain or redistribution license is asserted.",
+      "rightsType": "publisher-free-download",
+      "pages": 747,
+      "year": "تراجع صفحة العنوان في النسخة الأصلية",
+      "publisher": "بيانات الإصدار في الملف الأصلي",
+      "subjects": [
+        "قصص الأنبياء",
+        "ابن كثير"
+      ],
+      "pdfs": [
+        {
+          "quality": "lo",
+          "url": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Prophets_Stories.pdf",
+          "bytes": 12588834,
+          "label": "Source PDF",
+          "importable": true
+        }
+      ]
+    }
+  }
+}

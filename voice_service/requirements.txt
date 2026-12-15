@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20,<1
+pypdfium2==5.14.0
+pypdf==6.21.2
+Pillow>=11,<13

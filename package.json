@@ -1,0 +1,24 @@
+{
+  "name": "midad-islamic-study",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first Islamic books and revision PWA with Capacitor mobile wrapper",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "android": "npx cap sync android && npx cap open android",
+    "ios": "npx cap sync ios && npx cap open ios",
+    "build": "node tools/build-beta.mjs",
+    "build:site": "node tools/build-beta.mjs --package"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  }
+}

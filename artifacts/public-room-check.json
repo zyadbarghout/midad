@@ -1,0 +1,517 @@
+{
+  "url": "https://midad-reading-room.zyadbarghout.chatgpt.site/",
+  "books": 24,
+  "pages": 3235,
+  "matched": [
+    {
+      "name": "adab-fatwa.json",
+      "mime": "application/json",
+      "bytes": 78017,
+      "sha256": "992ccec6dca3b2d50095f21aa5a0104bb635a4d2e7eba33fc9febef96a57f6bf"
+    },
+    {
+      "name": "adab-fatwa.pdf",
+      "mime": "application/pdf",
+      "bytes": 89831,
+      "sha256": "fa31b3d665dba8b2f999b6da9b0eaf90c9ac3ea90223051b2e815a538f1c98e6"
+    },
+    {
+      "name": "adab.json",
+      "mime": "application/json",
+      "bytes": 698925,
+      "sha256": "abc33ebef168857a1727afa41521edf3c4f5d97bd325a26e1d56c66e976e2174"
+    },
+    {
+      "name": "adab.pdf",
+      "mime": "application/pdf",
+      "bytes": 592625,
+      "sha256": "a5f761db29a725e87fb27350cd74a9d882093bf1692bf089fe73e6d45c825baf"
+    },
+    {
+      "name": "ahl-quran.json",
+      "mime": "application/json",
+      "bytes": 117349,
+      "sha256": "3f565cc71bbace907ec735af3f09a6344a500b689c87e9e3583f0cee0eb09d07"
+    },
+    {
+      "name": "ahl-quran.pdf",
+      "mime": "application/pdf",
+      "bytes": 124751,
+      "sha256": "974d04b7697f7866615daf08e878276205f0a804fe80ba7acc4ea1afb47cea12"
+    },
+    {
+      "name": "akhlaq.json",
+      "mime": "application/json",
+      "bytes": 148379,
+      "sha256": "3f9c25b305d37a45d449c2cd2bab6764f7dde3ec50765dde12f7f886bcfc6d9a"
+    },
+    {
+      "name": "akhlaq.pdf",
+      "mime": "application/pdf",
+      "bytes": 154520,
+      "sha256": "96ab6e263b69d2b6294d5030b7f692d4c76675c60ad23322fe4cc628f6f671c9"
+    },
+    {
+      "name": "alfiyya.json",
+      "mime": "application/json",
+      "bytes": 94227,
+      "sha256": "cf1b6e11e6e6a1772fec43562e702ba0f3e7ff9cb255c21d08f82f8eb9bf80e2"
+    },
+    {
+      "name": "alfiyya.pdf",
+      "mime": "application/pdf",
+      "bytes": 109815,
+      "sha256": "a369fd691cad3352b8578f24118d872b5a45aba52723a8c21a502093e35399b5"
+    },
+    {
+      "name": "arbain.json",
+      "mime": "application/json",
+      "bytes": 34212,
+      "sha256": "a7388677a54d272aa6ff48714b3c9f90933379a9d5cd2541a6d922e05e3b5f2e"
+    },
+    {
+      "name": "arbain.pdf",
+      "mime": "application/pdf",
+      "bytes": 50314,
+      "sha256": "a94015f8ea97df6d96dc51af658affd246db8ca0e0af6fccf98a5c2be77b4bee"
+    },
+    {
+      "name": "bidaya-hidaya.json",
+      "mime": "application/json",
+      "bytes": 142590,
+      "sha256": "37e382b6bc12c0a47c89919020f11d92ca9d089d831b28c8c825709284f78263"
+    },
+    {
+      "name": "bidaya-hidaya.pdf",
+      "mime": "application/pdf",
+      "bytes": 146522,
+      "sha256": "f74a4e954b30d2a171c47d757384ca2736470ecde0c1a552823734d637d9e27d"
+    },
+    {
+      "name": "bidayat-mujtahid.json",
+      "mime": "application/json",
+      "bytes": 2875866,
+      "sha256": "aa3082bc5e00b94e9e847f216d67ec82d4a38e92b304049c185a7d64ecb8f194"
+    },
+    {
+      "name": "bidayat-mujtahid.pdf",
+      "mime": "application/pdf",
+      "bytes": 2399863,
+      "sha256": "8b50480e736226621b0e226f5d2389ecded430faaeada7cec6a8020c1258fac6"
+    },
+    {
+      "name": "bulugh.json",
+      "mime": "application/json",
+      "bytes": 524244,
+      "sha256": "b6beaeca2771d13571218ec07e10e10bff77daade69b31f332293e6a4b482942"
+    },
+    {
+      "name": "bulugh.pdf",
+      "mime": "application/pdf",
+      "bytes": 487659,
+      "sha256": "94fb1b57a7d24e2f23b5e883bfb880674474f287e566c15505142b4519e9f8ba"
+    },
+    {
+      "name": "bustan.json",
+      "mime": "application/json",
+      "bytes": 168298,
+      "sha256": "6c6fab9a2f038d0cc5c6ea9492b6174649748b5f91f0d238d275f4a4c3c51fe8"
+    },
+    {
+      "name": "bustan.pdf",
+      "mime": "application/pdf",
+      "bytes": 165136,
+      "sha256": "8c49d48989d7ed2d7ea882bf9c135a2aefe23f29c4a212fb301af3e3a1192b3f"
+    },
+    {
+      "name": "collection.json",
+      "mime": "application/json",
+      "bytes": 14277,
+      "sha256": "7cc6dc24d841b0f951ff2b62d6180cad68074313ffec09257c8d2c28139516a2"
+    },
+    {
+      "name": "ibn-hisham.json",
+      "mime": "application/json",
+      "bytes": 2623701,
+      "sha256": "6b89ccbdc9c6253efbfee5d560a2aeed415ab4c30e45b960dc79b924d4c538a6"
+    },
+    {
+      "name": "ibn-hisham.pdf",
+      "mime": "application/pdf",
+      "bytes": 2276977,
+      "sha256": "71c9006c8c1561ec432258aebeb12694da2b0928e2674c7e9913793587f550e3"
+    },
+    {
+      "name": "icon.svg",
+      "mime": "image/svg+xml",
+      "bytes": 422,
+      "sha256": "714b8bef3d5ca985f4576655e3b40511585f78d0afc516129011d242c9d3418f"
+    },
+    {
+      "name": "index.html",
+      "mime": "text/html",
+      "bytes": 2363,
+      "check": "HTML through the application module matches, host script appended"
+    },
+    {
+      "name": "leaf.js",
+      "mime": "text/javascript",
+      "bytes": 2308,
+      "sha256": "e76fdc02a9c032a85202b845a761434271dd7d8228e2f338a468f0bbb1a35a00"
+    },
+    {
+      "name": "munqidh.json",
+      "mime": "application/json",
+      "bytes": 114861,
+      "sha256": "f4b86dd17a5ed4d8ff024dffc054766abfab29148dcc7d3f0616666858150951"
+    },
+    {
+      "name": "munqidh.pdf",
+      "mime": "application/pdf",
+      "bytes": 124225,
+      "sha256": "c96432b687e70af1f6efe9e3ee8cfc375583a13cfee00f55fbc7d21ebfbb838b"
+    },
+    {
+      "name": "muwatta.json",
+      "mime": "application/json",
+      "bytes": 1369997,
+      "sha256": "1fe325077e48c95b2d7cfc03d7e05971978eb49098ede804dcc2b8c3f1b83bcb"
+    },
+    {
+      "name": "muwatta.pdf",
+      "mime": "application/pdf",
+      "bytes": 1266659,
+      "sha256": "d4f07beaebc53ca4a0f55e5612f2ae293800d67dba5983ac95b31dbc4e7fea88"
+    },
+    {
+      "name": "naskh.ttf",
+      "mime": "application/octet-stream",
+      "bytes": 307592,
+      "sha256": "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f"
+    },
+    {
+      "name": "nukhba.json",
+      "mime": "application/json",
+      "bytes": 20161,
+      "sha256": "b81c6ab97bde128cc5fb1fc4181f61ca6f8cf14a1dcd06ca389bf1e2f97460aa"
+    },
+    {
+      "name": "nukhba.pdf",
+      "mime": "application/pdf",
+      "bytes": 39160,
+      "sha256": "062f77973323cffef9a7bfe1b70142216bfda2916b59c429f7db13b78367c2a5"
+    },
+    {
+      "name": "OFL.txt",
+      "mime": "text/plain",
+      "bytes": 4382,
+      "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af"
+    },
+    {
+      "name": "LICENSE",
+      "mime": "application/octet-stream",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "name": "pdf.js",
+      "mime": "text/javascript",
+      "bytes": 860818,
+      "sha256": "dd13af821c9c3e1778653340d6539a1ba07bc56cba40073a4c727864cf0c232a"
+    },
+    {
+      "name": "pdf.worker.js",
+      "mime": "text/javascript",
+      "bytes": 2229713,
+      "sha256": "07ceb740d746e5d9012fcf9f27d5c7dea09f7d2f5e74f5c8109e5787551a2333"
+    },
+    {
+      "name": "prophets-kathir.json",
+      "mime": "application/json",
+      "bytes": 1651707,
+      "sha256": "35042e0677aaf1df674534eac9453248c111f3aa4b60457d92225d0ba69c15ca"
+    },
+    {
+      "name": "prophets-kathir.pdf",
+      "mime": "application/pdf",
+      "bytes": 1488087,
+      "sha256": "2a8ba5cb6ea8dd4644d239861424271f8383f360115903f180d0a7129364ffc3"
+    },
+    {
+      "name": "quduri.json",
+      "mime": "application/json",
+      "bytes": 402393,
+      "sha256": "b0ac9ad19c17e6a08c719b5adeb75b104f4a2620e343ed30ced9cc020829b3a7"
+    },
+    {
+      "name": "quduri.pdf",
+      "mime": "application/pdf",
+      "bytes": 352953,
+      "sha256": "6794c115de3281e0ca6ba0512b60b73d4b2a5fe313b04796b84af8072784d17a"
+    },
+    {
+      "name": "adab-fatwa.json",
+      "mime": "application/json",
+      "bytes": 40009,
+      "sha256": "d0e23b3d81bee8c1af57a0e7d3784fa4ff92d7fe68c754ec9031c9a3fc8948a4"
+    },
+    {
+      "name": "adab.json",
+      "mime": "application/json",
+      "bytes": 328843,
+      "sha256": "1008fe7dec9fd97e6832424f8c08e50070d0d9c1a74136ecd8670b45a6c5af33"
+    },
+    {
+      "name": "ahl-quran.json",
+      "mime": "application/json",
+      "bytes": 61247,
+      "sha256": "72687b57aef5f8b929fe280c71f48843bcdd19cb6edf5b7c07dc91b6b262f91f"
+    },
+    {
+      "name": "akhlaq.json",
+      "mime": "application/json",
+      "bytes": 70768,
+      "sha256": "cc07f1e8602fb9c9796177d1030cf6e8816fa5a4d9c902f2fae247ac8060ca10"
+    },
+    {
+      "name": "alfiyya.json",
+      "mime": "application/json",
+      "bytes": 49680,
+      "sha256": "b11d3aeb12e8e5b9a581203a41507010598a05462384dfe8f2d1d47ba9190158"
+    },
+    {
+      "name": "arbain.json",
+      "mime": "application/json",
+      "bytes": 19735,
+      "sha256": "aec49f542cde49e1c6eebe1fde713b22110d134e78d42d54c87d0f28545db09c"
+    },
+    {
+      "name": "bidaya-hidaya.json",
+      "mime": "application/json",
+      "bytes": 68886,
+      "sha256": "7f80990c1f430b6844081152f673d82159b09e765b798076b0545a345d1e4ad4"
+    },
+    {
+      "name": "bidayat-mujtahid.json",
+      "mime": "application/json",
+      "bytes": 1352704,
+      "sha256": "97272d2bd32fea4e98e7110e8c7a624a8f022b8036fe12eb7465a3811a9e5511"
+    },
+    {
+      "name": "bulugh.json",
+      "mime": "application/json",
+      "bytes": 311282,
+      "sha256": "e0a2460ec14ae76c4c6191fb84e3908087447fa4d1eeda27ffaa5c8f30e815fa"
+    },
+    {
+      "name": "bustan.json",
+      "mime": "application/json",
+      "bytes": 85247,
+      "sha256": "72bdb01f40abf52f83bb5c3975cd057f8329149585806564daf873535579cace"
+    },
+    {
+      "name": "ibn-hisham.json",
+      "mime": "application/json",
+      "bytes": 1255850,
+      "sha256": "7482e50aa63c18379a9a68aacf0baf4c2e150a7d836d677aa089286372d25213"
+    },
+    {
+      "name": "munqidh.json",
+      "mime": "application/json",
+      "bytes": 60026,
+      "sha256": "d526dfdf36865845de4876abea7fd291f3b3af2428ddc29ac251f73e93d11276"
+    },
+    {
+      "name": "muwatta.json",
+      "mime": "application/json",
+      "bytes": 759053,
+      "sha256": "6634ec730e7963a3d0902c4a0d2724748e4d51329e27de2daebeacf0b363cb48"
+    },
+    {
+      "name": "nukhba.json",
+      "mime": "application/json",
+      "bytes": 10433,
+      "sha256": "100cb5cf6c7618ec827b7f2bdb99773f2a1cf7029473213416e754d9aca4976f"
+    },
+    {
+      "name": "prophets-kathir.json",
+      "mime": "application/json",
+      "bytes": 803039,
+      "sha256": "0e27f4e3429a7b9bd5985cf86298458bfd5600b7860d01e8ef70697f91780654"
+    },
+    {
+      "name": "quduri.json",
+      "mime": "application/json",
+      "bytes": 193717,
+      "sha256": "2c1fca1d18a0e7a512975291eb5b6ab898053806f5bfd7a0afebf359ddc4aa20"
+    },
+    {
+      "name": "riyad.json",
+      "mime": "application/json",
+      "bytes": 587867,
+      "sha256": "f8d2fc62e1f54bab9c1e9ed056a6aed20e78c96fdb8be49bc4423b584a8caf2f"
+    },
+    {
+      "name": "shamail.json",
+      "mime": "application/json",
+      "bytes": 105420,
+      "sha256": "2dfb2fc8f625a564c47922ddbd8504fdbcd7379d1f8e93b06224b2afd69d2fa2"
+    },
+    {
+      "name": "tahawiyya.json",
+      "mime": "application/json",
+      "bytes": 12821,
+      "sha256": "83da5e511009053fd525b47b81f64ed3edbd2745e2905aa7e5bd3f87ed70db6f"
+    },
+    {
+      "name": "tibyan.json",
+      "mime": "application/json",
+      "bytes": 107818,
+      "sha256": "739a594bc69c16c5bbbd8a8492d0224eca3c31a955714e4fdd6cf5420f5eb4d6"
+    },
+    {
+      "name": "umdat-ahkam.json",
+      "mime": "application/json",
+      "bytes": 140715,
+      "sha256": "b091fb7b63e4c9007ca10e55afbacd808ca01fc70eac947c2ea8f4ee58e19851"
+    },
+    {
+      "name": "umdat-fiqh.json",
+      "mime": "application/json",
+      "bytes": 132478,
+      "sha256": "0b7de710b1b877def2a6b5c415e5ab3d8a4ada6b4f2dcbd6802b882e23bc87e5"
+    },
+    {
+      "name": "usul-tafsir.json",
+      "mime": "application/json",
+      "bytes": 43607,
+      "sha256": "e70c7d83adc733427fc94ad9acdbfa99b6365e63a5bb920b9ddd62e9c1c49964"
+    },
+    {
+      "name": "waraqat.json",
+      "mime": "application/json",
+      "bytes": 8531,
+      "sha256": "6110a3e1fdbafa64654215381ccd7a76103ccadcced9c154365dfb06b6f9e309"
+    },
+    {
+      "name": "questions.js",
+      "mime": "text/javascript",
+      "bytes": 5441,
+      "sha256": "e9e7049282090ca326808c611f7293f8d143e803ddcd1a6722cb55dc75bb5b99"
+    },
+    {
+      "name": "riyad.json",
+      "mime": "application/json",
+      "bytes": 1183568,
+      "sha256": "44a5ab66345edb73e9ea833ebb5617089077d250cb7bc1f96b94529e3b6e0be2"
+    },
+    {
+      "name": "riyad.pdf",
+      "mime": "application/pdf",
+      "bytes": 1014104,
+      "sha256": "ba6ad5dfbda9d7603cdc2b124b4bf32c60651b0c935f2e3724e1454864f5701e"
+    },
+    {
+      "name": "room.css",
+      "mime": "text/css",
+      "bytes": 8949,
+      "sha256": "083ed39fb39705a4aafce2f33ac6a4a9909726742f89330d1637a67b94bdcbf9"
+    },
+    {
+      "name": "room.js",
+      "mime": "text/javascript",
+      "bytes": 20538,
+      "sha256": "7f95454d180a195754b74090e258528b996fa8905cc36813ae1f81d84e45301d"
+    },
+    {
+      "name": "search-text.js",
+      "mime": "text/javascript",
+      "bytes": 219,
+      "sha256": "bcfead8026ab49a27894f53c5459fe02852d3dbc03bf1cbd5f3ed2a7f4ab1ff3"
+    },
+    {
+      "name": "shamail.json",
+      "mime": "application/json",
+      "bytes": 215544,
+      "sha256": "bbcf9541c7d0975e51f87fd987c94138acaa35039d44002d876fe6dc1afc2e43"
+    },
+    {
+      "name": "shamail.pdf",
+      "mime": "application/pdf",
+      "bytes": 197066,
+      "sha256": "f3cd8bdd89785850ad796626b8155f25cf9c4662159f6c5c427aaa85ed7be9ae"
+    },
+    {
+      "name": "tahawiyya.json",
+      "mime": "application/json",
+      "bytes": 22007,
+      "sha256": "d5aeb3757146567208313cb8994e7a79553ffb7fb36948d4c096a53cdc90aba0"
+    },
+    {
+      "name": "tahawiyya.pdf",
+      "mime": "application/pdf",
+      "bytes": 40758,
+      "sha256": "6c6fad99cf62a3604d649ed51bee766d38259a9481ef7fd8de8993c7fe0762f6"
+    },
+    {
+      "name": "tibyan.json",
+      "mime": "application/json",
+      "bytes": 218940,
+      "sha256": "a9d467b0123076b079ce73d2b0352a7b052aa5306ef625ef45d6a1ca6f105625"
+    },
+    {
+      "name": "tibyan.pdf",
+      "mime": "application/pdf",
+      "bytes": 208673,
+      "sha256": "1f84b91e47d9f7679323cf678fbdd2c3be2b74e8069e84e04abdcb28c7f9b0d9"
+    },
+    {
+      "name": "umdat-ahkam.json",
+      "mime": "application/json",
+      "bytes": 250162,
+      "sha256": "617f3a3101297a430db74ed6607b8df95d4bbe12457aac95fada90066da16bb0"
+    },
+    {
+      "name": "umdat-ahkam.pdf",
+      "mime": "application/pdf",
+      "bytes": 245480,
+      "sha256": "376ca4369da348f9a3bfaa82711a4c9c3eaab7652302cba94fc21e3d8aac8dcd"
+    },
+    {
+      "name": "umdat-fiqh.json",
+      "mime": "application/json",
+      "bytes": 272909,
+      "sha256": "f95120decd7d62aacb2bb6e59b2506e1ebac3c9a302dd5422bfba332efac26d8"
+    },
+    {
+      "name": "umdat-fiqh.pdf",
+      "mime": "application/pdf",
+      "bytes": 254456,
+      "sha256": "45383df2d98714a17dec723d311c636d712afcb25d9d8ea3da2580915f6e5206"
+    },
+    {
+      "name": "usul-tafsir.json",
+      "mime": "application/json",
+      "bytes": 87924,
+      "sha256": "5977c03f3d223b6d79178cd97d543a6211278c08f176ff4680264314cdf39adf"
+    },
+    {
+      "name": "usul-tafsir.pdf",
+      "mime": "application/pdf",
+      "bytes": 98082,
+      "sha256": "0962b58e84301e0d1acb085da62d7ba7f8780eb932d8e0bf970e972b37791561"
+    },
+    {
+      "name": "waraqat.json",
+      "mime": "application/json",
+      "bytes": 16787,
+      "sha256": "ad912b27ef03e2371b2fb7b3310dc0a4a9f2b9629f0a0c3d217c6a7c2ea59bcf"
+    },
+    {
+      "name": "waraqat.pdf",
+      "mime": "application/pdf",
+      "bytes": 34390,
+      "sha256": "87c5b0528038e60e27ea0b2d8908ce449c5a186f1243edf2d731e8abcefcd9fb"
+    }
+  ]
+}

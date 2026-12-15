@@ -1,0 +1,9 @@
+# Published documents and source maps have byte-level checksums.
+* -text
+*.pdf binary
+*.mp3 binary
+*.ttf binary
+*.webp binary
+*.png binary
+*.wasm binary
+*.gz binary

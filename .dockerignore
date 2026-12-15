@@ -1,0 +1,16 @@
+*
+!Dockerfile
+!www/
+!www/**
+!voice_service/
+!voice_service/**
+!prototype/
+!prototype/corpus.json
+!tools/
+!tools/build-beta.mjs
+!tools/build-standalone.mjs
+**/__pycache__/
+**/*.pyc
+!prototype/room-report.json
+!reading-room/
+!reading-room/**
