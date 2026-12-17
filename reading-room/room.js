@@ -1,5 +1,6 @@
 import {normalizeSearch} from './search-text.js';
 import {topicQuestions} from './questions.js';
+import {printedReader,printPage} from './scans.js';
 import {renderLeaf,closeLeaf} from './leaf.js';
 
 const $=id=>document.getElementById(id);
@@ -22,7 +23,11 @@ function save(){
   catch{warn('تعذّر حفظ التغييرات على هذا الجهاز. صدّر الملاحظات قبل إغلاق الصفحة.');}
 }
 function record(b){return state[b.id]??={page:1,studied:[],notes:{}};}
-function link(b,p=record(b).page){return '#read/'+b.id+'/'+p;}
+function link(b,p=record(b).page){return '#study/'+b.id+'/'+p;}
+function resume(b){
+  const r=record(b);
+  return r.lastView==='study'||!b.scan?link(b):'#scan/'+b.id+'/'+(r.print?.page||b.scan.start);
+}
 const button=(href,label)=>`<a class="btn" href="${href}">${label}</a>`;
 const missing=b=>b.issues.includes('MISSING_PARTS')?'<p class="warn">يشير المصدر إلى نقص في مقدمة هذه النسخة وخاتمتها.</p>':'';
 function seal(n){
@@ -41,7 +46,7 @@ function library(){
   const last=books.find(b=>b.id===state.last);
   room.innerHTML=`<section class="hero">${seal(false)}<small>مكتبة الدراسة &nbsp; / &nbsp; ${books.length} كتابًا</small>
     <h1>مكتبة التراث العربي</h1><p>اختر كتابًا، ودوّن خواطرك، وراجع ما درست.</p>
-    ${last?`<a href="${link(last)}">تابع قراءة ${esc(last.title)} · ص ${record(last).page}</a>`:''}</section>
+    ${last?`<a href="${resume(last)}">تابع قراءة ${esc(last.title)}</a>`:''}</section>
     <div class="tools"><input type="search" id="search" value="${esc(query)}" placeholder="ابحث عن كتاب أو مؤلف" aria-label="ابحث عن كتاب أو مؤلف">
     <div class="filters">${['',...Object.keys(sections)].map(s=>`<button data-section="${s}">${s||'الكل'}</button>`).join('')}</div></div>
     <div id="titles" class="grid"></div>`;
@@ -50,8 +55,8 @@ function library(){
     $('titles').innerHTML=books.filter(b=>(!filter||sections[filter].includes(b.id))&&
       normalizeSearch([b.title,b.author,b.version,b.id].join(' ')).includes(normalizeSearch(query))).map(b=>{
       const num=record(b).studied.length;
-      return `<a class="volume" href="${link(b)}"><div class="cover" style="--hue:${colors[books.indexOf(b)%colors.length]}">${seal(true)}<b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>
-        <strong>${esc(b.title)}</strong><small>${b.pages} صفحة${num?' · درست '+num:''}${b.issues.includes('MISSING_PARTS')?' · نسخة ناقصة':''}</small></a>`;
+      return `<a class="volume" href="${resume(b)}"><div class="cover" style="--hue:${colors[books.indexOf(b)%colors.length]}">${seal(true)}<b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>
+        <strong>${esc(b.title)}</strong><small>${b.pages} صفحة دراسية${num?' · درست '+num:''}${b.issues.includes('MISSING_PARTS')?' · نسخة ناقصة':''}</small></a>`;
     }).join('')||'<p>لا توجد نتائج مطابقة.</p>';
   }
   $('search').oninput=e=>{query=e.target.value;draw();};
@@ -61,7 +66,7 @@ function library(){
 async function reader(b,p,t){
   const data=await pages(b);if(t!==token)return;
   const current=data[p-1],r=record(b);
-  r.page=p;state.last=b.id;save();
+  r.page=p;r.lastView='study';state.last=b.id;save();
   const prev=p>1?button(link(b,p-1),'السابقة'):'';
   const next=p<b.pages?button(link(b,p+1),'التالية'):'';
   room.innerHTML=`<div class="row"><div><a href="#library">المكتبة</a> / ${esc(b.author)}<h1>${esc(b.title)}</h1></div>
@@ -74,10 +79,12 @@ async function reader(b,p,t){
     <div id="paper"><div id="leaf" aria-label="صفحة ${p}"><span>جارٍ فتح طبعة الكتاب…</span></div></div>
     <p id="text" class="arabic" hidden>${esc(current.text)}</p>
     <div class="pager">${prev} ص ${p} ${next}<a class="btn quick primary" href="#quiz/${b.id}/${p}">اختبر نفسك</a></div></article>
-    <aside><div class="panel study"><div class="row"><strong>دراسة الصفحة</strong><small id="progress"></small></div>
+    <aside><div class="panel study"><div class="row"><strong>طبعة الدراسة</strong><small id="progress"></small></div>
     <progress id="meter" aria-label="تقدّم الدراسة" max="${b.pages}"></progress>
+    ${b.scan?button('#scan/'+b.id+'/'+(printPage(b,p)||r.print?.page||b.scan.start),'النسخة المصوّرة'):''}
     <button id="study"></button>
-    <a class="btn primary" href="#quiz/${b.id}/${p}">اختبر نفسك · ٤ أسئلة</a>
+    <a class="btn primary" href="#quiz/${b.id}/${p}">أسئلة الفهم · ٣ أسئلة</a>
+    ${button('#words/'+b.id+'/'+p,'اختيار من متعدد')}
     <small id="score"></small>
     ${button('#topic/'+b.id,'أسئلة حسب الموضوع')}
     ${button('#practice/'+b.id,'مراجعة ما درست')}</div>
@@ -94,7 +101,7 @@ async function reader(b,p,t){
     $('study').setAttribute('aria-pressed',marked);
     $('progress').textContent='درست '+r.studied.length+' من '+b.pages;
     $('meter').value=r.studied.length;
-    $('score').textContent=r.scores?.[p]===undefined?'':'آخر نتيجة في هذه الصفحة · '+r.scores[p]+' من 4';
+    $('score').textContent=r.understood?.[p]===undefined?'':'تقييمك للفهم · '+r.understood[p]+' من 3';
   }
   $('study').onclick=()=>{r.studied=r.studied.includes(p)?r.studied.filter(x=>x!==p):[...r.studied,p];save();show();};
   let reflow=Boolean(state.reflow);
@@ -144,6 +151,17 @@ async function reader(b,p,t){
 }
 function notes(){
   const rows=books.flatMap(b=>Object.entries(record(b).notes).map(([p,note])=>({title:b.title,page:p,note,url:new URL(link(b,p),location.href).href})));
+  for(const b of books){
+    for(const c of Object.values(record(b).comments||{})){
+      rows.push({title:b.title+' · سؤال فهم',page:c.page,note:c.prompt+'\n'+c.note,url:new URL('#quiz/'+b.id+'/'+c.page,location.href).href});
+    }
+    const file=record(b).print;
+    if(!file)continue;
+    for(const n of new Set([...Object.keys(file.notes),...Object.keys(file.marks)])){
+      const note=[file.notes[n],...(file.marks[n]||[]).map(m=>m.text?'«'+m.text+'»':'تظليل منطقة')].filter(Boolean).join('\n');
+      if(note)rows.push({title:b.title+' · النسخة المصورة',page:n,note,url:new URL('#scan/'+b.id+'/'+n,location.href).href});
+    }
+  }
   room.innerHTML=`<div class="row"><h1>دفتر الملاحظات</h1><button id="export" ${rows.length?'':'disabled'}>تصدير الملاحظات</button></div>
     <p>تبقى الملاحظات في هذا المتصفح. يمكنك إرسال الملف الذي تصدّره إلى صاحب المشروع للمراجعة.</p>
     ${rows.map(r=>`<article class="panel"><a href="${esc(r.url)}">${esc(r.title)} · ص ${r.page}</a><p dir="auto" style="white-space:pre-wrap">${esc(r.note)}</p></article>`).join('')||'<p class="panel">لا توجد ملاحظات بعد. افتح كتابًا واكتب ملاحظتك بجانب الصفحة.</p>'}`;
@@ -172,25 +190,27 @@ async function topic(b,t){
     else $('message').textContent='لم نجد مقطعًا كافيًا يطابق هذه الكلمات. جرّب لفظًا أقصر أو وسّع نطاق البحث.';
   };
 }
-async function practice(b,t,page=null,mistakes=false){
+async function practice(b,t,page=null,mistakes=false,words=false){
   if(!b){
-    room.innerHTML=`<h1>المراجعة</h1><p>لكل صفحة أربعة أسئلة. اختر كتابًا أو راجع أخطاءك السابقة.</p>${books.map(v=>{
+    room.innerHTML=`<h1>المراجعة</h1><p>لكل صفحة دراسية ثلاثة أسئلة فهم وتمارين اختيار من متعدد. اختر كتابًا أو راجع أخطاءك السابقة.</p>${books.map(v=>{
       const r=record(v);
       return `<article class="panel"><div class="row"><h2>${esc(v.title)}</h2>درست ${r.studied.length} من ${v.pages}</div>
         <div class="row">${button('#quiz/'+v.id+'/'+r.page,'أسئلة الصفحة '+r.page)}
+        ${button('#words/'+v.id+'/'+r.page,'اختيار من متعدد')}
         ${button('#topic/'+v.id,'حسب الموضوع')}
+        ${r.revisit?.length?button('#revisit/'+v.id,'أسئلة الفهم للمراجعة · '+r.revisit.length):''}
         ${r.studied.length?button('#practice/'+v.id,'مراجعة ما درست'):''}
         ${r.missed?.length?button('#mistakes/'+v.id,'الأخطاء · '+r.missed.length):''}</div></article>`;
     }).join('')}`;
     return;
   }
   const r=record(b);
-  const response=await fetch('./questions/'+b.id+'.json');
+  const response=await fetch((words?'./questions/':'./comprehension/')+b.id+'.json');
   if(!response.ok)throw Error('تعذّر فتح ملف الأسئلة. أعد المحاولة.');
   const bank=await response.json();if(t!==token)return;
-  const row=p=>bank[p-1].map((c,j)=>({...c,id:p+'-'+j}));
+  const row=p=>bank[p-1].map((c,j)=>({...c,page:p,id:p+'-'+j}));
   if(page)return run(b,row(page),'أسئلة الصفحة '+page,page);
-  const items=mistakes?(r.missed||[]).flatMap(id=>{
+  const items=mistakes?((words?r.missed:r.revisit)||[]).flatMap(id=>{
     const [p,i]=id.split('-').map(Number);return row(p)[i]||[];
   }):r.studied.flatMap(row);
   if(!items.length){
@@ -205,18 +225,52 @@ async function practice(b,t,page=null,mistakes=false){
 }
 function run(b,items,title,page){
   const r=record(b),size=items.length;
+  const open=!items[0].choices,history=open?'understood':'scores',misses=open?'revisit':'missed';
+  const review=(open?'#revisit/':'#mistakes/')+b.id;
   let i=0,score=0;
   function show(){
     const c=items[i];
     if(!c){
-      if(page){r.scores??={};r.scores[page]=score;save();}
-      room.innerHTML=`<section class="panel"><small>${esc(b.title)} · ${esc(title)}</small><h1>نتيجتك ${score} من ${size}</h1>
-        <div class="row">${button(link(b,page||r.page),'تابع القراءة')}
+      if(page){r[history]??={};r[history][page]=score;save();}
+      room.innerHTML=`<section class="panel"><small>${esc(b.title)} · ${esc(title)}</small><h1>${open?'تقييمك':'نتيجتك'} ${score} من ${size}</h1>
+        <div class="row">${button(link(b,page||r.page),'تابع الدراسة')}
+        ${r.lastView==='scan'?button(resume(b),'العودة للصورة'):''}
         ${page&&page<b.pages?button(link(b,page+1),'الصفحة التالية'):''}
-        ${r.missed?.length?'<button id="missed">مراجعة الأخطاء ('+r.missed.length+')</button>':''}
+        ${r[misses]?.length?'<button id="missed">مراجعة الأسئلة ('+r[misses].length+')</button>':''}
         <button id="again">إعادة الاختبار</button>${button('#practice','كتب المراجعة')}</div></section>`;
       $('again').onclick=()=>run(b,items,title,page);
-      if($('missed'))$('missed').onclick=()=>location.hash==='#mistakes/'+b.id?route():location.hash='#mistakes/'+b.id;
+      if($('missed'))$('missed').onclick=()=>location.hash===review?route():location.hash=review;
+      return;
+    }
+    if(open){
+      room.innerHTML=`<section class="panel quiz"><div class="row"><a href="${link(b,c.page)}">${esc(b.title)} · درس ${c.page}</a>
+        <small>${esc(title)} · السؤال ${i+1} من ${size}</small></div>
+        <progress max="${size}" value="${i+1}" aria-label="تقدّم الاختبار"></progress>
+        <h2 tabindex="-1">${esc(c.prompt)}</h2>
+        <a href="${link(b,c.page)}" target="_blank" rel="noopener">اقرأ صفحة الدرس في نافذة أخرى ↗</a>
+        <label>أجب بكلماتك أو فكّر في الإجابة<textarea id="draft" rows="3" placeholder="إجابتك اختيارية ولا تُحفظ"></textarea></label>
+        <button id="reveal" class="primary">عرض الشاهد</button>
+        <div id="evidence" hidden><p class="arabic excerpt">${esc(c.quote)}</p>
+          <p>قارن إجابتك بالشاهد ثم قيّم فهمك. إذا وجدت السؤال ملتبسًا، دوّن ملاحظتك في الدفتر.</p>
+          <div class="row"><button id="got" class="primary">فهمت</button><button id="review">أحتاج إلى مراجعة</button>
+          ${printPage(b,c.page)?button('#scan/'+b.id+'/'+printPage(b,c.page),'النسخة المصوّرة'):''}</div></div>
+        <small>سؤال أُعدّ بمساعدة Qwen وقد يخطئ. التقييم ذاتي.</small>
+        <details><summary>ملاحظة على السؤال</summary><textarea rows="2" id="comment" placeholder="تُحفظ في الدفتر على هذا الجهاز وتُدرج في التصدير.">${esc(r.comments?.[c.id]?.note||'')}</textarea></details></section>`;
+      $('comment').oninput=e=>{
+        r.comments??={};
+        if(e.target.value.trim())r.comments[c.id]={note:e.target.value,prompt:c.prompt,page:c.page};
+        else delete r.comments[c.id];
+        save();
+      };
+      $('reveal').onclick=()=>{
+        $('reveal').hidden=true;$('evidence').hidden=false;
+        $('evidence').scrollIntoView({block:'nearest'});
+      };
+      for(const id of ['got','review'])$(id).onclick=()=>{
+        const later=new Set(r.revisit||[]);
+        if(id==='got'){score++;later.delete(c.id);}else later.add(c.id);
+        r.revisit=[...later];save();i++;show();window.scrollTo(0,0);
+      };
       return;
     }
     room.innerHTML=`<section class="panel quiz"><div class="row"><a href="${link(b,page||r.page)}">${esc(b.title)}</a>
@@ -247,34 +301,42 @@ function run(b,items,title,page){
 function about(){
   room.innerHTML=`<div class="panel prose"><h1>عن مِداد</h1>
     <p>هذه نسخة تجريبية مجانية للقراءة والمراجعة. اقتصرنا على الكتب الدراسية المنشورة هنا، ويمكنك فتح رابط أي صفحة ومشاركته. الملاحظات والتقدم محفوظان في متصفحك فقط.</p>
-    <p>تستند الطبعات إلى نصوص <a href="https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c">OpenITI 2025.1.9</a>. أزلنا وسوم المتن والأقسام الموسومة بأنها تحريرية، وأعدنا تنضيد الكتب وترقيم صفحاتها واستخراج النص. تجد بيانات كل مصدر داخل الكتاب. النصوص المقتبسة والمعدلة متاحة بموجب <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
-    <p>تحققنا آليًا من ترتيب الكلمات مقارنة بالنص المنقول، مع استثناء التشكيل وعلامات الترقيم. قد توجد سقطات أو أخطاء في النسخ. راجع طبعة محققة قبل الاستشهاد. تجمع المراجعة بين أسئلة فهم مختارة وتمارين آلية على ألفاظ النص. تستخدم مراجعة الموضوع ترتيب BM25 وتوليدًا بالقوالب دون نموذج لغوي. راجع الشاهد قبل الاعتماد على أي جواب.</p>
-    <p>تتوفر معالجة الصور ورفع الكتب والأسئلة المولدة بالذكاء الاصطناعي في تطبيق مِداد المحلي. عارض الصفحات <a href="pdfjs/LICENSE">PDF.js</a>. الخط <a href="OFL.txt">Noto Naskh Arabic</a>.</p></div>`;
+    <p>تأتي صور الكتب وملفّاتها من أرشيف الإنترنت. قد يختلف المحقق والترقيم والمحتوى عن نسخة الدراسة. عند فتح نسخة مصوّرة يتصل المتصفح بالأرشيف ويحفظ الملف محليًا إن أمكن. حقوق كل طبعة تخص أصحابها.</p>
+    <p>تستند طبعات الدراسة إلى نصوص <a href="https://github.com/OpenITI/RELEASE/tree/cfc4157a3cf2054c0888f133970a4eaa3e22e58c">OpenITI 2025.1.9</a>. أزلنا وسوم المتن والأقسام الموسومة بأنها تحريرية، وأعدنا تنضيد الكتب وترقيم صفحاتها واستخراج النص. تجد بيانات كل مصدر داخل الكتاب. النصوص المقتبسة والمعدلة متاحة بموجب <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    <p>تحققنا آليًا من ترتيب الكلمات مقارنة بالنص المنقول، مع استثناء التشكيل وعلامات الترقيم. قد توجد سقطات أو أخطاء في النسخ. راجع طبعة محققة قبل الاستشهاد. لكل صفحة دراسية ثلاثة أسئلة فهم أُعدّت مسبقًا بمساعدة Qwen، مع شواهد حرفية من الصفحة. تمت مراجعة بعض الأسئلة وتدقيق الشواهد آليًا. قد يخطئ السؤال في فهم السياق. تستخدم مراجعة الموضوع ترتيب BM25 وتوليدًا بالقوالب دون نموذج لغوي. راجع الشاهد قبل الاعتماد على أي جواب.</p>
+    <p>تتوفر معالجة الصور ورفع الكتب وتوليد أسئلة جديدة في تطبيق مِداد المحلي. عارض الصفحات <a href="pdfjs/LICENSE">PDF.js</a>. الخط <a href="OFL.txt">Noto Naskh Arabic</a>.</p></div>`;
 }
 async function route(){
   const t=++token;
   const [view,id,number]=location.hash.slice(1).split('/');
   const b=books.find(x=>x.id===id);
-  document.onkeydown=null;
-  closeLeaf(view==='read'?b?.id:undefined);
+  document.onkeydown=null;document.onselectionchange=null;
+  const p=Math.min(b?.pages||1,Math.max(1,parseInt(number,10)||1));
+  const n=b?.scan&&(view==='scan'?Math.min(b.scan.count,Math.max(1,parseInt(number,10)||b.scan.start)):view==='read'?printPage(b,p):null);
+  closeLeaf(n?'scan-'+b.id:['study','read'].includes(view)?b?.id:undefined);
   document.title=(b?b.title:'مكتبة الدراسة')+' · مِداد';
   for(const a of document.querySelectorAll('nav a:not(.brand)')){
-    if(a.hash==='#'+(view==='read'||!view?'library':['quiz','topic','mistakes'].includes(view)?'practice':view))a.setAttribute('aria-current','page');
+    if(a.hash==='#'+(['read','study','scan'].includes(view)||!view?'library':['quiz','words','topic','mistakes','revisit'].includes(view)?'practice':view))a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   }
   room.textContent='جارٍ التحميل…';window.scrollTo(0,0);
   try{
-    if(view==='read'&&b)await reader(b,Math.min(b.pages,Math.max(1,parseInt(number,10)||1)),t);
+    if(n){state.last=b.id;printedReader({b,n,r:record(b),room,save,esc,pages});}
+    else if(['read','study','scan'].includes(view)&&b)await reader(b,p,t);
     else if(view==='notes')notes();
-    else if(view==='quiz'&&b)await practice(b,t,Math.min(b.pages,Math.max(1,parseInt(number,10)||1)));
+    else if(['quiz','words'].includes(view)&&b)await practice(b,t,p,false,view==='words');
     else if(view==='topic'&&b)await topic(b,t);
-    else if(view==='practice'||view==='mistakes')await practice(b,t,null,view==='mistakes');
+    else if(['practice','mistakes','revisit'].includes(view))await practice(b,t,null,view!=='practice',view==='mistakes');
     else if(view==='about')about();
     else library();
   }catch(error){if(t===token)room.textContent=error.message;}
 }
 try{
   books=await (await fetch('./collection.json')).json();
+  try{
+    const scans=await (await fetch('./scans.json')).json();
+    for(const b of books)b.scan=scans[b.id];
+  }catch{warn('تعذّر تحميل فهرس المصوّرات. تتوفر طبعات الدراسة.');}
   window.addEventListener('hashchange',route);
   await route();
 }catch{room.textContent='تعذّر تحميل المكتبة. تحقق من اتصالك ثم أعد تحميل الصفحة.';}

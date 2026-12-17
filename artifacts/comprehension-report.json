@@ -1,0 +1,18 @@
+{
+  "model": "qwen3:4b-instruct (Q4_K_M)",
+  "books": 24,
+  "pages": 3235,
+  "questions": 9705,
+  "selection": {
+    "edited": 91,
+    "attempt0": 8316,
+    "attempt1": 660,
+    "attempt2": 190,
+    "attempt3": 230,
+    "attempt5": 58,
+    "attempt7": 38,
+    "attempt6": 47,
+    "attempt4": 75
+  },
+  "verification": "Automated form, distinctness and exact evidence checks. Self-assessment, not semantic certification."
+}

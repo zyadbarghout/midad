@@ -1,25 +1,104 @@
-// Reuse a single document and release its worker when switching books.
+// One document per reader. Changing books releases the worker and any download.
 let book,observer,active,version=0;
 export function closeLeaf(nextId){
   ++version;
   observer?.disconnect();
   active?.cancel();
-  if(book&&book.id!==nextId){book.task.destroy().catch(()=>{});book=null;}
+  if(book&&book.id!==nextId){
+    book.controller.abort();
+    book.task?.destroy().catch(()=>{});
+    book=null;
+  }
 }
 
-export async function renderLeaf(id,number,element,onError){
+async function sourceBytes(source,signal,progress){
+  // Cache only publisher files that match the independently indexed edition.
+  const key=new Request(source.url,{credentials:'omit',referrerPolicy:'no-referrer'});
+  let store;
+  try{store=await caches.open('midad-scan-v1');}catch{}
+  const saved=await store?.match(key).catch(()=>null);
+  if(saved&&saved.headers.get('x-midad-sha')===source.sha256)return new Uint8Array(await saved.arrayBuffer());
+  const response=await fetch(key,{signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const bytes=new Uint8Array(source.bytes),reader=response.body.getReader();
+  let length=0;
+  while(true){
+    const {value,done}=await reader.read();
+    if(done)break;
+    bytes.set(value,length);length+=value.length;
+    progress(Math.round(length*100/bytes.length));
+  }
+  if(length!==bytes.length)throw Error('Incomplete file');
+  const hash=await crypto.subtle.digest('SHA-256',bytes);
+  if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==source.sha256)throw Error('Edition changed');
+  if(store)store.put(key,new Response(bytes,{headers:{'Content-Type':'application/pdf','x-midad-sha':source.sha256}})).catch(()=>{});
+  return bytes;
+}
+
+function acquire(pdf,id,source,progress){
+  const item={id,controller:new AbortController(),progress};
+  item.ready=(async()=>{
+    const options=source?{data:await sourceBytes(source,item.controller.signal,n=>item.progress(n))}:{url:'./'+id+'.pdf'};
+    if(item.controller.signal.aborted)throw new Error('Cancelled');
+    item.task=pdf.getDocument({...options,isEvalSupported:false,wasmUrl:new URL('./pdfjs/wasm/',import.meta.url).href});
+    return item.task.promise;
+  })();
+  return item;
+}
+
+function positionedText(layer,rows){
+  const spans=[],width=layer.clientWidth,height=layer.clientHeight;
+  for(const [text,x,y,w,h] of rows){
+    if(w<=0||h<=0)continue;
+    const span=document.createElement('span'),size=h*height/10000;
+    span.textContent=text;span.dir='rtl';
+    spans.push([span,width*w/10000]);
+    span.style.cssText=`left:${x/100}%;top:${y/100}%;font:${size}px/1 sans-serif;transform:none`;
+    layer.append(span,document.createTextNode(' '));
+  }
+  // Measure the actual fallback Arabic font, which can differ from canvas.
+  const scales=spans.map(([span,target])=>target/Math.max(1,span.getBoundingClientRect().width));
+  spans.forEach(([span],i)=>{span.style.transform='scaleX('+scales[i]+')';});
+}
+
+export function previewText(leaf,rows){
+  if(!rows?.length||!leaf.querySelector('img'))return;
+  const layer=document.createElement('div');layer.className='textLayer';
+  leaf.querySelector('.textLayer')?.remove();leaf.append(layer);positionedText(layer,rows);
+}
+
+// Some Archive OCR PDFs store logical RTL glyphs, then PDF.js applies a
+// second bidi pass. Detect direction across the page, preserving Latin runs.
+export function reversedOCR(samples){
+  const words=samples.join(' ').normalize('NFKD').replace(/\p{M}/gu,'').match(/[ء-ي]+/g)||[];
+  const common=new Set('من في على الى عن كان الله قال رضي عنه صلى وسلم كتاب هذا النبي رسول حدثنا ابن هو انها الذي عليه بن مع'.split(' '));
+  const score=s=>Number(common.has(s));
+  return words.reduce((n,w)=>n+score([...w].reverse().join(''))-score(w),0)>1;
+}
+function repairText(layer){
+  const spans=Array.from(layer.querySelectorAll('span[role="presentation"]'));
+  if(!reversedOCR(spans.map(s=>s.textContent)))return;
+  for(const span of spans){
+    if(span.dir==='rtl')span.textContent=[...span.textContent].reverse().join('');
+    span.after(document.createTextNode(' '));
+  }
+}
+
+export async function renderLeaf(id,number,element,onError,{source,progress=()=>{},ready=()=>{},positions}={}){
   closeLeaf(id);
   const request=version;
   try{
     const pdf=await import('./pdfjs/pdf.js');
     if(request!==version)return;
     pdf.GlobalWorkerOptions.workerSrc=new URL('./pdfjs/pdf.worker.js',import.meta.url).href;
-    book??={id,task:pdf.getDocument({url:'./'+id+'.pdf',isEvalSupported:false})};
-    const doc=await book.task.promise;
+    book??=acquire(pdf,id,source,progress);
+    book.progress=progress;
+    const doc=await book.ready;
     if(request!==version)return;
     const page=await doc.getPage(number);
     if(request!==version)return;
-    const content=await page.getTextContent();
+    const rows=positions?await positions:null;
+    const content=rows?.length?null:await page.getTextContent();
     if(request!==version)return;
     let width=0;
     async function paint(){
@@ -27,7 +106,7 @@ export async function renderLeaf(id,number,element,onError){
       width=element.clientWidth;
       const scale=width/page.getViewport({scale:1}).width;
       const viewport=page.getViewport({scale});
-      const ratio=Math.min(Math.max(window.devicePixelRatio,1.6),2.5,3400/width);
+      const ratio=Math.min(Math.max(window.devicePixelRatio,1.8),2.5,3400/width,4800/viewport.height);
       const canvas=document.createElement('canvas'),layer=document.createElement('div');
       canvas.width=Math.floor(width*ratio);
       canvas.height=Math.floor(viewport.height*ratio);
@@ -40,8 +119,14 @@ export async function renderLeaf(id,number,element,onError){
       try{
         await task.promise;
         if(request!==version||active!==task)return;
+        element.style.aspectRatio=viewport.width+' / '+viewport.height;
         element.replaceChildren(canvas,layer);
-        await new pdf.TextLayer({textContentSource:content,container:layer,viewport}).render();
+        if(rows?.length)positionedText(layer,rows);
+        else{
+          await new pdf.TextLayer({textContentSource:content,container:layer,viewport}).render();
+          if(source)repairText(layer);
+        }
+        if(request===version&&active===task)ready(layer);
       }catch(error){
         if(request===version&&active===task&&error.name!=='RenderingCancelledException')onError(error);
       }

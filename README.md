@@ -2,7 +2,9 @@
 
 **[Open the Arabic reading room](https://midad-reading-room.zyadbarghout.chatgpt.site/)** · [Sample PDF page](https://midad-reading-room.zyadbarghout.chatgpt.site/#read/riyad/1) · [Page quiz](https://midad-reading-room.zyadbarghout.chatgpt.site/#quiz/riyad/1) · [Topic practice](https://midad-reading-room.zyadbarghout.chatgpt.site/#topic/riyad)
 
-The free reader includes **24 books, 3,235 PDF pages and 12,940 fixed questions**. Select text, zoom or switch to reflow, take notes and review mistakes. Each page has four questions and cited answers. Topic practice ranks passages with BM25 and builds extra exercises in the browser. Notes and history stay in the current browser profile. These are newly typeset study editions with their own pagination. See [the release review](RELEASE.md) for coverage, known gaps and model measurements.
+The free reader links to **24 scanned books with 9,454 PDF pages** on the Internet Archive. [Try the opening of Al-Muwaṭṭaʾ](https://midad-reading-room.zyadbarghout.chatgpt.site/#scan/muwatta/5). Select text, highlight an area, zoom and add notes. The scans can take time to download. OCR, edition and page alignment vary. The separately numbered **3,235 study pages** are bundled with the site.
+
+Each study page has three static Arabic comprehension questions drafted with Qwen, **9,705 in total**. Reveal the source passage, assess your own understanding and revisit difficult questions. A separate set of 12,940 multiple-choice exercises and browser-based topic retrieval with BM25 are also available. Notes, highlights, question feedback and scores stay in your browser. Export them from the notebook before clearing site data. See [the release review](RELEASE.md) for coverage, known gaps and model measurements.
 
 ## Run the reader from a clone
 

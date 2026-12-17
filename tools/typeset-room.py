@@ -133,7 +133,6 @@ def make_page(c,font,book,page):
     write(book['author'],52,803,14,align='left')
     write(str(number),300,29,17)
     write('مداد',548,30,14,align='right')
-    c.setFont('Helvetica',7.5);c.setFillColor(HexColor(GREEN));c.drawString(52,32,'OpenITI  /  CC BY-NC-SA 4.0')
     source=page['text'].split()
     content=[font.shape(word) for word in source]
     for step in range(66,39,-1):
@@ -182,7 +181,7 @@ def main():
         c=Canvas(out,pagesize=(W,H),pageCompression=1,invariant=1)
         c.setViewerPreference('Direction','R2L')
         c.setTitle(b['title']);c.setAuthor(b['author'])
-        c.setSubject('Midad study edition | OpenITI | CC BY-NC-SA 4.0 | '+b['version'])
+        c.setSubject('Midad study adaptation | OpenITI | https://creativecommons.org/licenses/by-nc-sa/4.0/ | '+b['version'])
         sizes=[make_page(c,font,b,p) for p in pages]
         with patch.object(ttfonts,'makeToUnicodeCMap',font.cmap):c.save()
         payload=out.getvalue()

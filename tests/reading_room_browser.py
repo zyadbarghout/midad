@@ -1,5 +1,5 @@
 """Run against tools/preview-room.py or pass a deployed URL as the first argument."""
-import sys
+import sys,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'.tools/python'))
@@ -15,7 +15,8 @@ with sync_playwright() as pw:
         page.on('console',lambda msg:print(msg.text[:170]) if msg.type=='error' else None)
         page.goto(base)
         expect(page.locator('.volume')).to_have_count(24)
-        page.locator('.volume').first.click()
+        expect(page.locator('.volume').first).to_have_attribute('href','#scan/riyad/27')
+        page.goto(base+'#study/riyad/1')
         expect(page.locator('#leaf canvas')).to_be_visible(timeout=22000)
         expect(page.locator('.textLayer')).to_contain_text('الرحمن')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -32,6 +33,21 @@ with sync_playwright() as pw:
         expect(page.locator('#note')).to_have_value('ملاحظة شخصية')
         expect(page.locator('#study')).to_have_attribute('aria-pressed','true')
         page.locator('aside a[href="#quiz/riyad/1"]').click()
+        for i in range(3):
+            expect(page.locator('.quiz h2')).to_contain_text('؟')
+            expect(page.locator('#evidence')).to_be_hidden()
+            page.locator('#draft').fill('جواب للتجربة')
+            page.locator('#reveal').click()
+            expect(page.locator('#evidence .excerpt')).to_be_visible()
+            page.locator('#review' if i==0 else '#got').click()
+        expect(page.locator('h1')).to_contain_text('2 من 3')
+        page.locator('#missed').click()
+        expect(page.locator('.quiz')).to_contain_text('1 من 1')
+        page.locator('#reveal').click()
+        page.locator('#got').click()
+        expect(page.locator('h1')).to_contain_text('1 من 1')
+        expect(page.locator('#missed')).to_have_count(0)
+        page.goto(base+'#words/riyad/1')
         for i in range(4):
             expect(page.locator('.answers button')).to_have_count(4)
             page.locator('.answers button').first.click()
@@ -49,7 +65,7 @@ with sync_playwright() as pw:
         page.locator('#term').fill('القلوب')
         page.locator('#retrieve button').click()
         expect(page.locator('.quiz .excerpt')).to_contain_text('القلوب')
-        page.goto(base+'#read/alfiyya/25')
+        page.goto(base+'#study/alfiyya/25')
         expect(page.locator('.textLayer')).to_contain_text('البررة',timeout=20000)
         assert not errors,errors
         print('Passed browser checks at width',width,flush=True)

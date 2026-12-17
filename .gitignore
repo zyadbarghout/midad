@@ -38,3 +38,4 @@ sites/midad-beta/
 !/artifacts/qwen-validation.json
 !/artifacts/qwen-topics.json
 !/artifacts/qwen-focused.json
+!/artifacts/comprehension-report.json

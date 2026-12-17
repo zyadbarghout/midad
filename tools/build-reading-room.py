@@ -21,6 +21,7 @@ if report['revision'] != config['revision']:
     raise ValueError('Corpus revision mismatch')
 quality = {b['id']:b for b in report['books']}
 public = []
+scans=json.loads((room/'scans.json').read_text('utf8'))
 for book in config['books']:
     name = book['id']
     if not re.fullmatch('[a-z0-9-]+', name):
@@ -47,6 +48,15 @@ for book in config['books']:
         if len(row)!=4 or any(c['page']!=page['page'] or c['quote'] not in page['text'] or
                               c['choices'][c['answer']] not in c['quote'] for c in row):
             raise ValueError('Invalid question bank '+name)
+    questions=json.loads((room/'comprehension'/(name+'.json')).read_text('utf8'))
+    if len(questions)!=len(pages):raise ValueError(name)
+    for page,row in zip(pages,questions):
+        if len(row)!=3 or len({c['prompt'] for c in row})!=3 or any(
+                not c['prompt'].endswith('؟') or not c['quote'] or c['quote'] not in page['text'] for c in row):
+            raise ValueError(f"Bad comprehension bank {name} page {page['page']}")
+    scan=scans[name]
+    if scan['positions']!='positions/'+name+'.json' or len(scan['study'])!=scan['count'] or not all(
+        0<=ref<=len(pages) for ref in scan['study']):raise ValueError(name)
     public.append({**{k:book[k] for k in ['id','title','author','version','edition']},
                    'pages':result['pages'],'issues':result['sourceIssues'],
                    'source':f"https://github.com/OpenITI/RELEASE/blob/{config['revision']}/{book['path']}"})
@@ -57,6 +67,11 @@ allowed={'naskh.ttf','OFL.txt','collection.json','icon.svg','search-text.js','qu
          'pdfjs/pdf.js','pdfjs/pdf.worker.js','pdfjs/LICENSE'}
 allowed.update(b['id']+suffix for b in public for suffix in ['.pdf','.json'])
 allowed.update('questions/'+b['id']+'.json' for b in public)
+allowed.update({'scans.json','scans.js'})
+allowed.update(folder+'/'+b['id']+'.json' for folder in ('positions','comprehension') for b in public)
+allowed.update('pdfjs/wasm/'+f for f in [
+    'jbig2.wasm','openjpeg.wasm','qcms_bg.wasm','openjpeg_nowasm_fallback.js','jbig2_nowasm_fallback.js',
+    'LICENSE_JBIG2','LICENSE_OPENJPEG','LICENSE_QCMS','LICENSE_PDFJS_JBIG2','LICENSE_PDFJS_OPENJPEG','LICENSE_PDFJS_QCMS'])
 for name in sorted(allowed):
     path=room/name
     if path.is_symlink() or not path.resolve().is_relative_to(room):raise ValueError(name)

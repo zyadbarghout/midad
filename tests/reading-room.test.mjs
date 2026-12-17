@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {reversedOCR} from '../reading-room/leaf.js';
+import {printPage} from '../reading-room/scans.js';
 import {topicQuestions} from '../reading-room/questions.js';
 import {normalizeSearch} from '../reading-room/search-text.js';
 import {createMidadServer} from '../tools/serve.mjs';
@@ -38,6 +40,45 @@ test('all released editions, question choices and exact citations agree',()=>{
     }
   }
   assert.equal(total,12940);
+});
+
+test('Qwen prompts have distinct wording and exact same-page evidence',()=>{
+  let count=0;
+  for(const book of json('collection')){
+    const pages=json(book.id),bank=json('comprehension/'+book.id);
+    assert.equal(bank.length,pages.length);
+    for(const [i,row] of bank.entries()){
+      assert.equal(row.length,3);
+      assert.equal(new Set(row.map(c=>normalizeSearch(c.prompt))).size,3);
+      for(const {prompt,quote} of row){
+        assert.match(prompt,/^[^؟]+؟$/u);
+        assert.ok(quote.length&&pages[i].text.includes(quote));
+        count++;
+      }
+    }
+  }
+  assert.equal(count,9705);
+});
+
+test('scans have bounded references, pinned sources and separate pagination',()=>{
+  const scans=json('scans');
+  assert.equal(Object.keys(scans).length,24);
+  for(const book of json('collection')){
+    const s=scans[book.id];
+    assert.match(s.sha256,/^[a-f0-9]{64}$/);
+    assert.equal(new URL(s.url).origin,'https://archive.org');
+    assert.equal(s.study.length,s.count);
+    assert.equal(s.study[s.start-1],1);
+    assert.ok(s.study.every(n=>Number.isInteger(n)&&n>=0&&n<=book.pages));
+    const geometry=json('positions/'+book.id);
+    assert.ok(geometry.length<=s.count);
+    assert.ok(geometry[s.start-1].length>0,book.id);
+  }
+  assert.equal(printPage({scan:scans.muwatta},1),5);
+  assert.equal(printPage({scan:scans.riyad},1),27);
+  assert.equal(printPage({scan:scans.riyad},5000),null);
+  assert.equal(reversedOCR(['باتك','هللا','لاق']),true);
+  assert.equal(reversedOCR(['كتاب','الله','قال']),false);
 });
 
 test('topic exercises use only supplied pages and refuse absent evidence',()=>{

@@ -1,6 +1,6 @@
 # Midad project handover
 
-> **15 December 2026 update.** Start with [the current 0.11.0 release and review](RELEASE.md). The working reader and question bank live in the reading-room directory. Qwen3 4B Instruct is the default local model. [Earlier OCR and Gemma checks](REVIEW_24.md) remain available for comparison. [The public reviewer site](https://midad-reading-room.zyadbarghout.chatgpt.site/) is a separate static application. The local launcher and graceful stop helper now default to service port 8001. The ten-book results and earlier deployment assumptions below describe the previous build.
+> **17 December 2026 update.** Start with [the current 0.12.0 release and review](RELEASE.md). The working reader, scan references, page coordinates and static banks live in the reading-room directory. The #scan route uses external print files. Keep those page numbers separate from #study and #quiz. Rebuild steps and limitations are in RELEASE.md. Qwen3 4B Instruct is the default local model. [Earlier OCR and Gemma checks](REVIEW_24.md) remain available for comparison. [The public reviewer site](https://midad-reading-room.zyadbarghout.chatgpt.site/) is a separate static application. The local launcher and graceful stop helper now default to service port 8001. The ten-book results and earlier deployment assumptions below describe the previous build.
 
 ## Original handover
 
