@@ -66,8 +66,8 @@
     {
       "name": "annotations.js",
       "mime": "text/javascript",
-      "bytes": 15399,
-      "sha256": "eaa90720ee8da73d83ec38e6ec5b32be91edcbc9e061633bc1f1ecfbddfc16f7"
+      "bytes": 15999,
+      "sha256": "f0c42e447433b19cbf906c3a1098d89c65ae76c8e99db26b94223a23d75b53de"
     },
     {
       "name": "arbain.json",
@@ -306,8 +306,8 @@
     {
       "name": "leaf.js",
       "mime": "text/javascript",
-      "bytes": 6389,
-      "sha256": "f1b302c8fcf56533c7c1e82b5086cf9cd9c55143f7a365bfbcb77fa3032d585c"
+      "bytes": 8074,
+      "sha256": "ea2b211bce1e14d7b5949f08b93d0fc939a78518db0f238aad7f3966e4fbf0c8"
     },
     {
       "name": "munqidh.json",
@@ -360,8 +360,8 @@
     {
       "name": "page-turn.js",
       "mime": "text/javascript",
-      "bytes": 3619,
-      "sha256": "c8c897fb793804fc7233899869e4ff82aa55ea7ad3ebe488bccf7121c6fd4c58"
+      "bytes": 2100,
+      "sha256": "e841dbec6225326e63900a58a3b2a334939de5e341b5e81fadaa35aa92a83f7d"
     },
     {
       "name": "LICENSE",
@@ -768,8 +768,8 @@
     {
       "name": "reader.css",
       "mime": "text/css",
-      "bytes": 7688,
-      "sha256": "08251b82159892e304e45ba36c6ab979cea86d7fc54dda06662639ea7cc56fe4"
+      "bytes": 8398,
+      "sha256": "4aa1c50a8c00898a1267596a387a7b3af9c6918006e283b41f8e31fb496465f1"
     },
     {
       "name": "riyad.json",
@@ -798,8 +798,8 @@
     {
       "name": "scans.js",
       "mime": "text/javascript",
-      "bytes": 9108,
-      "sha256": "9f827eacb28a88858600eb55c9ad0cca55639fdc6d6a6e2c664db9abc7211755"
+      "bytes": 9107,
+      "sha256": "82efc02184d5dc7089d64287ae8651121241b925be8c3395b4967b645e0d62d7"
     },
     {
       "name": "scans.json",

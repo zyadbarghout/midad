@@ -143,10 +143,9 @@ export function printedReader({b,n,r,room,save,esc,pages,turn}){
     const retry=document.createElement('button');retry.textContent='إعادة المحاولة';retry.onclick=()=>location.reload();
     status.append(' ',retry);
     if(!surface.querySelector('img'))surface.querySelector('span')?.replaceChildren('النسخة المصوّرة غير متاحة حاليًا.');
-  },{source:s,positions:rows,progress:value=>{if(status.isConnected&&!failed)status.textContent='تحميل ملف الأرشيف · '+value+'٪';},
+  },{source:s,visible:beginTurn,positions:rows,progress:value=>{if(status.isConnected&&!failed)status.textContent='تحميل ملف الأرشيف · '+value+'٪';},
     ready:layer=>{
       clearTimeout(timer);
       status.textContent=layer.querySelector('span')?'نص قابل للتحديد · راجع الصورة عند النسخ':'صورة فقط · استخدم تحديد منطقة';
-      beginTurn();
     }});
 }

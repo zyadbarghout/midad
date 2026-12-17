@@ -3,6 +3,8 @@ let book,observer,active,version=0;
 export function closeLeaf(nextId){
   ++version;
   observer?.disconnect();
+  clearTimeout(book?.warmTimer);
+  book?.background?.cancel();
   active?.cancel();
   if(book&&book.id!==nextId){
     book.controller.abort();
@@ -36,7 +38,7 @@ async function sourceBytes(source,signal,progress){
 }
 
 function acquire(pdf,id,source,progress){
-  const item={id,controller:new AbortController(),progress};
+  const item={id,neighbors:new Map(),controller:new AbortController(),progress};
   item.ready=(async()=>{
     const options=source?{data:await sourceBytes(source,item.controller.signal,n=>item.progress(n))}:{url:'./'+id+'.pdf'};
     if(item.controller.signal.aborted)throw new Error('Cancelled');
@@ -44,6 +46,45 @@ function acquire(pdf,id,source,progress){
     return item.task.promise;
   })();
   return item;
+}
+
+function raster(page,width){
+  const viewport=page.getViewport({scale:width/page.getViewport({scale:1}).width});
+  const ratio=Math.min(Math.max(window.devicePixelRatio,1.8),2.5,3400/width,4800/viewport.height);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.floor(width*ratio);
+  canvas.height=Math.floor(viewport.height*ratio);
+  canvas.setAttribute('aria-hidden','true');
+  const task=page.render({canvasContext:canvas.getContext('2d'),viewport,transform:[ratio,0,0,ratio,0,0]});
+  return {canvas,task,width};
+}
+
+// Only rasterize neighbors from the already downloaded book. Keep this
+// bounded on large scans and give navigation and zoom priority.
+function warmNeighbors(item,doc,n,width,request){
+  clearTimeout(item.warmTimer);
+  item.background?.cancel();
+  const neighbors=[n+1,n-1].filter(p=>p>=1&&p<=doc.numPages);
+  for(const [key,value] of item.neighbors){
+    if(!neighbors.includes(key)||value.width!==width)item.neighbors.delete(key);
+  }
+  if(width>1400)return;
+  item.warmTimer=setTimeout(async()=>{
+    for(const key of neighbors){
+      if(request!==version)return;
+      if(item.neighbors.has(key))continue;
+      try{
+        const page=await doc.getPage(key);
+        if(request!==version)return;
+        const {canvas,task}=raster(page,width);
+        item.background=task;
+        await task.promise;
+        if(request!==version||item.background!==task)return;
+        item.neighbors.set(key,{width,canvas});
+        item.background=null;
+      }catch{return;} // The foreground render retries normally.
+    }
+  },450);
 }
 
 function positionedText(layer,rows){
@@ -84,7 +125,7 @@ function repairText(layer){
   }
 }
 
-export async function renderLeaf(id,number,element,onError,{source,progress=()=>{},ready=()=>{},positions}={}){
+export async function renderLeaf(id,number,element,onError,{source,progress=()=>{},ready=()=>{},visible=()=>{},positions}={}){
   closeLeaf(id);
   const request=version;
   try{
@@ -98,7 +139,8 @@ export async function renderLeaf(id,number,element,onError,{source,progress=()=>
     const page=await doc.getPage(number);
     if(request!==version)return;
     const rows=positions?await positions:null;
-    const content=rows?.length?null:await page.getTextContent();
+    const content=rows?.length?null:page.getTextContent();
+    content?.catch(()=>{});
     if(request!==version)return;
     let width=0;
     async function paint(){
@@ -106,24 +148,27 @@ export async function renderLeaf(id,number,element,onError,{source,progress=()=>
       width=element.clientWidth;
       const scale=width/page.getViewport({scale:1}).width;
       const viewport=page.getViewport({scale});
-      const ratio=Math.min(Math.max(window.devicePixelRatio,1.8),2.5,3400/width,4800/viewport.height);
-      const canvas=document.createElement('canvas'),layer=document.createElement('div');
-      canvas.width=Math.floor(width*ratio);
-      canvas.height=Math.floor(viewport.height*ratio);
-      canvas.setAttribute('aria-hidden','true');
+      const layer=document.createElement('div');
       layer.className='textLayer';
       layer.style.setProperty('--total-scale-factor',scale);
       layer.style.setProperty('--scale-factor',scale);
       active?.cancel();
-      const task=active=page.render({canvasContext:canvas.getContext('2d'),viewport,transform:[ratio,0,0,ratio,0,0]});
+      const cached=book.neighbors.get(number);
+      const {canvas,task}=cached?.width===width?cached:raster(page,width);
+      active=task;
       try{
-        await task.promise;
+        await task?.promise;
         if(request!==version||active!==task)return;
         element.style.aspectRatio=viewport.width+' / '+viewport.height;
         element.replaceChildren(canvas,layer);
+        // Keep OCR span construction and font measurement off the turn.
+        const turning=visible();
+        if(source)warmNeighbors(book,doc,number,width,request);
+        if(turning)await turning;
+        if(request!==version||active!==task)return;
         if(rows?.length)positionedText(layer,rows);
         else{
-          await new pdf.TextLayer({textContentSource:content,container:layer,viewport}).render();
+          await new pdf.TextLayer({textContentSource:await content,container:layer,viewport}).render();
           if(source)repairText(layer);
         }
         if(request===version&&active===task)ready(layer);

@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright,expect
 
 base=sys.argv[1]
 scan=json.loads((ROOT/'reading-room/scans.json').read_text('utf8'))['riyad']
-url=base+'#scan/riyad/30'
+url=base+'#scan/riyad/'+('35' if '--35' in sys.argv else '30')
 
 def exercise(browser,width):
     mobile=width<600
@@ -81,6 +81,10 @@ def exercise(browser,width):
         snap('note')
         click('.page-note .toggle')
         expect(text).to_be_hidden()
+        move('.page-note .toggle',-30,38)
+        expect(text).to_be_hidden()
+        pos['x']-=30
+        pos['y']+=38
         page.reload()
         ready()
         expect(text).to_be_hidden()
@@ -98,6 +102,7 @@ def exercise(browser,width):
         expect(text).to_have_value('مراجعة حديث النية')
         click('#jump a:last-child')
         expect(page.locator('.turning')).to_be_visible(timeout=1600)
+        expect(page.locator('.turn-clip')).to_have_count(1)
         ready()
         snap('turn')
         expect(page.locator('.turning')).to_have_count(0)

@@ -1,4 +1,4 @@
-# Midad 0.13.0 · 17 December 2026
+# Midad 0.13.1 · 17 December 2026
 
 [Public reader](https://midad-reading-room.zyadbarghout.chatgpt.site/) · [First page](https://midad-reading-room.zyadbarghout.chatgpt.site/#read/riyad/1) · [First quiz](https://midad-reading-room.zyadbarghout.chatgpt.site/#quiz/riyad/1) · [Practice by topic](https://midad-reading-room.zyadbarghout.chatgpt.site/#topic/riyad)
 
@@ -6,9 +6,9 @@
 
 On [Riyad, page 30](https://midad-reading-room.zyadbarghout.chatgpt.site/#scan/riyad/30), choose one of four colors, press **تظليل** and tap a word or drag across lines. Press it again or use Escape to return to reading. You can also select text first and then press **تظليل**. Where the OCR misses a word, sweep across it or choose **منطقة** to draw a box.
 
-Choose **ملاحظة** and tap a spot on the scan. Use the center grip to move the note, the lower-left handle to resize it and its numbered icon to collapse or reopen it. The arrow keys also work on the focused move and size handles. The margin list locates marks or opens notes. The undo button reverses additions, deletions, moves and resizes for the current page until navigation. Use the editor's undo for text changes. Notes retain their position, size, color, contents and collapsed state in this browser. The notebook text export includes the note contents. The underlying Archive PDF stays unchanged.
+Choose **ملاحظة** and tap a spot on the scan. Use the center grip to move the note, the lower-left handle to resize it and its numbered icon to collapse or reopen it. Drag the numbered tab itself to relocate a collapsed note without opening it. The arrow keys also work on the collapsed tab and the focused move and size handles. The margin list locates marks or opens notes. The undo button reverses additions, deletions, moves and resizes for the current page until navigation. Use the editor's undo for text changes. Notes retain their position, size, color, contents and collapsed state in this browser. The notebook text export includes the note contents. The underlying Archive PDF stays unchanged.
 
-Next and previous turn the page from opposite edges for Arabic reading. The animation respects the system reduced-motion setting and skips nonadjacent jumps. Run `python tests/annotations_browser.py http://127.0.0.1:4319/` for the live file or add `--fixture` for desktop and phone with a local copy of the indexed Riyad PDF.
+Next and previous turn the page from opposite edges for Arabic reading. The reader reuses the outgoing bitmap and prepares the two adjacent scans when idle at normal zoom levels. The animation respects the system reduced-motion setting and skips nonadjacent jumps. Run `python tests/annotations_browser.py http://127.0.0.1:4319/` for the live file or add `--fixture` for desktop and phone with a local copy of the indexed Riyad PDF.
 
 ## Reading and practice
 

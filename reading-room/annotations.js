@@ -208,22 +208,27 @@ export function annotations({file,n,save,esc}){
       card.style.setProperty('--height',pct(item.h));
     }
     position();
-    toggle.onclick=()=>{
+    let moved=false;
+    toggle.onclick=e=>{
+      if(moved&&e.detail){moved=false;return;}
       if(item.closed){openNote(i);return;}
       item.closed=true;card.classList.add('closed');
       toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','فتح الملاحظة');save();
     };
     text.onkeydown=e=>{if(e.key==='Escape'){toggle.click();toggle.focus();}};
     card.querySelector('.delete').onclick=()=>remove(notes,i);
-    for(const resize of [true,false]){
-      const handle=card.querySelector(resize?'.resize':'.move');
+    for(const handle of [card.querySelector('.resize'),card.querySelector('.move'),toggle]){
+      const resize=handle.classList.contains('resize');
       let drag;
       function edit(old,dx,dy){
         const {width:w,height:h}=leaf.getBoundingClientRect();
         const minW=Math.min(152/w,1),minH=Math.min(104/h,1);
         item.right=unit(Math.min(old.right,1-Math.max(old.w,minW)));
         item.top=unit(Math.min(old.top,1-Math.max(old.h,minH)));
-        if(resize){
+        if(item.closed){
+          item.right=unit(clamp(old.right-dx/w,0,1-card.offsetWidth/w));
+          item.top=unit(clamp(old.top+dy/h,0,1-card.offsetHeight/h));
+        }else if(resize){
           item.w=unit(clamp(old.w-dx/w,minW,1-item.right));
           item.h=unit(clamp(old.h+dy/h,minH,1-item.top));
         }else{
@@ -239,12 +244,25 @@ export function annotations({file,n,save,esc}){
       }
       handle.onpointerdown=e=>{
         if(!e.isPrimary||e.button!==0)return;
+        if(handle===toggle){
+          moved=false;
+          if(!item.closed)return;
+        }
         handle.setPointerCapture(e.pointerId);
         drag={id:e.pointerId,x:e.clientX,y:e.clientY,old:snapshot()};
       };
-      handle.onpointermove=e=>{if(drag?.id===e.pointerId)edit(drag.old,e.clientX-drag.x,e.clientY-drag.y);};
+      handle.onpointermove=e=>{
+        if(drag?.id!==e.pointerId)return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        if(handle===toggle){
+          if(!moved&&Math.hypot(dx,dy)<5)return;
+          moved=true;
+        }
+        edit(drag.old,dx,dy);
+      };
       handle.onlostpointercapture=()=>{if(drag)commit(drag.old);drag=null;};
       handle.onkeydown=e=>{
+        if(handle===toggle&&!item.closed)return;
         const dir={ArrowUp:[0,-10],ArrowDown:[0,10],ArrowRight:[10,0],ArrowLeft:[-10,0]}[e.key];
         if(dir){e.preventDefault();e.stopPropagation();const old=snapshot();edit(old,...dir);commit(old);}
       };
