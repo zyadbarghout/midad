@@ -1,10 +1,18 @@
-# Midad 0.12.0 · 17 December 2026
+# Midad 0.13.0 · 17 December 2026
 
 [Public reader](https://midad-reading-room.zyadbarghout.chatgpt.site/) · [First page](https://midad-reading-room.zyadbarghout.chatgpt.site/#read/riyad/1) · [First quiz](https://midad-reading-room.zyadbarghout.chatgpt.site/#quiz/riyad/1) · [Practice by topic](https://midad-reading-room.zyadbarghout.chatgpt.site/#topic/riyad)
 
+## Annotating a print page
+
+On [Riyad, page 30](https://midad-reading-room.zyadbarghout.chatgpt.site/#scan/riyad/30), choose one of four colors, press **تظليل** and tap a word or drag across lines. Press it again or use Escape to return to reading. You can also select text first and then press **تظليل**. Where the OCR misses a word, sweep across it or choose **منطقة** to draw a box.
+
+Choose **ملاحظة** and tap a spot on the scan. Use the center grip to move the note, the lower-left handle to resize it and its numbered icon to collapse or reopen it. The arrow keys also work on the focused move and size handles. The margin list locates marks or opens notes. The undo button reverses additions, deletions, moves and resizes for the current page until navigation. Use the editor's undo for text changes. Notes retain their position, size, color, contents and collapsed state in this browser. The notebook text export includes the note contents. The underlying Archive PDF stays unchanged.
+
+Next and previous turn the page from opposite edges for Arabic reading. The animation respects the system reduced-motion setting and skips nonadjacent jumps. Run `python tests/annotations_browser.py http://127.0.0.1:4319/` for the live file or add `--fixture` for desktop and phone with a local copy of the indexed Riyad PDF.
+
 ## Reading and practice
 
-The library opens the [scanned editions](reading-room/scans.json) in PDF.js. [Al-Muwaṭṭaʾ](https://archive.org/details/Muata3Zayid) begins at PDF page 5 in the selected file. It has 1,463 leaves and covers the material divided into 384 Midad lessons. Other scans may be different editions, include a commentary or have different coverage. Page numbers include preliminary leaves. Use **تظليل** after selecting text or draw a rectangle with **تحديد منطقة**. Both methods save relative coordinates in this browser. The scan notebook is separate from study notes.
+The library opens the [scanned editions](reading-room/scans.json) in PDF.js. [Al-Muwaṭṭaʾ](https://archive.org/details/Muata3Zayid) begins at PDF page 5 in the selected file. It has 1,463 leaves and covers the material divided into 384 Midad lessons. Other scans may be different editions, include a commentary or have different coverage. Page numbers include preliminary leaves. Use **تظليل** after selecting text or draw a rectangle with **منطقة**. Both methods save relative coordinates in this browser. The scan notebook is separate from study notes.
 
 The browser requests the original PDF and a page preview from the Internet Archive. It checks the PDF against the indexed SHA-256 before caching it. First downloads can exceed 70 MB. If the archive is unavailable, choose **طبعة الدراسة**. These external files remain subject to their own terms. OpenITI attribution and CC BY-NC-SA 4.0 apply to the adapted digital text and exercises. The local study PDF carries that information in document metadata.
 
@@ -22,7 +30,7 @@ The local app provides a separate account library. Mark pages studied, choose **
 
 ## Validation and code review
 
-- On 17 December, 76 Node tests and 86 Python tests passed. The anonymous browser tests passed at 1,366 and 390 pixels. The deployed Muwaṭṭaʾ download, selectable preview, text highlight, region highlight and annotation persistence passed in Chrome. The pinned scan also passed at 390 pixels locally. All 146 distributed assets were verified after retrying a transient HTML response. The externally hosted scans are separate from that count.
+- On 17 December, 77 Node tests and 86 Python tests passed. The anonymous browser tests passed at 1,366 and 390 pixels. The deployed Muwaṭṭaʾ download, selectable preview, text highlight, region highlight and annotation persistence passed in Chrome. The pinned scan also passed at 390 pixels locally. The anonymous distribution check covers the site files listed in the hosted verification report. The externally hosted scans are separate from that count.
 - Of 9,454 PDF leaves, 7,683 have approximate study references. All three questions on each opening study page, the short closing verse of the Alfiyya and 16 rejected drafts received editorial revisions, totaling 91 individual questions. Full editorial review remains outstanding. The five Muwaṭṭaʾ leaves covering lesson one have manually checked main-text coordinates. Other OCR layers can contain incorrect words and misaligned boxes.
 
 - The book manifest pins OpenITI source and metadata hashes. The 24 adapted [study editions](reading-room/collection.json) contain 1,430,783 normalized words. Noto Naskh Arabic outlines are shaped with HarfBuzz and mapped to Unicode. PDFium extracted each page body in order, compared with the checked page map. [PDF checksums and layout results](artifacts/print-editions.json) · [source comparison](artifacts/study-corpus-24-report.json). Pagination and line breaks are new. This check excludes punctuation and combining marks. These are digital transcriptions, with known gaps in the Nawawi Forty Hadith edition. They are unsuitable as evidence for scan OCR accuracy.

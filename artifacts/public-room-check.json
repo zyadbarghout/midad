@@ -64,6 +64,12 @@
       "sha256": "d042f93fa5a7d7b3ee50e44f99c300b6840c9138bad2d2bc317da2a4eb96246f"
     },
     {
+      "name": "annotations.js",
+      "mime": "text/javascript",
+      "bytes": 15399,
+      "sha256": "eaa90720ee8da73d83ec38e6ec5b32be91edcbc9e061633bc1f1ecfbddfc16f7"
+    },
+    {
       "name": "arbain.json",
       "mime": "application/json",
       "bytes": 34212,
@@ -294,7 +300,7 @@
     {
       "name": "index.html",
       "mime": "text/html",
-      "bytes": 2363,
+      "bytes": 2405,
       "check": "HTML through the application module matches, host script appended"
     },
     {
@@ -350,6 +356,12 @@
       "mime": "text/plain",
       "bytes": 4382,
       "sha256": "a7a5a25eb188bf1cd96982030d53e23c33485c69b1044a562254226857ee13af"
+    },
+    {
+      "name": "page-turn.js",
+      "mime": "text/javascript",
+      "bytes": 3619,
+      "sha256": "c8c897fb793804fc7233899869e4ff82aa55ea7ad3ebe488bccf7121c6fd4c58"
     },
     {
       "name": "LICENSE",
@@ -754,6 +766,12 @@
       "sha256": "e9e7049282090ca326808c611f7293f8d143e803ddcd1a6722cb55dc75bb5b99"
     },
     {
+      "name": "reader.css",
+      "mime": "text/css",
+      "bytes": 7688,
+      "sha256": "08251b82159892e304e45ba36c6ab979cea86d7fc54dda06662639ea7cc56fe4"
+    },
+    {
       "name": "riyad.json",
       "mime": "application/json",
       "bytes": 1183568,
@@ -768,20 +786,20 @@
     {
       "name": "room.css",
       "mime": "text/css",
-      "bytes": 10674,
-      "sha256": "a358ee986e6ea81feff188f879dd8e5fb5cdeee5c485cc59d9154379eaa61833"
+      "bytes": 9348,
+      "sha256": "97932abc064df1fb9837421a9c3d12a4d5246c33eb02c3905daafe6392e58b1c"
     },
     {
       "name": "room.js",
       "mime": "text/javascript",
-      "bytes": 25576,
-      "sha256": "a720e5253169805183012e7f0e419143322fbd5ea15dd6d5579625c89daf6133"
+      "bytes": 25741,
+      "sha256": "4efa959c5d5931dfed3a905795fa03d87f7c734db3d58e677479ad3308de02a9"
     },
     {
       "name": "scans.js",
       "mime": "text/javascript",
-      "bytes": 11519,
-      "sha256": "d22ec92ecdcb08300e84b8489e5719ae4c3daf51d6a3707e590320369a3fe8c3"
+      "bytes": 9108,
+      "sha256": "9f827eacb28a88858600eb55c9ad0cca55639fdc6d6a6e2c664db9abc7211755"
     },
     {
       "name": "scans.json",

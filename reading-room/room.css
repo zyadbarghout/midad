@@ -66,20 +66,6 @@ mark{background:#ffe5a6;color:#423216}
 @media(max-width:840px){.reading .study{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}.study .row,.study progress,.study #score{grid-column:1/-1}.reading aside{gap:1rem}.page>.pager:last-child{margin-top:.25rem;padding-top:.45rem}}
 @media(max-width:600px){.bar{font-size:.85rem;justify-content:center}.bar button,.bar a{padding:.35rem .45rem;min-width:36px}.reading .study{padding:.75rem}.study a,.study button{padding:.45rem;font-size:.9rem}.bar .pager{gap:.23rem}#paper{padding:8px 9px 18px}.reading{margin-top:1rem}}
 .quick{display:none}[hidden]{display:none!important}
-#leaf>img{display:block;width:100%;user-select:none;pointer-events:none}
-#leaf .ink{position:absolute;inset:0;pointer-events:none;z-index:3;mix-blend-mode:multiply}
-.ink i{position:absolute;background:rgba(255,209,45,.55);border-radius:2px}
-#leaf.drawing{touch-action:none;user-select:none;cursor:crosshair}
-#leaf.drawing .textLayer{pointer-events:none;user-select:none}
-.facsimile .bar{position:sticky;top:0;padding:.45rem 0;background:var(--paper);z-index:4;margin:0}
-.facsimile .load{margin:.2rem 0 .45rem;font-size:.88rem}
-.facsimile .bar .pager{gap:.4rem}
-.facsimile #leaf{border-radius:0;background:white;box-shadow:0 1px 3px #16261626,0 6px 16px #2221}
-.facsimile #leaf::after{display:none}
-.reading.focused{grid-template-columns:minmax(0,1fr);max-width:950px;margin-inline:auto}
-.focused aside{display:none}
-.mark-row{border-inline-start:3px solid #e4ba44;padding:.5rem .65rem;background:#fff9e3;margin:.5rem 0;overflow-wrap:anywhere}
-.mark-row button{display:block;padding:.2rem .65rem;margin-top:.4rem}
 .quiz :is(label,textarea,small){display:block}
 .quiz textarea{width:100%;margin-top:.65rem}
 .quiz details{border-top:1px solid var(--line);padding-top:.75rem}
@@ -87,8 +73,5 @@ mark{background:#ffe5a6;color:#423216}
 .quiz h2{margin-bottom:1.75rem;font-size:clamp(1.65rem,3vw,2.1rem)}
 #evidence .row{justify-content:start;margin-top:1rem}
 #evidence a{margin-inline-start:auto}
-@media(max-width:840px){.facsimile .study small{grid-column:1/-1}.facsimile #paper{padding:4px 1px 10px}.facsimile .bar{justify-content:center}}
-@media(max-width:475px){.facsimile .bar button{font-size:.8rem;min-width:31px;padding:.3rem}.facsimile .bar .pager{gap:.15rem}.facsimile .load small{font-size:.8rem}}
-
 @media(max-width:840px){.quick{display:inline-flex}.page>.pager:last-child{justify-content:space-evenly}}
 

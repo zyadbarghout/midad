@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {stroke} from '../reading-room/annotations.js';
 import {reversedOCR} from '../reading-room/leaf.js';
 import {printPage} from '../reading-room/scans.js';
 import {topicQuestions} from '../reading-room/questions.js';
@@ -58,6 +59,20 @@ test('Qwen prompts have distinct wording and exact same-page evidence',()=>{
     }
   }
   assert.equal(count,9705);
+});
+
+test('marker snaps in either direction and falls back to image ink',()=>{
+  const words=[{text:'فإنما',rect:[.65,.31,.05,.02]},{text:'الأعمال',rect:[.55,.31,.08,.02]},
+    {text:'بالنيات',rect:[.72,.35,.08,.02]}];
+  const a=[.67,.32],b=[.75,.36];
+  const mark=stroke(words,a,b,false);
+  assert.equal(mark.text,'فإنما الأعمال بالنيات');
+  assert.equal(mark.rects.length,2);
+  assert.deepEqual(stroke(words,b,a,false),mark);
+  assert.equal(stroke(words,a,a,false).text,'فإنما');
+  assert.deepEqual(stroke([],a,[.58,.32],false).rects,[[.58,.311,.09,.018]]);
+  assert.deepEqual(stroke(undefined,a,b,true).rects,[[.67,.32,.08,.04]]);
+  assert.equal(stroke([],a,a,false),undefined);
 });
 
 test('scans have bounded references, pinned sources and separate pagination',()=>{

@@ -67,7 +67,7 @@ allowed={'naskh.ttf','OFL.txt','collection.json','icon.svg','search-text.js','qu
          'pdfjs/pdf.js','pdfjs/pdf.worker.js','pdfjs/LICENSE'}
 allowed.update(b['id']+suffix for b in public for suffix in ['.pdf','.json'])
 allowed.update('questions/'+b['id']+'.json' for b in public)
-allowed.update({'scans.json','scans.js'})
+allowed.update({'scans.json','scans.js','annotations.js','page-turn.js','reader.css'})
 allowed.update(folder+'/'+b['id']+'.json' for folder in ('positions','comprehension') for b in public)
 allowed.update('pdfjs/wasm/'+f for f in [
     'jbig2.wasm','openjpeg.wasm','qcms_bg.wasm','openjpeg_nowasm_fallback.js','jbig2_nowasm_fallback.js',

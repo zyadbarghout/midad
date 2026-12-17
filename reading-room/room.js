@@ -1,5 +1,6 @@
 import {normalizeSearch} from './search-text.js';
 import {topicQuestions} from './questions.js';
+import {captureTurn} from './page-turn.js';
 import {printedReader,printPage} from './scans.js';
 import {renderLeaf,closeLeaf} from './leaf.js';
 
@@ -157,8 +158,8 @@ function notes(){
     }
     const file=record(b).print;
     if(!file)continue;
-    for(const n of new Set([...Object.keys(file.notes),...Object.keys(file.marks)])){
-      const note=[file.notes[n],...(file.marks[n]||[]).map(m=>m.text?'«'+m.text+'»':'تظليل منطقة')].filter(Boolean).join('\n');
+    for(const n of new Set([...Object.keys(file.notes),...Object.keys(file.marks),...Object.keys(file.pins||{})])){
+      const note=[file.notes[n],...(file.pins?.[n]||[]).map(item=>item.text),...(file.marks[n]||[]).map(m=>m.text?'«'+m.text+'»':'تظليل منطقة')].filter(Boolean).join('\n');
       if(note)rows.push({title:b.title+' · النسخة المصورة',page:n,note,url:new URL('#scan/'+b.id+'/'+n,location.href).href});
     }
   }
@@ -313,6 +314,7 @@ async function route(){
   document.onkeydown=null;document.onselectionchange=null;
   const p=Math.min(b?.pages||1,Math.max(1,parseInt(number,10)||1));
   const n=b?.scan&&(view==='scan'?Math.min(b.scan.count,Math.max(1,parseInt(number,10)||b.scan.start)):view==='read'?printPage(b,p):null);
+  const turn=n?captureTurn(b.id,n):null;
   closeLeaf(n?'scan-'+b.id:['study','read'].includes(view)?b?.id:undefined);
   document.title=(b?b.title:'مكتبة الدراسة')+' · مِداد';
   for(const a of document.querySelectorAll('nav a:not(.brand)')){
@@ -321,7 +323,7 @@ async function route(){
   }
   room.textContent='جارٍ التحميل…';window.scrollTo(0,0);
   try{
-    if(n){state.last=b.id;printedReader({b,n,r:record(b),room,save,esc,pages});}
+    if(n){state.last=b.id;printedReader({b,n,r:record(b),room,save,esc,pages,turn});}
     else if(['read','study','scan'].includes(view)&&b)await reader(b,p,t);
     else if(view==='notes')notes();
     else if(['quiz','words'].includes(view)&&b)await practice(b,t,p,false,view==='words');
