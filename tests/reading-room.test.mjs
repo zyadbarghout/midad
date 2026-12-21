@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {stroke} from '../reading-room/annotations.js';
 import {reversedOCR} from '../reading-room/leaf.js';
 import {printPage} from '../reading-room/scans.js';
+import {selection,source} from '../reading-room/practice.js';
 import {topicQuestions} from '../reading-room/questions.js';
 import {normalizeSearch} from '../reading-room/search-text.js';
 import {createMidadServer} from '../tools/serve.mjs';
@@ -12,6 +13,18 @@ import {createMidadServer} from '../tools/serve.mjs';
 const file=name=>readFileSync(new URL('../reading-room/'+name,import.meta.url));
 const json=name=>JSON.parse(file(name+'.json'));
 const hash=name=>createHash('sha256').update(file(name)).digest('hex');
+
+test('typed PDF ranges preserve the selected scan and deduplicate lessons',()=>{
+  const b={id:'riyad',pages:278,scan:json('scans').riyad};
+  assert.deepEqual([...selection(b,'pdf٢٧ – ۳۰').refs],[[1,27],[2,28]]);
+  assert.equal(selection(b,'pdf29').refs.get(2),29);
+  assert.equal(selection(b,'pdf1').refs.size,0);
+  assert.equal(selection(b,'2-5').refs.size,4);
+  assert.equal(source(b,2,29).url,'#scan/riyad/29');
+  assert.equal(source({id:'waraqat'},4).url,'./waraqat.pdf#page=4');
+  for(const key of ['','2.3','0','-1','1-','22-3','279','pdf545','pdf1e3'])
+    assert.equal(selection(b,key),null);
+});
 
 test('all released editions, question choices and exact citations agree',()=>{
   let total=0;

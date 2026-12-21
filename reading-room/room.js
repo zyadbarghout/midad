@@ -1,4 +1,4 @@
-import {browse,icon} from './practice.js';
+import {browse,icon,selection,selectedCards,source,readMore} from './practice.js';
 import {normalizeSearch} from './search-text.js';
 import {topicQuestions} from './questions.js';
 import {captureTurn} from './page-turn.js';
@@ -28,7 +28,7 @@ function record(b){return state[b.id]??={page:1,studied:[],notes:{}};}
 function link(b,p=record(b).page){return '#study/'+b.id+'/'+p;}
 function resume(b){
   const r=record(b);
-  return r.lastView==='study'||!b.scan?link(b):'#scan/'+b.id+'/'+(r.print?.page||b.scan.start);
+  return !b.scan?link(b):'#scan/'+b.id+'/'+(r.lastView==='study'?printPage(b,r.page)||b.scan.start:r.print?.page||b.scan.start);
 }
 const button=(href,label)=>`<a class="btn" href="${href}">${label}</a>`;
 const missing=b=>b.issues.includes('MISSING_PARTS')?'<p class="warn">يشير المصدر إلى نقص في مقدمة هذه النسخة وخاتمتها.</p>':'';
@@ -181,7 +181,7 @@ function notes(){
 async function topic(b,t){
   const data=await pages(b);if(t!==token)return;
   const r=record(b);
-  room.innerHTML=`<section class="panel"><div class="row"><h2>أسئلة حسب الموضوع</h2>${button(link(b),'العودة للكتاب')}</div>
+  room.innerHTML=`<section class="panel"><div class="row"><h2>أسئلة حسب الموضوع</h2>${button(resume(b),'العودة للكتاب')}</div>
     <p>${esc(b.title)} · اكتب كلمة أو عبارة قصيرة بلفظ الكتاب. نبحث في المقاطع ثم نبني حتى أربعة تمارين من سياق العبارة، داخل المتصفح.</p>
     <form id="retrieve"><label>الموضوع <input required maxlength="80" id="term" placeholder="مثال: الصلاة"></label>
     <select id="scope" aria-label="نطاق البحث"><option value="all">الكتاب كله</option><option value="studied" ${r.studied.length?'':'disabled'}>ما درست فقط (${r.studied.length})</option></select>
@@ -202,7 +202,7 @@ async function practice(b,t,page=null,mistakes=false,words=false){
   if(!b){
     const prefs=state.bankView,book=books.find(v=>v.id===(prefs?.id||state.last))||books[0];
     const current=prefs?.id===book.id;
-    return extraPractice(book,t,current&&prefs.mode==='pages'?'pages':'chapters',current?prefs.p:record(book).page);
+    return extraPractice(book,t,current&&prefs.mode==='pages'?'pages':'chapters',current?prefs.p:record(book).page,current?prefs.key:undefined);
   }
   const r=record(b);
   const response=await fetch((words?'./questions/':'./comprehension/')+b.id+'.json');
@@ -216,7 +216,7 @@ async function practice(b,t,page=null,mistakes=false,words=false){
   if(!items.length){
     room.innerHTML=`<div class="panel"><h2>${mistakes?'لا توجد أخطاء للمراجعة':'لم تحدّد أي صفحة بعد'}</h2>
       <p>يمكنك اختبار نفسك مباشرة أو اختيار «أنهيت دراسة الصفحة» أثناء القراءة لإضافتها إلى المراجعة.</p>
-      <div class="row">${button('#quiz/'+b.id+'/'+r.page,'أسئلة الصفحة')}${button(link(b),'العودة للكتاب')}</div></div>`;return;
+      <div class="row">${button('#quiz/'+b.id+'/'+r.page,'أسئلة الصفحة')}${button(resume(b),'العودة للكتاب')}</div></div>`;return;
   }
   for(let i=items.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];
@@ -224,7 +224,7 @@ async function practice(b,t,page=null,mistakes=false,words=false){
   run(b,items.slice(0,8),mistakes?'مراجعة الأخطاء':'مراجعة ما درست');
 }
 let bankCache;
-async function extraPractice(b,t,view,p){
+async function extraPractice(b,t,view,p,key){
   if(bankCache?.id!==b.id){
     const response=await fetch('./practice/'+b.id+'.json');
     if(!response.ok)throw Error('تعذّر فتح بنك الأسئلة الإضافي.');
@@ -238,7 +238,21 @@ async function extraPractice(b,t,view,p){
   const {pages,chapters,cards}=bankCache;
   const r=record(b);
   const lookup=ids=>ids.map(id=>cards.get(id)).filter(Boolean);
-  if(view==='bank')return run(b,pages[p-1].map(c=>cards.get(c.id)),'تدريب إضافي · ص '+p,p);
+  let choice;
+  if(view==='pages'||view==='bank'){
+    const scan=printPage(b,p);
+    choice=selection(b,key||(scan?'pdf'+scan:String(p)));
+    if(!choice){
+      room.innerHTML=`<div class="panel">نطاق الصفحات غير صالح. ${button('#pages/'+b.id,'اختيار الصفحات')}</div>`;
+      return;
+    }
+    p=choice.refs.keys().next().value||1;
+    if(view==='bank'&&choice.refs.size){
+      const label=choice.pdf?'PDF الأصلي':'طبعة الدراسة';
+      return run(b,selectedCards(pages,choice),label+' · ص '+choice.value,p,null,choice);
+    }
+    view='pages';
+  }
   if(view==='retry'){
     const items=lookup(r.bankRetry||[]);
     if(items.length)return run(b,items.slice(0,8),'مراجعة البنك الإضافي');
@@ -250,10 +264,10 @@ async function extraPractice(b,t,view,p){
     const ids=unit.questions.map(c=>c.id).concat(unit.review);
     return run(b,lookup(ids),unit.title,null,unit.start);
   }
-  browse({room,b,books,r,p,mode:view,chapters,pages,lookup,esc,seal,link,record,button,
+  browse({room,b,books,r,p,mode:view,choice,chapters,pages,lookup,esc,seal,link,record,button,
     remember:selection=>{state.bankView=selection;save();}});
 }
-function run(b,items,title,page,chapter){
+function run(b,items,title,page,chapter,choice){
   const r=record(b),size=items.length;
   const open=!items[0].choices,extra=items[0].bank;
   const history=chapter?'chapterScores':extra?'bankScores':open?'understood':'scores';
@@ -264,28 +278,28 @@ function run(b,items,title,page,chapter){
   function show(){
     const c=items[i];
     if(!c){
-      if(page||chapter){r[history]??={};r[history][page||chapter]=score;save();}
+      if(page||chapter){r[history]??={};r[history][choice?.key||page||chapter]=score;save();}
       room.innerHTML=`<section class="panel finish"><small>${esc(b.title)} · ${esc(title)}</small><h1>${open?'تقييمك':'نتيجتك'} ${score} من ${size}</h1>
-        <div class="row">${button(link(b,page||chapter||r.page),'تابع الدراسة')}
+        <div class="row">${button(source(b,page||chapter||r.page,choice?.pdf?choice.from:undefined).url,'تابع الدراسة')}
         ${open&&page&&!extra?button('#bank/'+b.id+'/'+page,'تدريب إضافي · ٤ أسئلة'):''}
         ${open?button('#chapters/'+b.id+(chapter?'/'+chapter:''),'أسئلة الفصول'):''}
-        ${extra&&page&&page<b.pages?button('#bank/'+b.id+'/'+(page+1),'اختبار الصفحة التالية'):''}
+        ${choice&&choice.to<choice.limit?button('#bank/'+b.id+'/'+(choice.pdf?'pdf':'')+(choice.to+1),'اختبار الصفحة التالية'):''}
         ${r.lastView==='scan'?button(resume(b),'العودة للصورة'):''}
-        ${page&&page<b.pages?button(link(b,page+1),'الصفحة التالية'):''}
+        ${!choice&&page&&page<b.pages?button(source(b,page+1).url,'الصفحة التالية'):''}
         ${r[misses]?.length?'<button id="missed">مراجعة الأسئلة ('+r[misses].length+')</button>':''}
         <button id="again">إعادة الاختبار</button>${button('#practice','بنك الأسئلة')}</div></section>`;
-      $('again').onclick=()=>run(b,items,title,page,chapter);
+      $('again').onclick=()=>run(b,items,title,page,chapter,choice);
       if($('missed'))$('missed').onclick=()=>location.hash===review?route():location.hash=review;
       return;
     }
     if(open){
-      const path=chapter?'#chapters/'+b.id+'/'+chapter:page?'#pages/'+b.id+'/'+page:'#practice';
+      const path=chapter?'#chapters/'+b.id+'/'+chapter:page?'#pages/'+b.id+'/'+(choice?.key||page):'#practice';
       room.innerHTML=`<section class="quiz session">
         <div class="session-bar"><a href="${path}">${icon('right')} بنك الأسئلة</a>
-        <a href="${link(b,c.page)}" target="_blank" rel="noopener">${icon('book')} ${esc(b.title)} · ص ${c.page}</a></div>
+        <a href="${source(b,c.page,c.scan).url}" target="_blank" rel="noopener">${icon('book')} ${esc(b.title)} · ${source(b,c.page,c.scan).label}</a></div>
         <div class="sheet">
           <div class="sheet-top"><span>${esc(title)}</span><span>السؤال ${i+1} من ${size}</span></div>
-          <div class="steps" aria-label="تصفّح الأسئلة">${items.map((_,j)=>`<button data-q="${j}" aria-label="السؤال ${j+1}${answers.has(j)?answers.get(j)?'، فهمت':'، للمراجعة':''}" ${j===i?'aria-current="step"':''} class="${answers.has(j)?answers.get(j)?'done':'later':''}">${j+1}</button>`).join('')}</div>
+          <div class="steps" aria-label="تصفّح الأسئلة">${items.slice(Math.max(0,i-3),i+4).map((_,k)=>{const j=k+Math.max(0,i-3);return `<button data-q="${j}" aria-label="السؤال ${j+1}${answers.has(j)?answers.get(j)?'، فهمت':'، للمراجعة':''}" ${j===i?'aria-current="step"':''} class="${answers.has(j)?answers.get(j)?'done':'later':''}">${j+1}</button>`}).join('')}</div>
           <h2 tabindex="-1">${esc(c.prompt)}</h2>
           <label for="draft">إجابتك <small>اختيارية، وتُحذف عند مغادرة الاختبار</small></label>
           <textarea id="draft" rows="3" placeholder="اكتب ما تذكّرته هنا…">${esc(drafts.get(i))}</textarea>
@@ -293,7 +307,7 @@ function run(b,items,title,page,chapter){
           <div id="evidence" ${revealed.has(i)?'':'hidden'}>
             <div class="excerpt"><strong>الشاهد من الكتاب</strong><p class="arabic">${esc(c.quote)}</p></div>
             <div class="row"><button id="got" class="primary">${icon('check')} فهمت</button><button id="review">أحتاج إلى مراجعة</button>
-            ${printPage(b,c.page)?button('#scan/'+b.id+'/'+printPage(b,c.page),'النسخة المصوّرة'):''}</div></div>
+            ${readMore(b,c)}</div></div>
         </div>
         <div class="session-end"><small>${extra?'مسوّدة بانتظار مراجعة المختصين.':'سؤال أُعدّ بمساعدة Qwen وقد يخطئ.'} التقييم ذاتي.</small>
         <details><summary>ملاحظة على السؤال</summary><textarea rows="2" id="comment" placeholder="تُحفظ في الدفتر على هذا الجهاز وتُدرج في التصدير.">${esc(r.comments?.[c.id]?.note||'')}</textarea></details></div></section>`;
@@ -326,7 +340,7 @@ function run(b,items,title,page,chapter){
       };
       return;
     }
-    room.innerHTML=`<section class="panel quiz"><div class="row"><a href="${link(b,page||r.page)}">${esc(b.title)}</a>
+    room.innerHTML=`<section class="panel quiz"><div class="row"><a href="${source(b,c.page).url}">${esc(b.title)}</a>
       <small>${esc(title)} · السؤال ${i+1} من ${size}</small></div>
       <progress max="${size}" value="${i+1}" aria-label="تقدّم الاختبار"></progress>
       <small>${c.kind==='reading'?'فهم المقروء':'مراجعة الألفاظ'} · ص ${c.page}</small>
@@ -345,7 +359,7 @@ function run(b,items,title,page,chapter){
       }
       $('answer').textContent=j===c.answer?'إجابة صحيحة':'الصواب هو «'+c.choices[c.answer]+'»';
       $('feedback').innerHTML=`<p class="arabic excerpt">${esc(c.quote).replace(esc(c.choices[c.answer]),x=>'<mark>'+x+'</mark>')}</p>
-        <div class="row">${button(link(b,c.page),'راجع الصفحة '+c.page)}<button class="primary" id="continue">${i+1<size?'السؤال التالي':'عرض النتيجة'}</button></div>`;
+        <div class="row">${readMore(b,c)}<button class="primary" id="continue">${i+1<size?'السؤال التالي':'عرض النتيجة'}</button></div>`;
       $('continue').onclick=()=>{i++;show();window.scrollTo(0,0);};$('continue').focus();
     });
   }
@@ -380,7 +394,7 @@ async function route(){
     else if(['read','study','scan'].includes(view)&&b)await reader(b,p,t);
     else if(view==='notes')notes();
     else if(['quiz','words'].includes(view)&&b)await practice(b,t,p,false,view==='words');
-    else if(['bank','pages','chapters','chapter','retry'].includes(view)&&b)await extraPractice(b,t,view,number?p:record(b).page);
+    else if(['bank','pages','chapters','chapter','retry'].includes(view)&&b)await extraPractice(b,t,view,number?p:record(b).page,number);
     else if(view==='topic'&&b)await topic(b,t);
     else if(['practice','mistakes','revisit'].includes(view))await practice(b,t,null,view!=='practice',view==='mistakes');
     else if(view==='about')about();

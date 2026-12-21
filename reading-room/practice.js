@@ -1,3 +1,30 @@
+import {printPage} from './scans.js';
+
+export function selection(b,input){
+  const pdf=input.startsWith('pdf'),limit=pdf?b.scan?.count:b.pages;
+  const text=input.replace(/^pdf/,'').trim().replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16);
+  const match=/^(\d+)(?:\s*[-–—]\s*(\d+))?$/.exec(text);
+  if(!match||!limit)return null;
+  const from=Number(match[1]),to=Number(match[2]||match[1]);
+  if(!from||to<from||to>limit)return null;
+  const refs=new Map();
+  let unmapped=0;
+  for(let n=from;n<=to;n++){
+    const page=pdf?b.scan.study[n-1]:n;
+    if(!page)unmapped++;
+    if(page&&!refs.has(page))refs.set(page,pdf?n:printPage(b,page));
+  }
+  const value=from===to?String(from):from+'-'+to;
+  return {pdf,from,to,limit,refs,unmapped,value,key:(pdf?'pdf':'')+value};
+}
+export function source(b,page,scan=printPage(b,page)){
+  return scan?{url:'#scan/'+b.id+'/'+scan,label:'PDF الأصلي · ص '+scan}:
+    {url:'./'+b.id+'.pdf#page='+page,label:'PDF الدراسة · ص '+page};
+}
+export function readMore(b,c){
+  const {url,label}=source(b,c.page,c.scan);
+  return `<a href="${url}" target="_blank" rel="noopener">${icon('book')} اقرأ المزيد · ${label}</a>`;
+}
 import {normalizeSearch} from './search-text.js';
 
 const $=id=>document.getElementById(id);
@@ -15,21 +42,26 @@ const ar=n=>n.toLocaleString('ar-EG');
 const modeName={chapters:'الفصول',pages:'الصفحات'};
 
 // The chapter outline and the preview use the same question IDs as the quiz.
-export function browse({room,b,books,r,p,mode,chapters,pages,lookup,esc,seal,link,record,button,remember}){
+export function selectedCards(pages,choice){
+  return [...choice.refs].flatMap(([page,scan])=>pages[page-1].map(c=>({...c,scan,bank:true})));
+}
+export function browse({room,b,books,r,p,mode,choice,chapters,pages,lookup,esc,seal,link,record,button,remember}){
   const unit=chapters.find(u=>u.start<=p&&p<=u.end);
   const byPage=mode==='pages';
-  const position=byPage?p:chapters.indexOf(unit)+1;
-  const count=byPage?b.pages:chapters.length;
-  const target=n=>'#'+mode+'/'+b.id+'/'+(byPage?n:chapters[n-1].start);
-  const start=byPage?'#bank/'+b.id+'/'+p:'#chapter/'+b.id+'/'+unit.start;
-  const cards=byPage?pages[p-1]:[...unit.questions,...lookup(unit.review)];
-  const score=byPage?r.bankScores?.[p]:r.chapterScores?.[unit.start];
+  const position=byPage?choice.from:chapters.indexOf(unit)+1;
+  const count=byPage?choice.limit:chapters.length;
+  const target=n=>'#'+mode+'/'+b.id+'/'+(byPage?(choice.pdf?'pdf':'')+n:chapters[n-1].start);
+  const start=byPage?'#bank/'+b.id+'/'+choice.key:'#chapter/'+b.id+'/'+unit.start;
+  const cards=byPage?selectedCards(pages,choice):[...unit.questions,...lookup(unit.review)];
+  const score=byPage?r.bankScores?.[choice.key]:r.chapterScores?.[unit.start];
+  const printed=printPage(b,p);
+  const pageKey=byPage?choice.key:printed?'pdf'+printed:p;
   const retry=books.filter(v=>record(v).bankRetry?.length);
   const nav=(n,d,label)=>n>=1&&n<=count?`<a href="${target(n)}" aria-label="${label}">${icon(d)}</a>`:'';
   const status=n=>n===undefined?'':`<span class="rated">تقييمك ${n} من ${cards.length}</span>`;
   const question=(c,i)=>`<details class="prompt">
     <summary><span class="ordinal">${ar(i+1)}</span><span>${esc(c.prompt)}</span>${icon('plus')}</summary>
-    <div><p class="arabic">${esc(c.quote)}</p><a href="${link(b,c.page)}">${icon('book')} قراءة الصفحة ${c.page}</a></div>
+    <div><p class="arabic">${esc(c.quote)}</p>${readMore(b,c)}</div>
   </details>`;
   room.innerHTML=`<section class="bank">
     <div class="bank-top">
@@ -39,27 +71,33 @@ export function browse({room,b,books,r,p,mode,chapters,pages,lookup,esc,seal,lin
     </div>
     <div class="bank-layout">
       <div class="outline">
-        <div class="switch">${Object.entries(modeName).map(([m,title])=>`<a href="#${m}/${b.id}/${p}" ${mode===m?'aria-current="page"':''}>${title}</a>`).join('')}</div>
-        <div class="outline-list" id="outline">${byPage?`<form id="page-pick"><label>انتقل إلى صفحة<input type="number" min="1" max="${count}" value="${p}" required></label><button>انتقل</button></form>
-          <div class="numbers">${Array.from({length:count},(_,i)=>`<a href="${target(i+1)}" ${p===i+1?'aria-current="page"':''} aria-label="صفحة ${i+1}">${i+1}</a>`).join('')}</div>`:
-          chapters.map((u,i)=>`<div class="unit"><a href="${target(i+1)}" ${u===unit?'aria-current="page"':''}>${esc(u.title)}<small>${range(u)} ${status(r.chapterScores?.[u.start])}</small></a></div>`).join('')}
+        <div class="switch">${Object.entries(modeName).map(([m,title])=>`<a href="#${m}/${b.id}/${m==='pages'?pageKey:p}" ${mode===m?'aria-current="page"':''}>${title}</a>`).join('')}</div>
+        ${byPage?`<form id="page-pick">
+          <label for="range">صفحة أو نطاق صفحات</label>
+          <select id="edition" aria-label="ترقيم الصفحات">
+            ${b.scan?`<option value="pdf" ${choice.pdf?'selected':''}>ملف PDF الأصلي (${b.scan.count})</option>`:''}
+            <option value="" ${!choice.pdf?'selected':''}>طبعة الدراسة (${b.pages})</option>
+          </select>
+          <div><input id="range" dir="ltr" type="text" value="${choice.value}" placeholder="27–32" required><button class="primary">عرض</button></div>
+          <small id="range-example"></small><small id="range-error" role="alert"></small>
+        </form>`:`<div class="outline-list" id="outline">${chapters.map((u,i)=>`<div class="unit"><a href="${target(i+1)}" ${u===unit?'aria-current="page"':''}>${esc(u.title)}<small>${range(u)} ${status(r.chapterScores?.[u.start])}</small></a></div>`).join('')}
         </div>
-        <label class="compact">${icon('list')}<select aria-label="${byPage?'اختر الصفحة':'اختر الفصل'}" id="jump-bank">${Array.from({length:count},(_,i)=>`<option value="${i+1}" ${position===i+1?'selected':''}>${byPage?'صفحة '+(i+1):esc(chapters[i].title)}</option>`).join('')}</select>${icon('down')}</label>
+        <label class="compact">${icon('list')}<select aria-label="${byPage?'اختر الصفحة':'اختر الفصل'}" id="jump-bank">${Array.from({length:count},(_,i)=>`<option value="${i+1}" ${position===i+1?'selected':''}>${byPage?'صفحة '+(i+1):esc(chapters[i].title)}</option>`).join('')}</select>${icon('down')}</label>`}
       </div>
       <div class="folio">
         <div id="preview">
           <div class="folio-head">${seal(false)}
-            <div class="leaf-meta">${byPage?'الصفحة':'الفصل'} ${position} من ${count}${byPage?'':' · '+range(unit)}</div>
-            <h2>${esc(unit.title)}</h2>
-            <div class="folio-actions"><a class="ts-button" href="${start}">ابدأ الاختبار ${icon('left')}</a>
-            <span>${ar(cards.length)} أسئلة</span>${status(score)}
-            <div class="arrows">${nav(position-1,'right','السابق')}${nav(position+1,'left','التالي')}</div></div>
+            <div class="leaf-meta">${byPage?(choice.pdf?'PDF الأصلي':'طبعة الدراسة')+' · ص '+choice.value+' من '+count:'الفصل '+position+' من '+count+' · '+range(unit)}</div>
+            <h2>${!cards.length?'لا توجد أسئلة مرتبطة بهذه الصفحات':byPage&&choice.to>choice.from?esc(b.title):esc(unit.title)}</h2>
+            <div class="folio-actions">${cards.length?`<a class="ts-button" href="${start}">ابدأ الاختبار ${icon('left')}</a>
+            <span>${ar(cards.length)} ${cards.length>10?'سؤالًا':'أسئلة'}</span>`:'جرّب نطاقًا آخر أو اختر طبعة الدراسة.'}${status(score)}
+            <div class="arrows">${nav(position-1,'right','السابق')}${nav((choice?.to??position)+1,'left','التالي')}</div></div>
           </div>
-          <div class="paper-body">${cards.map(question).join('')}</div>
+          <div class="paper-body">${choice?.pdf?`<small class="coverage">المطابقة تقريبية. تُعرض أسئلة كل درس مرتبط مرة واحدة. ${choice.unmapped?'عدد الصفحات بلا مطابقة: '+choice.unmapped:''}</small>`:''}<div id="preview-list"></div></div>
         </div>
         <div id="found" hidden></div>
         <div class="folio-foot"><small>اضغط على السؤال لعرض الشاهد. الأسئلة مسوّدات بانتظار مراجعة المختصين.</small>
-          <a href="${link(b,p)}">${icon('book')} افتح الكتاب</a></div>
+          <a href="${source(b,p,choice?.pdf?choice.from:undefined).url}">${icon('book')} افتح الكتاب</a></div>
       </div>
     </div>
     <section class="other"><h2>تمارين أخرى</h2><div class="pager">
@@ -71,14 +109,45 @@ export function browse({room,b,books,r,p,mode,chapters,pages,lookup,esc,seal,lin
       ${r.missed?.length?button('#mistakes/'+b.id,'الأخطاء · '+r.missed.length):''}
     </div></section>
     ${retry.length?`<section class="other"><h2>للمراجعة لاحقًا</h2><div class="pager">${retry.map(v=>button('#retry/'+v.id,esc(v.title)+' · '+record(v).bankRetry.length)).join('')}</div></section>`:''}
-    <small>الأرقام تخصّ طبعة الدراسة. جمعنا بعض الأبواب القصيرة في فصل واحد.</small>
+    <small>ترقيم ملف PDF يشمل الغلاف. جمعنا بعض الأبواب القصيرة في فصل واحد.</small>
   </section>`;
   $('book-pick').onchange=e=>{location.hash='#'+mode+'/'+e.target.value;};
-  $('jump-bank').onchange=e=>{location.hash=target(Number(e.target.value));};
-  if(byPage)$('page-pick').onsubmit=e=>{e.preventDefault();location.hash=target(Number(e.target.querySelector('input').value));};
-  const list=$('outline'),selected=list.querySelector('[aria-current]');
-  list.scrollTop=selected.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3;
-  remember({id:b.id,mode,p});
+  let shown=0;
+  function showMore(){
+    const part=cards.slice(shown,shown+24);
+    $('preview-list').insertAdjacentHTML('beforeend',part.map((c,i)=>question(c,shown+i)).join(''));
+    shown+=part.length;
+    if(shown<cards.length){
+      $('preview-list').insertAdjacentHTML('beforeend','<button id="show-more">المزيد من الأسئلة</button>');
+      $('show-more').onclick=e=>{e.target.remove();showMore();};
+    }
+  }
+  showMore();
+  if(byPage){
+    function example(){
+      const pdf=$('edition').value;
+      const first=pdf?b.scan.start:1,last=Math.min(first+3,pdf?b.scan.count:b.pages);
+      $('range-example').textContent='مثال: '+ar(first)+' أو '+ar(first)+'–'+ar(last);
+    }
+    example();
+    $('edition').onchange=()=>{
+      example();
+      $('range').value=$('edition').value?(printed||b.scan.start):p;
+      $('range-error').textContent='';
+    };
+    $('page-pick').onsubmit=e=>{
+      e.preventDefault();
+      const next=selection(b,$('edition').value+$('range').value);
+      if(!next){$('range-error').textContent='أدخل صفحة أو نطاقًا تصاعديًا من 1 إلى '+($('edition').value?b.scan.count:b.pages);return;}
+      $('range-error').textContent='';$('bank-find').value='';search();
+      location.hash='#pages/'+b.id+'/'+next.key;
+    };
+  }else{
+    $('jump-bank').onchange=e=>{location.hash=target(Number(e.target.value));};
+    const list=$('outline'),selected=list.querySelector('[aria-current]');
+    list.scrollTop=selected.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3;
+  }
+  remember({id:b.id,mode,p,key:choice?.key});
   let index;
   const input=$('bank-find');
   function search(){

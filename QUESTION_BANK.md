@@ -6,6 +6,10 @@ During a quiz, the numbered buttons let you move between questions. Draft answer
 
 ## Coverage
 
+In **الصفحات**, enter one page or an inclusive range such as [27–30 in Riyad](https://midad-reading-room.zyadbarghout.chatgpt.site/#pages/riyad/pdf27-30). PDF numbering includes the cover. The range uses the reader's approximate scan-to-lesson mapping and counts each lesson once. Unmapped pages are reported. Switch to **طبعة الدراسة** for exact study numbering. Existing numeric page links still use study numbering.
+
+**اقرأ المزيد** opens the mapped original scan in a new tab, using the first matching scan in a selected PDF range. When there is no scan match, it opens the bundled study PDF at the cited page. A mapped lesson can span multiple scans, so the passage may appear on a neighboring page.
+
 | Scope | New questions | How they are used |
 | --- | ---: | --- |
 | 3,235 study pages across 24 books | 12,940 | Four extra questions per page, in addition to the three original comprehension questions and four multiple-choice exercises |
