@@ -65,15 +65,29 @@ with sync_playwright() as pw:
         expect(page.locator('.hit').first).to_contain_text('الهجرة')
         page.locator('#clear-find').click()
         page.locator('.switch a[href*="#pages/"]').click()
-        expect(page.locator('#preview .prompt')).to_have_count(4)
+        expect(page.locator('#preview .prompt')).to_have_count(3)
         expect(page.locator('#edition')).to_have_value('pdf')
         page.locator('#range').fill('٢٧-٣٠')
         page.locator('#range').press('Enter')
-        expect(page.locator('#preview .prompt')).to_have_count(8)
+        expect(page.locator('#preview .prompt')).to_have_count(9)
         page.locator('.ts-button').click()
-        expect(page.locator('.quiz')).to_contain_text('1 من 8')
+        expect(page.locator('.quiz')).to_contain_text('1 من 9')
         page.locator('#reveal').click()
-        expect(page.locator('#evidence a')).to_have_attribute('href','#scan/riyad/27')
+        expect(page.locator('#evidence a')).to_have_attribute('href','#scan/riyad/27/12c60d91f99f783b')
+        scan=ROOT/'.tools/print-source/riyad_ocr.pdf'
+        if scan.exists() and '--scan' in sys.argv:
+            page.context.route('https://archive.org/**/*.pdf',lambda route:route.fulfill(
+                path=scan,headers={'Access-Control-Allow-Origin':'*','Content-Type':'application/pdf'}))
+            with page.context.expect_page() as tab:
+                page.locator('#evidence a').click()
+            pdf=tab.value
+            expect(pdf.locator('#surface canvas')).to_be_visible(timeout=120000)
+            expect(pdf.locator('.answer-highlight i')).to_have_count(3)
+            pdf.locator('#larger').click()
+            expect(pdf.locator('.answer-highlight i').first).to_be_visible()
+            pdf.locator('#answer-toggle').click()
+            expect(pdf.locator('.answer-highlight i').first).to_be_hidden()
+            pdf.close()
         page.locator('.session-bar a').first.click()
         expect(page.locator('#range')).to_have_value('27-30')
         page.locator('#range').fill('30-27')

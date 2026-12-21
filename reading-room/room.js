@@ -1,8 +1,8 @@
-import {browse,icon,selection,selectedCards,source,readMore} from './practice.js';
+import {browse,icon,selection,selectedCards,source,questionSource,scoreKey,readMore} from './practice.js';
 import {normalizeSearch} from './search-text.js';
 import {topicQuestions} from './questions.js';
 import {captureTurn} from './page-turn.js';
-import {printedReader,printPage} from './scans.js';
+import {printedReader,printPage,answerIndex} from './scans.js';
 import {renderLeaf,closeLeaf} from './leaf.js';
 
 const $=id=>document.getElementById(id);
@@ -207,8 +207,12 @@ async function practice(b,t,page=null,mistakes=false,words=false){
   const r=record(b);
   const response=await fetch((words?'./questions/':'./comprehension/')+b.id+'.json');
   if(!response.ok)throw Error('تعذّر فتح ملف الأسئلة. أعد المحاولة.');
-  const bank=await response.json();if(t!==token)return;
-  const row=p=>bank[p-1].map((c,j)=>({...c,page:p,id:p+'-'+j}));
+  const [bank,index]=await Promise.all([response.json(),answerIndex(b)]);
+  if(t!==token)return;
+  const row=p=>bank[p-1].map((c,j)=>{
+    const id=p+'-'+j,anchor=(words?'w':'q')+id;
+    return {...c,page:p,id,anchor,scan:index[anchor]?.[0]};
+  });
   if(page)return run(b,row(page),'أسئلة الصفحة '+page,page);
   const items=mistakes?((words?r.missed:r.revisit)||[]).flatMap(id=>{
     const [p,i]=id.split('-').map(Number);return row(p)[i]||[];
@@ -228,7 +232,8 @@ async function extraPractice(b,t,view,p,key){
   if(bankCache?.id!==b.id){
     const response=await fetch('./practice/'+b.id+'.json');
     if(!response.ok)throw Error('تعذّر فتح بنك الأسئلة الإضافي.');
-    const {pages,chapters}=await response.json();
+    const [{pages,chapters},index]=await Promise.all([response.json(),answerIndex(b)]);
+    for(const c of [...pages.flat(),...chapters.flatMap(u=>u.questions)])c.scan=index[c.id]?.[0];
     if(t!==token)return;
     const cards=new Map();
     for(const row of pages)for(const c of row)cards.set(c.id,{...c,bank:true});
@@ -246,10 +251,11 @@ async function extraPractice(b,t,view,p,key){
       room.innerHTML=`<div class="panel">نطاق الصفحات غير صالح. ${button('#pages/'+b.id,'اختيار الصفحات')}</div>`;
       return;
     }
-    p=choice.refs.keys().next().value||1;
-    if(view==='bank'&&choice.refs.size){
+    const selected=selectedCards(pages,choice,chapters);
+    p=selected[0]?.page||1;
+    if(view==='bank'&&selected.length){
       const label=choice.pdf?'PDF الأصلي':'طبعة الدراسة';
-      return run(b,selectedCards(pages,choice),label+' · ص '+choice.value,p,null,choice);
+      return run(b,selected,label+' · ص '+choice.value,p,null,choice);
     }
     view='pages';
   }
@@ -278,7 +284,7 @@ function run(b,items,title,page,chapter,choice){
   function show(){
     const c=items[i];
     if(!c){
-      if(page||chapter){r[history]??={};r[history][choice?.key||page||chapter]=score;save();}
+      if(page||chapter){r[history]??={};r[history][choice?scoreKey(choice):page||chapter]=score;save();}
       room.innerHTML=`<section class="panel finish"><small>${esc(b.title)} · ${esc(title)}</small><h1>${open?'تقييمك':'نتيجتك'} ${score} من ${size}</h1>
         <div class="row">${button(source(b,page||chapter||r.page,choice?.pdf?choice.from:undefined).url,'تابع الدراسة')}
         ${open&&page&&!extra?button('#bank/'+b.id+'/'+page,'تدريب إضافي · ٤ أسئلة'):''}
@@ -296,7 +302,7 @@ function run(b,items,title,page,chapter,choice){
       const path=chapter?'#chapters/'+b.id+'/'+chapter:page?'#pages/'+b.id+'/'+(choice?.key||page):'#practice';
       room.innerHTML=`<section class="quiz session">
         <div class="session-bar"><a href="${path}">${icon('right')} بنك الأسئلة</a>
-        <a href="${source(b,c.page,c.scan).url}" target="_blank" rel="noopener">${icon('book')} ${esc(b.title)} · ${source(b,c.page,c.scan).label}</a></div>
+        <a href="${questionSource(b,c).url}" target="_blank" rel="noopener">${icon('book')} ${esc(b.title)} · ${questionSource(b,c).label}</a></div>
         <div class="sheet">
           <div class="sheet-top"><span>${esc(title)}</span><span>السؤال ${i+1} من ${size}</span></div>
           <div class="steps" aria-label="تصفّح الأسئلة">${items.slice(Math.max(0,i-3),i+4).map((_,k)=>{const j=k+Math.max(0,i-3);return `<button data-q="${j}" aria-label="السؤال ${j+1}${answers.has(j)?answers.get(j)?'، فهمت':'، للمراجعة':''}" ${j===i?'aria-current="step"':''} class="${answers.has(j)?answers.get(j)?'done':'later':''}">${j+1}</button>`}).join('')}</div>
@@ -340,7 +346,7 @@ function run(b,items,title,page,chapter,choice){
       };
       return;
     }
-    room.innerHTML=`<section class="panel quiz"><div class="row"><a href="${source(b,c.page).url}">${esc(b.title)}</a>
+    room.innerHTML=`<section class="panel quiz"><div class="row"><a href="${questionSource(b,c).url}">${esc(b.title)}</a>
       <small>${esc(title)} · السؤال ${i+1} من ${size}</small></div>
       <progress max="${size}" value="${i+1}" aria-label="تقدّم الاختبار"></progress>
       <small>${c.kind==='reading'?'فهم المقروء':'مراجعة الألفاظ'} · ص ${c.page}</small>
@@ -376,7 +382,7 @@ function about(){
 }
 async function route(){
   const t=++token;
-  const [view,id,number]=location.hash.slice(1).split('/');
+  const [view,id,number,answer]=location.hash.slice(1).split('/');
   const b=books.find(x=>x.id===id);
   document.onkeydown=null;document.onselectionchange=null;
   const p=Math.min(b?.pages||1,Math.max(1,parseInt(number,10)||1));
@@ -390,7 +396,7 @@ async function route(){
   }
   room.textContent='جارٍ التحميل…';window.scrollTo(0,0);
   try{
-    if(n){state.last=b.id;printedReader({b,n,r:record(b),room,save,esc,pages,turn});}
+    if(n){state.last=b.id;printedReader({b,n,answer,r:record(b),room,save,esc,pages,turn});}
     else if(['read','study','scan'].includes(view)&&b)await reader(b,p,t);
     else if(view==='notes')notes();
     else if(['quiz','words'].includes(view)&&b)await practice(b,t,p,false,view==='words');

@@ -24,7 +24,37 @@ export function printPage(b,p){
   return index<0?null:index+1;
 }
 
-export function printedReader({b,n,r,room,save,esc,pages,turn}){
+let answers;
+export async function answerIndex(b){
+  if(answers?.id===b.id)return answers.index;
+  const response=await fetch('./answers/'+b.id+'.json');
+  if(!response.ok)throw Error('تعذّر فتح فهرس الشواهد.');
+  const index=await response.json();
+  answers={id:b.id,index};
+  return index;
+}
+
+function showAnswer(leaf,[,boxes]){
+  const layer=document.createElement('div');
+  layer.className='ink answer-highlight';
+  layer.style.setProperty('--tint','#ffd32e');
+  layer.setAttribute('aria-label','شاهد الإجابة');
+  for(const [x,y,w,h] of boxes){
+    const mark=document.createElement('i');
+    Object.assign(mark.style,{left:x/100+'%',top:y/100+'%',width:w/100+'%',height:h/100+'%'});
+    layer.append(mark);
+  }
+  leaf.append(layer);
+  const toggle=$('answer-toggle');
+  toggle.hidden=false;
+  toggle.onclick=()=>{
+    layer.hidden=!layer.hidden;
+    toggle.textContent=layer.hidden?'إظهار الشاهد':'إخفاء الشاهد';
+  };
+  layer.firstChild.scrollIntoView({block:'center',inline:'nearest'});
+}
+
+export function printedReader({b,n,answer,r,room,save,esc,pages,turn}){
   const s=b.scan;
   const rows=Promise.resolve(positions(b,n));
   const related=s.study[n-1];
@@ -32,7 +62,7 @@ export function printedReader({b,n,r,room,save,esc,pages,turn}){
   if(related)r.page=related;
   const previous=n>1?`<a class="btn" href="${scanLink(b,n-1)}">${icon('prev')}السابقة</a>`:'';
   const next=n<s.count?`<a class="btn" href="${scanLink(b,n+1)}">التالية${icon('next')}</a>`:'';
-  const nav=`${previous}<span>${n} / ${s.count}</span>${next}${related?`<a class="btn primary quick" href="#quiz/${b.id}/${study}">أسئلة الدرس</a>`:''}`;
+  const nav=`${previous}<span>${n} / ${s.count}</span>${next}<a class="btn primary quick" href="#bank/${b.id}/pdf${n}">أسئلة الصفحة</a>`;
   r.print={...(r.print||{}),page:n};
   r.lastView='scan';
   const file=r.print;
@@ -50,7 +80,7 @@ export function printedReader({b,n,r,room,save,esc,pages,turn}){
         </div>
         <div id="tool-hint" role="status" hidden></div>
       </div>
-      <div class="row load"><small id="loading" role="status">جارٍ جلب النسخة المصوّرة…</small><a target="_blank" rel="noopener noreferrer" href="${download(s)}#page=${n}">فتح PDF ↗</a></div>
+      <div class="row load"><button id="answer-toggle" hidden>إخفاء الشاهد</button><small id="loading" role="status">جارٍ جلب النسخة المصوّرة…</small><a target="_blank" rel="noopener noreferrer" href="${download(s)}#page=${n}">فتح PDF ↗</a></div>
       <div id="paper"><div id="leaf" data-book="${b.id}" data-number="${n}" aria-label="الصفحة المصوّرة ${n}">
         <div id="surface"><span>${esc(b.title)}<br>تحميل الملف · ${Math.ceil(s.bytes/1048576)} م.ب</span></div>
         <div class="ink" id="ink"></div><div id="pins"></div>
@@ -58,8 +88,8 @@ export function printedReader({b,n,r,room,save,esc,pages,turn}){
       <div class="pager">${nav}</div></article>
       <aside><div class="panel study"><strong>النسخة المصوّرة · ص ${n}</strong>
       <small>${related?'طبعة الدراسة · درس '+study:'لم نحدّد صفحة مطابقة. اختر صفحة من طبعة الدراسة.'}</small>
-      ${related?`<a class="btn primary" href="#quiz/${b.id}/${study}">أسئلة الفهم · درس ${study}</a>`:''}
-      ${related?`<a class="btn" href="#bank/${b.id}/pdf${n}">تدريب إضافي · ٤ أسئلة</a>`:''}
+      ${related?`<a class="btn" href="#quiz/${b.id}/${study}">أسئلة طبعة الدراسة · درس ${study}</a>`:''}
+      <a class="btn primary" href="#bank/${b.id}/pdf${n}">اختبار الصفحة المصوّرة</a>
       <a class="btn" href="#pages/${b.id}/pdf${n}">تصفّح بنك الأسئلة</a>
       <a class="btn" href="${studyLink(b,study)}">طبعة الدراسة · ص ${study}</a>
       <a class="btn" href="#topic/${b.id}">أسئلة حسب الموضوع</a>
@@ -74,7 +104,17 @@ export function printedReader({b,n,r,room,save,esc,pages,turn}){
       <a href="${archive(s)}" target="_blank" rel="noopener noreferrer">أرشيف الإنترنت ↗</a>
       <p>هذه النسخة محفوظة لدى أرشيف الإنترنت. ترقيم الصفحات بحسب ملف PDF ويشمل الغلاف. راجع الصورة عند نسخ النص آليًا فقد يخطئ التعرّف على الحروف.</p></details></aside></div>`;
   const leaf=$('leaf'),surface=$('surface');
-  const beginTurn=prepareTurn(leaf,turn);
+  const animate=prepareTurn(leaf,turn);
+  let pending=answer;
+  function beginTurn(){
+    const turning=animate();
+    if(!pending)return turning;
+    pending=null;
+    answerIndex(b).then(index=>{
+      if(leaf.isConnected&&index[answer]?.[0]===n)showAnswer(leaf,index[answer]);
+    }).catch(()=>{if(leaf.isConnected)$('loading').textContent='تعذّر تحميل تظليل الشاهد.';});
+    return turning;
+  }
   const editor=annotations({file,n,save,esc});
   $('jump').style.setProperty('--progress',100*n/s.count+'%');
   $('jump').onsubmit=e=>{e.preventDefault();location.hash=scanLink(b,Number($('number').value));};

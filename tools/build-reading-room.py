@@ -70,7 +70,7 @@ allowed={'naskh.ttf','OFL.txt','collection.json','icon.svg','search-text.js','qu
 allowed.update(b['id']+suffix for b in public for suffix in ['.pdf','.json'])
 allowed.update('questions/'+b['id']+'.json' for b in public)
 allowed.update({'scans.json','scans.js','annotations.js','page-turn.js','reader.css','practice.js','practice.css'})
-allowed.update(folder+'/'+b['id']+'.json' for folder in ('positions','comprehension','practice') for b in public)
+allowed.update(folder+'/'+b['id']+'.json' for folder in ('positions','comprehension','practice','answers') for b in public)
 allowed.update('pdfjs/wasm/'+f for f in [
     'jbig2.wasm','openjpeg.wasm','qcms_bg.wasm','openjpeg_nowasm_fallback.js','jbig2_nowasm_fallback.js',
     'LICENSE_JBIG2','LICENSE_OPENJPEG','LICENSE_QCMS','LICENSE_PDFJS_JBIG2','LICENSE_PDFJS_OPENJPEG','LICENSE_PDFJS_QCMS'])
@@ -83,4 +83,3 @@ for name in sorted(allowed):
 extra={p.relative_to(dist).as_posix() for p in dist.rglob('*') if p.is_file()}-allowed
 if extra:raise ValueError('Review unexpected files before publishing '+str(extra))
 print(len(public),'books,',sum(b['pages'] for b in public),'pages verified.')
-

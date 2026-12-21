@@ -6,9 +6,11 @@ During a quiz, the numbered buttons let you move between questions. Draft answer
 
 ## Coverage
 
-In **الصفحات**, enter one page or an inclusive range such as [27–30 in Riyad](https://midad-reading-room.zyadbarghout.chatgpt.site/#pages/riyad/pdf27-30). PDF numbering includes the cover. The range uses the reader's approximate scan-to-lesson mapping and counts each lesson once. Unmapped pages are reported. Switch to **طبعة الدراسة** for exact study numbering. Existing numeric page links still use study numbering.
+In **الصفحات**, enter one page or an inclusive range such as [27–30 in Riyad](https://midad-reading-room.zyadbarghout.chatgpt.site/#pages/riyad/pdf27-30). PDF numbering includes the cover. Only questions with a single-page match in that range appear, including matching chapter questions. Counts vary. Switch to **طبعة الدراسة** for all four exercises per study page.
 
-**اقرأ المزيد** opens the mapped original scan in a new tab, using the first matching scan in a selected PDF range. When there is no scan match, it opens the bundled study PDF at the cited page. A mapped lesson can span multiple scans, so the passage may appear on a neighboring page.
+**اقرأ المزيد** opens the matching scan with a temporary highlight. The overlay uses page-relative rectangles and stays separate from personal annotations. Unmatched study or chapter questions link to the study PDF. OCR can miss passages or misidentify similar text. These matches have not had expert review.
+
+To refresh the index, place each original PDF from `reading-room/scans.json` in `.tools/print-source/<id>_ocr.pdf` and run `uv run --with pymupdf --with rapidfuzz python tools/index-answers.py`. The script checks source hashes, compares normalized quotations to OCR, checks both boundaries and skips uncertain matches. Rebuild after changing quotes, question ordering or PDF sources. Only page numbers and rectangles in ten-thousandths of the page are published.
 
 | Scope | New questions | How they are used |
 | --- | ---: | --- |

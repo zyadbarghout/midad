@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {stroke} from '../reading-room/annotations.js';
 import {reversedOCR} from '../reading-room/leaf.js';
 import {printPage} from '../reading-room/scans.js';
-import {selection,source} from '../reading-room/practice.js';
+import {selection,source,selectedCards,questionSource} from '../reading-room/practice.js';
 import {topicQuestions} from '../reading-room/questions.js';
 import {normalizeSearch} from '../reading-room/search-text.js';
 import {createMidadServer} from '../tools/serve.mjs';
@@ -14,16 +14,31 @@ const file=name=>readFileSync(new URL('../reading-room/'+name,import.meta.url));
 const json=name=>JSON.parse(file(name+'.json'));
 const hash=name=>createHash('sha256').update(file(name)).digest('hex');
 
-test('typed PDF ranges preserve the selected scan and deduplicate lessons',()=>{
+test('PDF ranges select individual citations even when one lesson spans several scans',()=>{
   const b={id:'riyad',pages:278,scan:json('scans').riyad};
-  assert.deepEqual([...selection(b,'pdf٢٧ – ۳۰').refs],[[1,27],[2,28]]);
-  assert.equal(selection(b,'pdf29').refs.get(2),29);
-  assert.equal(selection(b,'pdf1').refs.size,0);
-  assert.equal(selection(b,'2-5').refs.size,4);
+  const {pages,chapters}=json('practice/riyad'),answers=json('answers/riyad');
+  for(const c of [...pages.flat(),...chapters.flatMap(u=>u.questions)])c.scan=answers[c.id]?.[0];
+  const choose=key=>selectedCards(pages,selection(b,key),chapters);
+  assert.deepEqual(choose('pdf٢٧ – ۳۰').map(c=>c.scan),[27,27,27,28,28,28,28,29,30]);
+  assert.deepEqual(choose('pdf27').map(c=>c.id),pages[0].slice(0,3).map(c=>c.id));
+  assert.equal(questionSource(b,choose('pdf28')[0]).url,'#scan/riyad/28/0a3bfb52665c33c0');
+  assert.equal(choose('pdf1').length,0);
+  assert.equal(choose('2-5').length,16);
+  assert.equal(questionSource(b,{page:2}).url,'./riyad.pdf#page=2');
   assert.equal(source(b,2,29).url,'#scan/riyad/29');
   assert.equal(source({id:'waraqat'},4).url,'./waraqat.pdf#page=4');
   for(const key of ['','2.3','0','-1','1-','22-3','279','pdf545','pdf1e3'])
     assert.equal(selection(b,key),null);
+});
+
+test('all answer overlays are bounded by their PDF page',()=>{
+  for(const [id,scan] of Object.entries(json('scans'))){
+    for(const [page,boxes] of Object.values(json('answers/'+id))){
+      assert.ok(Number.isInteger(page)&&page>=1&&page<=scan.count);
+      assert.ok(boxes.length);
+      for(const [x,y,w,h] of boxes)assert.ok(x>=0&&y>=0&&w>0&&h>0&&x+w<=10000&&y+h<=10000);
+    }
+  }
 });
 
 test('all released editions, question choices and exact citations agree',()=>{

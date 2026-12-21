@@ -7,22 +7,20 @@ export function selection(b,input){
   if(!match||!limit)return null;
   const from=Number(match[1]),to=Number(match[2]||match[1]);
   if(!from||to<from||to>limit)return null;
-  const refs=new Map();
-  let unmapped=0;
-  for(let n=from;n<=to;n++){
-    const page=pdf?b.scan.study[n-1]:n;
-    if(!page)unmapped++;
-    if(page&&!refs.has(page))refs.set(page,pdf?n:printPage(b,page));
-  }
   const value=from===to?String(from):from+'-'+to;
-  return {pdf,from,to,limit,refs,unmapped,value,key:(pdf?'pdf':'')+value};
+  return {pdf,from,to,limit,value,key:(pdf?'pdf':'')+value};
 }
 export function source(b,page,scan=printPage(b,page)){
   return scan?{url:'#scan/'+b.id+'/'+scan,label:'PDF الأصلي · ص '+scan}:
     {url:'./'+b.id+'.pdf#page='+page,label:'PDF الدراسة · ص '+page};
 }
+export function questionSource(b,c){
+  const ref=source(b,c.page,c.scan||null);
+  if(c.scan)ref.url+='/'+(c.anchor||c.id);
+  return ref;
+}
 export function readMore(b,c){
-  const {url,label}=source(b,c.page,c.scan);
+  const {url,label}=questionSource(b,c);
   return `<a href="${url}" target="_blank" rel="noopener">${icon('book')} اقرأ المزيد · ${label}</a>`;
 }
 import {normalizeSearch} from './search-text.js';
@@ -42,8 +40,12 @@ const ar=n=>n.toLocaleString('ar-EG');
 const modeName={chapters:'الفصول',pages:'الصفحات'};
 
 // The chapter outline and the preview use the same question IDs as the quiz.
-export function selectedCards(pages,choice){
-  return [...choice.refs].flatMap(([page,scan])=>pages[page-1].map(c=>({...c,scan,bank:true})));
+export const scoreKey=choice=>choice.pdf?'exact-'+choice.key:choice.key;
+export function selectedCards(pages,choice,chapters=[]){
+  const cards=choice.pdf
+    ?[...pages.flat(),...chapters.flatMap(u=>u.questions)].filter(c=>c.scan>=choice.from&&c.scan<=choice.to).sort((a,b)=>a.scan-b.scan)
+    :pages.slice(choice.from-1,choice.to).flat();
+  return cards.map(c=>({...c,bank:true}));
 }
 export function browse({room,b,books,r,p,mode,choice,chapters,pages,lookup,esc,seal,link,record,button,remember}){
   const unit=chapters.find(u=>u.start<=p&&p<=u.end);
@@ -52,15 +54,18 @@ export function browse({room,b,books,r,p,mode,choice,chapters,pages,lookup,esc,s
   const count=byPage?choice.limit:chapters.length;
   const target=n=>'#'+mode+'/'+b.id+'/'+(byPage?(choice.pdf?'pdf':'')+n:chapters[n-1].start);
   const start=byPage?'#bank/'+b.id+'/'+choice.key:'#chapter/'+b.id+'/'+unit.start;
-  const cards=byPage?selectedCards(pages,choice):[...unit.questions,...lookup(unit.review)];
-  const score=byPage?r.bankScores?.[choice.key]:r.chapterScores?.[unit.start];
+  const cards=byPage?selectedCards(pages,choice,chapters):[...unit.questions,...lookup(unit.review)];
+  const available=choice?.pdf?[...new Set([...pages.flat(),...chapters.flatMap(u=>u.questions)]
+    .map(c=>c.scan).filter(Boolean))].sort((a,b)=>a-b):[];
+  const neighbors=available.length?[available.filter(n=>n<choice.from).at(-1),available.find(n=>n>choice.to)].filter(Boolean):[];
+  const score=byPage?r.bankScores?.[scoreKey(choice)]:r.chapterScores?.[unit.start];
   const printed=printPage(b,p);
   const pageKey=byPage?choice.key:printed?'pdf'+printed:p;
   const retry=books.filter(v=>record(v).bankRetry?.length);
   const nav=(n,d,label)=>n>=1&&n<=count?`<a href="${target(n)}" aria-label="${label}">${icon(d)}</a>`:'';
   const status=n=>n===undefined?'':`<span class="rated">تقييمك ${n} من ${cards.length}</span>`;
   const question=(c,i)=>`<details class="prompt">
-    <summary><span class="ordinal">${ar(i+1)}</span><span>${esc(c.prompt)}</span>${icon('plus')}</summary>
+    <summary><span class="ordinal">${ar(i+1)}</span><span>${choice?.pdf&&choice.from!==choice.to?`<small>ص ${c.scan} · </small>`:''}${esc(c.prompt)}</span>${icon('plus')}</summary>
     <div><p class="arabic">${esc(c.quote)}</p>${readMore(b,c)}</div>
   </details>`;
   room.innerHTML=`<section class="bank">
@@ -88,26 +93,27 @@ export function browse({room,b,books,r,p,mode,choice,chapters,pages,lookup,esc,s
         <div id="preview">
           <div class="folio-head">${seal(false)}
             <div class="leaf-meta">${byPage?(choice.pdf?'PDF الأصلي':'طبعة الدراسة')+' · ص '+choice.value+' من '+count:'الفصل '+position+' من '+count+' · '+range(unit)}</div>
-            <h2>${!cards.length?'لا توجد أسئلة مرتبطة بهذه الصفحات':byPage&&choice.to>choice.from?esc(b.title):esc(unit.title)}</h2>
+            <h2>${!cards.length?'لا توجد أسئلة مرتبطة بهذه الصفحات':byPage&&(choice.pdf||choice.to>choice.from)?esc(b.title):esc(unit.title)}</h2>
             <div class="folio-actions">${cards.length?`<a class="ts-button" href="${start}">ابدأ الاختبار ${icon('left')}</a>
             <span>${ar(cards.length)} ${cards.length>10?'سؤالًا':'أسئلة'}</span>`:'جرّب نطاقًا آخر أو اختر طبعة الدراسة.'}${status(score)}
             <div class="arrows">${nav(position-1,'right','السابق')}${nav((choice?.to??position)+1,'left','التالي')}</div></div>
           </div>
-          <div class="paper-body">${choice?.pdf?`<small class="coverage">المطابقة تقريبية. تُعرض أسئلة كل درس مرتبط مرة واحدة. ${choice.unmapped?'عدد الصفحات بلا مطابقة: '+choice.unmapped:''}</small>`:''}<div id="preview-list"></div></div>
+          <div class="paper-body">${choice?.pdf?`<small class="coverage">نعرض فقط الأسئلة التي وجدنا شاهدها في الصفحات المحددة. المطابقة آلية.</small>
+            ${neighbors.length?`<div class="pager"><small>صفحات أخرى بأسئلة</small>${neighbors.map(n=>button(target(n),'ص '+n)).join('')}</div>`:''}`:''}<div id="preview-list"></div></div>
         </div>
         <div id="found" hidden></div>
         <div class="folio-foot"><small>اضغط على السؤال لعرض الشاهد. الأسئلة مسوّدات بانتظار مراجعة المختصين.</small>
           <a href="${source(b,p,choice?.pdf?choice.from:undefined).url}">${icon('book')} افتح الكتاب</a></div>
       </div>
     </div>
-    <section class="other"><h2>تمارين أخرى</h2><div class="pager">
+    ${choice?.pdf?'':`<section class="other"><h2>تمارين أخرى</h2><div class="pager">
       ${button('#quiz/'+b.id+'/'+p,'فهم الصفحة '+p)}
       ${button('#words/'+b.id+'/'+p,'اختيار من متعدد')}
       ${button('#topic/'+b.id,'حسب الموضوع')}
       ${r.studied.length?button('#practice/'+b.id,'مراجعة ما درست'):''}
       ${r.revisit?.length?button('#revisit/'+b.id,'أسئلة الفهم للمراجعة · '+r.revisit.length):''}
       ${r.missed?.length?button('#mistakes/'+b.id,'الأخطاء · '+r.missed.length):''}
-    </div></section>
+    </div></section>`}
     ${retry.length?`<section class="other"><h2>للمراجعة لاحقًا</h2><div class="pager">${retry.map(v=>button('#retry/'+v.id,esc(v.title)+' · '+record(v).bankRetry.length)).join('')}</div></section>`:''}
     <small>ترقيم ملف PDF يشمل الغلاف. جمعنا بعض الأبواب القصيرة في فصل واحد.</small>
   </section>`;
@@ -150,11 +156,12 @@ export function browse({room,b,books,r,p,mode,choice,chapters,pages,lookup,esc,s
   remember({id:b.id,mode,p,key:choice?.key});
   let index;
   const input=$('bank-find');
+  if(choice?.pdf)input.placeholder='ابحث في أسئلة النطاق';
   function search(){
     const term=normalizeSearch(input.value);
     $('preview').hidden=!!term;$('found').hidden=!term;
     if(!term)return;
-    index??=[...chapters.flatMap(u=>u.questions.map(c=>({...c,unit:u}))),...pages.flat()]
+    index??=(choice?.pdf?cards:[...chapters.flatMap(u=>u.questions.map(c=>({...c,unit:u}))),...pages.flat()])
       .map(c=>({...c,key:normalizeSearch(c.prompt+' '+(c.unit?.title||''))}));
     const matches=index.filter(c=>c.key.includes(term));
     $('found').innerHTML=`<div class="results-title"><strong role="status">نتائج البحث (${matches.length})</strong><button id="clear-find">مسح البحث</button></div><div class="paper-body" id="results"></div>`;
@@ -163,7 +170,7 @@ export function browse({room,b,books,r,p,mode,choice,chapters,pages,lookup,esc,s
     let n=0;
     function more(){
       const items=matches.slice(n,n+15);
-      $('results').insertAdjacentHTML('beforeend',items.map((c,i)=>`<div class="hit">${question(c,n+i)}<a href="${c.unit?'#chapters/'+b.id+'/'+c.unit.start:'#pages/'+b.id+'/'+c.page}">${c.unit?esc(c.unit.title):'أسئلة الصفحة '+c.page}</a></div>`).join(''));
+      $('results').insertAdjacentHTML('beforeend',items.map((c,i)=>`<div class="hit">${question(c,n+i)}<a href="${choice?.pdf?target(c.scan):c.unit?'#chapters/'+b.id+'/'+c.unit.start:'#pages/'+b.id+'/'+c.page}">${choice?.pdf?'PDF · ص '+c.scan:c.unit?esc(c.unit.title):'أسئلة الصفحة '+c.page}</a></div>`).join(''));
       n+=items.length;
       if(n<matches.length){
         $('results').insertAdjacentHTML('beforeend','<button id="more-results">المزيد من الأسئلة</button>');
