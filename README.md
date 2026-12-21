@@ -6,6 +6,8 @@ The free reader links to **24 scanned books with 9,454 PDF pages** on the Intern
 
 Each study page has three static Arabic comprehension questions drafted with Qwen, **9,705 in total**. Reveal the source passage, assess your own understanding and revisit difficult questions. A separate set of 12,940 multiple-choice exercises and browser-based topic retrieval with BM25 are also available. Notes, highlights, question feedback and scores stay in your browser. Export them from the notebook before clearing site data. See [the release review](RELEASE.md) for coverage, known gaps and model measurements.
 
+The local reader also includes a [draft practice bank](QUESTION_BANK.md). **تدريب إضافي** adds four open questions per study page. **أسئلة الفصول** offers five-question rounds across 363 chapters and study units. All questions in this bank await expert review.
+
 ## Run the reader from a clone
 
 Run the following command at the repository root with Python 3, then visit [the local reader](http://127.0.0.1:4319/).

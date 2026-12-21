@@ -59,6 +59,8 @@ export function printedReader({b,n,r,room,save,esc,pages,turn}){
       <aside><div class="panel study"><strong>النسخة المصوّرة · ص ${n}</strong>
       <small>${related?'طبعة الدراسة · درس '+study:'لم نحدّد صفحة مطابقة. اختر صفحة من طبعة الدراسة.'}</small>
       ${related?`<a class="btn primary" href="#quiz/${b.id}/${study}">أسئلة الفهم · درس ${study}</a>`:''}
+      ${related?`<a class="btn" href="#bank/${b.id}/${study}">تدريب إضافي · ٤ أسئلة</a>`:''}
+      <a class="btn" href="#chapters/${b.id}/${study}">تصفّح بنك الأسئلة</a>
       <a class="btn" href="${studyLink(b,study)}">طبعة الدراسة · ص ${study}</a>
       <a class="btn" href="#topic/${b.id}">أسئلة حسب الموضوع</a>
       <small>المطابقة بين الطبعتين تقريبية.</small></div>

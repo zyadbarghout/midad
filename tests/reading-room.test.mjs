@@ -61,6 +61,56 @@ test('Qwen prompts have distinct wording and exact same-page evidence',()=>{
   assert.equal(count,9705);
 });
 
+test('additional drafts cover every page and form source-linked chapter rounds',()=>{
+  let pageQuestions=0,units=0,chapterQuestions=0;
+  for(const {id,pages:count} of json('collection')){
+    const source=json(id),bank=json('practice/'+id);
+    const seen=new Set(json('comprehension/'+id).flat().map(c=>normalizeSearch(c.prompt)));
+    const ids=new Set(),pageCards=new Map();
+    assert.equal(bank.status,'draft');
+    assert.equal(bank.pages.length,count);
+    function check(c){
+      assert.match(c.id,/^[0-9a-f]{16}$/);
+      assert.ok(!ids.has(c.id));ids.add(c.id);
+      assert.match(c.prompt,/؟$/u);
+      assert.ok(!seen.has(normalizeSearch(c.prompt)),id+' '+c.prompt);
+      seen.add(normalizeSearch(c.prompt));
+      assert.ok(c.quote.trim()&&source[c.page-1].text.includes(c.quote),id+' '+c.page);
+      if(!['chapter','reading','verse'].includes(c.kind)){
+        const cue=c.prompt.match(/«([^»]+)»/u)?.[1];
+        assert.ok(cue&&c.quote.includes(cue),c.prompt);
+      }
+    }
+    for(const [i,row] of bank.pages.entries()){
+      assert.equal(row.length,4);
+      for(const c of row){
+        assert.equal(c.page,i+1);
+        check(c);pageCards.set(c.id,c);pageQuestions++;
+      }
+    }
+    let start=1;
+    for(const unit of bank.chapters){
+      assert.ok(unit.title.trim());
+      assert.equal(unit.start,start);
+      assert.ok(unit.end>=start&&unit.end<=count);
+      assert.ok(unit.questions.length>=2);
+      for(const c of unit.questions){
+        assert.equal(c.kind,'chapter');
+        check(c);chapterQuestions++;
+      }
+      const round=unit.questions.concat(unit.review.map(key=>pageCards.get(key)));
+      assert.equal(new Set(round.map(c=>c.id)).size,5);
+      assert.equal(round.length,5);
+      assert.ok(round.every(c=>c.page>=start&&c.page<=unit.end));
+      start=unit.end+1;units++;
+    }
+    assert.equal(start,count+1);
+  }
+  assert.equal(pageQuestions,12940);
+  assert.equal(units,363);
+  assert.equal(chapterQuestions,733);
+});
+
 test('marker snaps in either direction and falls back to image ink',()=>{
   const words=[{text:'فإنما',rect:[.65,.31,.05,.02]},{text:'الأعمال',rect:[.55,.31,.08,.02]},
     {text:'بالنيات',rect:[.72,.35,.08,.02]}];

@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import re
 import shutil
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +12,7 @@ from voice_service.study_corpus import corpus_root, manifest, digest, words, par
 
 source = corpus_root()
 room = ROOT/'reading-room'
+subprocess.run(['node',str(ROOT/'tools/build-practice.mjs'),'--check'],check=True)
 print_books = {b['id']:b for b in json.loads((ROOT/'artifacts/print-editions.json').read_text('utf-8'))}
 bundled=[]
 dist = ROOT/'sites/midad-reading-room/dist'
@@ -67,8 +69,8 @@ allowed={'naskh.ttf','OFL.txt','collection.json','icon.svg','search-text.js','qu
          'pdfjs/pdf.js','pdfjs/pdf.worker.js','pdfjs/LICENSE'}
 allowed.update(b['id']+suffix for b in public for suffix in ['.pdf','.json'])
 allowed.update('questions/'+b['id']+'.json' for b in public)
-allowed.update({'scans.json','scans.js','annotations.js','page-turn.js','reader.css'})
-allowed.update(folder+'/'+b['id']+'.json' for folder in ('positions','comprehension') for b in public)
+allowed.update({'scans.json','scans.js','annotations.js','page-turn.js','reader.css','practice.js','practice.css'})
+allowed.update(folder+'/'+b['id']+'.json' for folder in ('positions','comprehension','practice') for b in public)
 allowed.update('pdfjs/wasm/'+f for f in [
     'jbig2.wasm','openjpeg.wasm','qcms_bg.wasm','openjpeg_nowasm_fallback.js','jbig2_nowasm_fallback.js',
     'LICENSE_JBIG2','LICENSE_OPENJPEG','LICENSE_QCMS','LICENSE_PDFJS_JBIG2','LICENSE_PDFJS_OPENJPEG','LICENSE_PDFJS_QCMS'])
