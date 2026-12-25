@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كشف مراجعة رحلة الورّاق · مِداد</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Naskh;src:url(naskh.ttf) format('truetype');font-weight:400 700}
+@page{size:A4;margin:16mm 15mm 18mm;@bottom-center{content:counter(page);font:10pt Naskh,serif}}
+body{margin:auto;max-width:48rem;padding:1.5rem;font:400 1.1rem/1.75 Naskh,serif;color:#1d1a14;background:#fff}
+h1{font-size:2rem;margin:0}h2{font-size:1.6rem;border-bottom:3px double #c8963e;margin:2.5rem 0 .5rem}h3{font-size:1.3rem;margin:1.8rem 0 .2rem}
+p{margin:.3rem 0}.small{font:.82rem/1.7 Tahoma,Arial,sans-serif;color:#53472f}
+.q{border:1px solid #cbb27c;border-radius:4px;padding:.6rem .9rem;margin:.8rem 0;break-inside:avoid}
+.q>p:first-child{display:flex;justify-content:space-between;gap:1rem}
+h2,h3,h3+p{break-after:avoid}
+ul{list-style:none;margin:.3rem 0;padding:0}li{padding-inline-start:1.5rem;position:relative}
+li.yes{font-weight:700}li.yes::before{content:'✓';position:absolute;inset-inline-start:0}
+table{border-collapse:collapse;width:100%;margin:.4rem 0}th,td{border:1px solid #dcc797;padding:.2rem .55rem;text-align:start;vertical-align:top}th{width:20%}td:last-child{width:26%}
+.mark{border-top:1px dashed #cbb27c;margin-top:.5rem;padding-top:.45rem;display:flex;gap:1.4rem;flex-wrap:wrap}.mark span:last-child{flex:1;border-bottom:1px dotted #53472f;min-width:12rem}
+button{font:inherit;padding:.3rem 1.2rem}
+@media print{body{padding:0;max-width:none;font-size:11.5pt}button{display:none}a{color:inherit;text-decoration:none}section{break-before:page}}
+</style>
+</head>
+<body>
+<main id="sheet">جارٍ تحميل الأسئلة…</main>
+<script type="module">
+// Built from the game's own data, so the sheet always matches what is played.
+const load=async name=>{const r=await fetch('./'+name+'.json');if(!r.ok)throw Error(name);return r.json();};
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ar=n=>n.toLocaleString('ar-EG');
+const sheet=document.getElementById('sheet');
+try{
+  const [game,books]=await Promise.all([load('journey'),load('collection')]),book=id=>books.find(b=>b.id===id);
+  const cite=q=>`<a href="./${q.book}.pdf#page=${q.page}" target="_blank" rel="noopener">${esc(book(q.book).title)}، ص ${ar(q.page)}</a>`;
+  const extra=q=>[q.by,q.grade&&'التخريج في الكتاب: '+q.grade,q.umda&&'شرط الكتاب ما اتفق عليه البخاري ومسلم، إلا القليل',q.also&&`وفي ${book(q.also.book).title} (ص ${ar(q.also.page)}): ${q.also.quote}`].filter(Boolean).map(t=>' · '+esc(t)).join('');
+  const mark='<p class="mark small"><span>☐ صحيح</span><span>☐ يحتاج إلى تعديل</span><span>ملاحظة:</span></p>';
+  let n=0;
+  const box=(tag,body)=>`<div class="q"><p class="small"><b>${ar(++n)}</b><span>${tag}</span></p>${body}${mark}</div>`;
+  const at=(q,s)=>cite({book:q.book||s.book,page:q.page||s.page}),amount=n=>n===0?'لا شيء':n===.5?'نصف':ar(n);
+  const row=(name,body,where)=>`<tr><th>${esc(name)}</th><td>${body}</td><td class="small">${where}</td></tr>`;
+  // The tasks done at the sundial, the balance and the gates.
+  const hands={
+    sun:s=>s.marks.map(k=>row(k.name,esc(k.text)+`<br><span class="small">تلميح: ${esc(k.ask)}</span>`,at(k,s))),
+    pay:s=>s.rounds.map(r=>row(r.have,`${esc(r.text)}<br><b>الواجب ب${esc('ال'+r.unit)}: ${amount(r.due)}</b>`,at(r,s))),
+    weigh:s=>s.rounds.map(r=>row(`${r.a} / ${r.b}`,`<b>يُقدَّم: ${esc([r.a,r.b][r.heavy])}</b><br>${esc(s.rules[r.rule])}`,at(r,s))),
+    beads:s=>s.rounds.map(r=>row(r.when,`${esc(r.text)}<br><b>العدد الصحيح:</b><ul>${r.say.map(x=>`<li class="yes">${esc(s.phrases[x.phrase])}: ${ar(x.n)}</li>`).join('')}</ul>`,at(r,s)+(r.grade?' · التخريج في الكتاب: '+esc(r.grade):''))),
+    find:()=>[],
+    gate:s=>s.asks.flatMap(q=>[].concat(q.card).map(id=>{const m=game.missions.find(x=>x.id===id);return row(q.ask,`<b>${esc(m.gain.title)}</b><br>${esc(m.gain.text)}`,cite(m.gain));}))
+  };
+  const step=(s,m,i)=>box(`${esc(game.places[s.at].name)}${s.with?' · تُلعب مع السابقة':m.steps[i+1]?.with?' · تُلعب مع التالية':''} · <span dir="ltr">${m.id} ${i+1}</span>`,s.type==='read'
+    ?`<p><b>${esc(s.lead)}</b></p><p>${esc(s.ask)}</p><ul>${s.parts.map((t,k)=>`<li${k===s.answer?' class="yes"':''}>${esc(t)}</li>`).join('')}</ul><p>التعليق بعد الجواب: ${esc(s.note)}</p><p class="small">${cite(s)}${extra(s)}</p>`
+    :`<p><b>${esc(s.title)}</b></p>${s.lead?`<p>${esc(s.lead)}</p>`:''}<table>${s.type==='gather'?s.items.map(x=>`<tr><td>${esc(x.text)}</td><td class="small">${cite(x)}${extra(x)}</td></tr>`).join('')
+      :hands[s.type]?hands[s.type](s).join('')
+      :[...s.stands.keys(),...(s.items.some(x=>x.stand===-1)?[-1]:[])].map(k=>{const t=s.stands[k]??'يبقى في اليد',mine=s.items.filter(x=>x.stand===k);return mine.map((x,j)=>`<tr>${j?'':`<th rowspan="${mine.length}">${esc(t)}</th>`}<td>${esc(x.text)}${x.reveal?`<br><span class="small">يظهر بعد الجواب: «${esc(x.reveal)}»</span>`:''}</td><td class="small">${x.own?'':at(x,s)+(x.grade?' · التخريج في الكتاب: '+esc(x.grade):'')}</td></tr>`).join('');}).join('')}</table>
+      ${s.note?`<p>التعليق بعد الجواب: ${esc(s.note)}</p>`:''}${extra(s)?`<p class="small">${extra(s).slice(3)}</p>`:''}`);
+  const quires=game.quires.map(q=>`<section><h2>${esc(q.name)}</h2>${game.missions.filter(m=>m.quire===q.id).map(m=>`<h3>${esc(m.title)}</h3><p>${esc(m.intro)}</p>${m.steps.map((s,i)=>step(s,m,i)).join('')}${m.gain?box(`فائدة تبقى مع اللاعب · <span dir="ltr">${m.id} card</span>`,`<p><b>${esc(m.gain.title)}</b></p><p>${esc(m.gain.text)}</p><p class="small">${cite(m.gain)}</p>`):''}`).join('')}</section>`).join('');
+  const questions=game.missions.reduce((t,m)=>t+m.steps.length,0),leaves=game.leaves.map((l,i)=>box(`<span dir="ltr">leaf ${i+1}</span>`,`<p>${esc(l.text)}</p><p class="small">${cite(l)}${extra(l)}</p>`)).join('');
+  const used=new Set([...game.missions.flatMap(m=>m.steps.flatMap(s=>[s.book,s.also?.book,...(s.rounds||[]).map(r=>r.book),...(s.items||[]).flatMap(x=>[x.book,x.also?.book])])),...game.leaves.flatMap(l=>[l.book,l.also?.book])].filter(Boolean));
+  sheet.innerHTML=`<h1>كشف مراجعة «رحلة الورّاق»</h1>
+    <p>${ar(questions)} سؤالا ونشاطا في ${ar(game.missions.length)} مهمة، و${ar(game.missions.filter(m=>m.gain).length)} فائدة، و${ar(game.leaves.length)} ورقة متفرقة، من ${ar(used.size)} كتابًا.</p>
+    <p>النصوص منقولة حرفيًا من طبعات مِداد، وقد طابقها فحص آلي بصفحاتها. أما الأسئلة والتصنيف والتعليقات والمقدمات فمن إعداد البرنامج، وتحتاج إلى مراجعة عالم.</p>
+    <p>المطلوب في كل بند: هل الجواب المحدد صحيح؟ هل يصح جواب غيره؟ هل التعليق دقيق؟ هل يُخلّ اقتطاع النص بمعناه؟ وفي الورقتين اللتين تُلعبان معا: هل يصلح جزء من الأخرى جوابا؟</p>
+    <p>وفي مهام عدّ الذكر: هل العدد هو ما جاء في الرواية؟ وهل يصح أن يُعرض هذا الذكر في لعبة؟</p>
+    <p class="small">علامة ✓ تدل على الجواب الصحيح في اللعبة. رقم الصفحة هو رقمها في ملف الكتاب في مِداد، وقد يختلف عن المطبوع. الرمز اللاتيني في كل بند للمطوّر.</p>
+    <p>المراجع: ........................................ التاريخ: ....................</p>
+    <button onclick="print()">اطبع الكشف</button>
+    <h3>الكتب</h3><ul>${[...used].map(id=>`<li>${esc(book(id).title)}، ${esc(book(id).author)}</li>`).join('')}</ul>
+    ${quires}<section><h2>الأوراق المتفرقة</h2><p>نصوص يجدها اللاعب في العالم بلا سؤال.</p>${leaves}</section>
+    <section><h2>في اللعبة نفسها</h2>${box('<span dir="ltr">permission</span>',`<p>إذا طرق اللاعب بابا مسكونا قيل له: «لا يُدخل بيت حتى يأذن أهله»، وعُرض عليه: ${esc(game.permission.text)}</p><p class="small">${cite(game.permission)}${extra(game.permission)}</p>`)}${box('<span dir="ltr">dhikr walk</span>','<p>في جولة الأذكار يقرأ اللاعب الذكر، ثم يرتب ألفاظه وعددها من حفظه، فيجمع دراهم في اللعبة. وتقول له اللعبة إن الدراهم على الحفظ والمشي لا على الذكر نفسه. هل يصح هذا؟</p>')}</section>`;
+}catch(error){sheet.textContent='تعذّر تحميل الأسئلة. أعد تحميل الصفحة.';console.error(error);}
+</script>
+</body></html>
