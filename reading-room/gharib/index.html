@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بئر الغريب</title>
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="عالم اللعبة"></canvas>
+<div id="bars" aria-hidden="true"></div>
+<div id="veil"><p id="veilText"></p></div>
+
+<div id="hud" hidden>
+  <div id="goal"><small id="goalChapter"></small><b id="goalText"></b></div>
+  <nav id="tools" aria-label="أدوات">
+    <span id="purse" title="دراهمك"><i class="coin"></i><b>0</b></span>
+    <button data-open="book" title="الدفتر (J)"><svg viewBox="0 0 24 24"><path d="M12 6C9.5 4.2 6 4 3 4.5V19c3-.5 6.5-.3 9 1.5 2.5-1.800 6-2 9-1.5V4.5C18 4 14.5 4.2 12 6zm0 0v14.5"/></svg></button>
+    <button data-open="map" title="الخريطة (M)"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg></button>
+    <button data-open="menu" title="القائمة (Esc)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+  <div id="pointer" hidden><i></i><span></span></div>
+  <div id="prompt" hidden><kbd>E</kbd><span></span></div>
+  <div id="meter" hidden><span></span><div><i></i></div></div>
+  <div id="tip" hidden></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="cross" hidden></div>
+
+<section id="talk" hidden aria-live="polite">
+  <div id="choices"></div>
+  <h2 id="talkName"></h2>
+  <p id="talkText"></p>
+  <button id="talkNext" aria-label="متابعة"><kbd>E</kbd></button>
+</section>
+
+<section id="duel" hidden>
+  <div id="lamps"></div>
+  <div id="claim"><div id="claimCount"></div><p></p></div>
+  <div id="duelKeys">
+    <button data-d="prev" title="القول السابق">›</button>
+    <button data-d="press">استوضحه</button>
+    <button data-d="show" class="main">واجهه بدليل</button>
+    <button data-d="next" title="القول التالي">‹</button>
+  </div>
+</section>
+<div id="shout" hidden><b></b></div>
+
+<div id="sheet" hidden role="dialog" aria-modal="true"><div id="sheetBox"></div></div>
+<div id="play" hidden></div>
+
+<main id="title">
+  <div>
+    <p class="over">حكاية في جزأين وثمانية فصول، من مداد</p>
+    <h1>بئر الغريب</h1>
+    <p class="under">بئر شرب منها الناس ستين سنة، ثم أقفلها رجل بصكّ.<br>من حفرها؟ ولمن هي؟</p>
+    <div id="titleKeys"></div>
+    <p class="note">كل شخصيات اللعبة متخيَّلة. النصوص منقولة حرفيًّا من طبعات مداد بمصادرها، أما القصة والشروح فلم يراجعها عالم بعد.</p>
+    <p class="note" id="voiceNote" hidden>لا أصوات عربية في هذا المتصفّح، فستسمع أصواتًا بلا كلمات. افتح اللعبة في Microsoft Edge لتسمع الشخصيات تتكلّم.</p>
+  </div>
+</main>
+<div id="pads" hidden><button data-k="jump">قفز</button><button data-k="act">تفاعل</button><button data-k="slide">تزلّج</button></div>
+<div id="stick" hidden><i></i></div>
+<div id="load"><div><svg viewBox="0 0 100 100"><path d="M50 4 61 27 86 14 73 39 96 50 73 61 86 86 61 73 50 96 39 73 14 86 27 61 4 50 27 39 14 14 39 27z"/></svg><p>تُهيَّأ الواحة…</p></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
