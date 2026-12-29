@@ -18,7 +18,7 @@ export async function open({w=1280,h=720,mobile=false,patience=90000}={}){
   const ws=new WebSocket(tab.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0,stack='';const waiting=new Map(),errors=[];
   const raw=(method,params={})=>new Promise((ok,no)=>{waiting.set(++id,{ok,no});ws.send(JSON.stringify({id,method,params}));});
   // A page that stops answering is caught in the act: the error says which line it was on.
-  const send=(method,params)=>{let late;return Promise.race([raw(method,params),new Promise((_,no)=>late=setTimeout(async()=>{raw('Debugger.enable').catch(()=>{});raw('Debugger.pause').catch(()=>{});await wait(1500);no(Error(stack?'The page is looping at '+stack:`The page did not answer ${method} ${JSON.stringify(params).slice(0,160)}`));},patience))]).finally(()=>clearTimeout(late));};
+  const send=(method,params)=>{let late;return Promise.race([raw(method,params),new Promise((_,no)=>late=setTimeout(async()=>{raw('Debugger.enable').catch(()=>{});raw('Debugger.pause').catch(()=>{});await wait(1500);no(Error(stack?'The page is looping at '+stack:`The page did not answer ${method} ${JSON.stringify(params??{}).slice(0,160)}`));},patience))]).finally(()=>clearTimeout(late));};
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const q=waiting.get(m.id);waiting.delete(m.id);m.error?q.no(Error(m.error.message)):q.ok(m.result);return;}
     if(m.method==='Debugger.paused')stack=m.params.callFrames.map(f=>`${f.functionName||'(…)'} ${f.url.split('/').at(-1)}:${f.location.lineNumber+1}:${f.location.columnNumber}`).slice(0,8).join(' < ');
     if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);

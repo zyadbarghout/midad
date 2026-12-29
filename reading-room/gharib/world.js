@@ -3,7 +3,9 @@ import {T,U,material,createWater,dice,noise,fbm,lerp,clamp,smooth} from './gfx.j
 import {Shape,patternSheet} from './shape.js';
 
 export const mats={};
-export function readyMaterials(){const map=patternSheet();Object.assign(mats,{solid:material('solid'),fine:material('solid'),cloth:material('cloth'),ground:material('ground'),sand:material('sand'),leaf:material('leaf'),flower:material('leaf'),tile:material('tile',{map})});}
+// How high the sea stands above its level here and now: the same waves that the water's own shader draws.
+export const swell=(x,z,wave=.12,t=U.uTime.value)=>wave*(Math.sin(t*1.3+x*.35+z*.2)+.6*Math.sin(t*1.9-x*.2+z*.5));
+export function readyMaterials(){const map=patternSheet();Object.assign(mats,{solid:material('solid'),fine:material('solid'),cloth:material('cloth'),ground:material('ground'),sand:material('sand'),leaf:material('leaf'),flower:material('leaf'),tile:material('tile',{map}),lid:new T.MeshBasicMaterial({colorWrite:false,transparent:true,side:T.DoubleSide})});}
 
 const near2=(px,pz,ax,az,bx,bz)=>{const dx=bx-ax,dz=bz-az,t=clamp(((px-ax)*dx+(pz-az)*dz)/(dx*dx+dz*dz||1));return[Math.hypot(px-ax-dx*t,pz-az-dz*t),t];};
 export function pathDistance(x,z,pts){let d=1e9;for(let i=0;i<pts.length-1;i++)d=Math.min(d,near2(x,z,...pts[i],...pts[i+1])[0]);return d;}
@@ -21,6 +23,9 @@ export class World{
     for(const w of this.pools){const m=createWater((x,z)=>this.land(x,z),w);this.group.add(m);(this.water||=[]).push(m);}
     for(const k of this.flora)this.plantMesh(k);
   }
+  // Something moored that rides the waves. Its solid parts stay where they are.
+  float(make,x,y,z,a){const b=new Shape(5),g=new T.Group();make(b);for(const m of b.meshes(mats))g.add(m);g.position.set(x,y,z);g.rotation.set(0,a,0,'YXZ');g.userData.y=y;this.group.add(g);this.moving.push(g);const q=new Shape(5);q.at(x,y,z,a,make);for(const c of q.solid)this.firm(c);}
+  tick(){const t=U.uTime.value;for(const g of this.moving){const p=g.position;p.y=g.userData.y+swell(p.x,p.z,this.pools[0].wave);g.rotation.x=Math.sin(t*1.1+p.x)*.025;g.rotation.z=Math.sin(t*.9+p.z)*.045;}}
   land(x,z){const s=this.size,n=this.n,fx=clamp((x+s/2)/this.step,0,n-1e-4),fz=clamp((z+s/2)/this.step,0,n-1e-4),i=fx|0,j=fz|0,u=fx-i,v=fz-j,h=this.h,a=h[i+j*(n+1)],b=h[i+1+j*(n+1)],c=h[i+(j+1)*(n+1)],d=h[i+1+(j+1)*(n+1)];
     return u+v<1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);}
   slope(x,z){const e=.8;return[(this.land(x+e,z)-this.land(x-e,z))/(2*e),(this.land(x,z+e)-this.land(x,z-e))/(2*e)];}
@@ -35,7 +40,9 @@ export class World{
   }
   // Many copies of one plant: spots are [x,z,scale,turn].
   plant(geo,spots,o={}){this.flora.push({geo,spots,o});for(const [x,z,s] of spots)if(o.r)this.shape.firmRound(o.r*s,(o.tall||4)*s,x,this.land(x,z)-.2,z);}
-  plantMesh({geo,spots,o}){
+  // Nothing grows up through a house, out of a boulder or from sheer rock.
+  room(x,z,g,tree){if(!tree){const [a,b]=this.slope(x,z);if(a*a+b*b>1.4)return false;}return !this.about(x,z).some(c=>(!tree||c.r===undefined)&&c.y0<g+.5&&c.y1>g+(tree?.8:.1)&&this.over(c,x,z,.05));}
+  plantMesh({geo,spots,o}){spots=spots.filter(([x,z,,,y])=>this.room(x,z,y??this.land(x,z),o.r));
     const cells=new Map();for(const q of spots){const k=Math.floor(q[0]/80)+','+Math.floor(q[1]/80);(cells.get(k)||cells.set(k,[]).get(k)).push(q);}
     const d=new T.Object3D();for(const list of cells.values()){const m=new T.InstancedMesh(geo,mats[o.mat||'leaf'],list.length);list.forEach(([x,z,s=1,a=0,y],i)=>{d.position.set(x,(y??this.land(x,z))-(o.sink||0)*s,z);d.rotation.set(0,a,0);d.scale.setScalar(s);d.updateMatrix();m.setMatrixAt(i,d.matrix);});m.castShadow=o.shadow!==false;m.receiveShadow=true;m.computeBoundingSphere();this.group.add(m);}
   }

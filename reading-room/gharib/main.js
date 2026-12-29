@@ -3,7 +3,7 @@ import {T,U,createLight,createSky,createPost,createMotes,lerp,clamp,damp,dampAng
 import {World,readyMaterials} from './world.js';
 import {lands} from './lands.js';
 import {G,controls,keys,stick,once,press,makeHero,place,moveHero,moveCamera,cam,addNpc,dropNpc,moveNpc,giveWay,pose,act,head} from './play.js';
-import {person,dispose,loadFolk,eye} from './people.js';
+import {person,dispose,loadFolk,eye,standOn} from './people.js';
 import * as voice from './voice.js';
 import {cast,heroLook,inks,passer} from './cast.js';
 import * as sound from './sound.js';
@@ -23,6 +23,7 @@ const light=G.light=createLight(scene),post=G.post=createPost(renderer);createSk
 let scale=1,W=1,H=1;function resize(){W=innerWidth;H=innerHeight;const dpr=Math.min(devicePixelRatio||1,1.5)*scale;renderer.setPixelRatio(dpr);renderer.setSize(W,H,false);post.size(Math.round(W*dpr),Math.round(H*dpr));camera.aspect=W/H;camera.updateProjectionMatrix();G.motes.pts.material.uniforms.uPx.value=H*dpr*.9;}addEventListener('resize',resize);
 
 // ---- lands ----
+standOn((x,z,y)=>G.world.floor(x,z,y,.5,.03));
 let crowdN=0;
 export async function enter(id,at,o={}){
   const s=G.save;if(G.world){for(const n of [...G.npcs.values(),...G.beasts])dropNpc(n);for(const n of G.crowd){scene.remove(n.f.holder);dispose(n.f);}G.crowd.length=0;scene.remove(G.world.group);G.world.dispose();}
@@ -63,13 +64,15 @@ const v=new T.Vector3();function signs(){const h=G.hero,g=G.goals.at(-1),p=$('#p
 // ---- frame by frame ----
 let last=performance.now(),slow=0,fast=0,skip=0,smoothMs=16;export const clock={frames:0,ms:[]};
 export function tick(dt){G.dt=dt;G.time+=dt;G.tick=(G.tick||0)+1;U.uTime.value+=dt;eye.copy(camera.position);voice.tick();const s=G.save;if(G.started)s.time+=dt;
-  moveHero(dt);pose(G.hero.f,dt);for(const n of [...G.npcs.values()])moveNpc(n,dt);for(const n of G.beasts)if(!n.rider)moveNpc(n,dt);else pose(n.f,dt),n.f.holder.position.set(n.x,n.y,n.z),n.f.holder.rotation.y=n.a;for(const c of G.crowd)stroll(c,dt);giveWay();G.story?.tick(dt);
+  G.world.tick();moveHero(dt);pose(G.hero.f,dt);for(const n of [...G.npcs.values()])moveNpc(n,dt);for(const n of G.beasts)if(!n.rider)moveNpc(n,dt);else pose(n.f,dt),n.f.holder.position.set(n.x,n.y,n.z),n.f.holder.rotation.y=n.a;for(const c of G.crowd)stroll(c,dt);giveWay();G.story?.tick(dt);
   if(hourTo){let d=hourTo[0]-light.hour;if(d<-12)d+=24;const q=Math.sign(d)*Math.min(Math.abs(d),dt*hourTo[1]);light.set(light.hour+q);if(Math.abs(d)<.01)hourTo=null;}
   G.shotTick?.(dt);moveCamera(dt);floaters(dt);G.motes.tick(dt);sun();sound.air(G.time,dt,U.uNight.value,G.hero.mode==='slide'?G.hero.sp:Math.hypot(G.hero.vx,G.hero.vz)*.6);
   if(G.started){const a=nearest();if(a!==near){near=a;}ui.prompt(near&&!G.locked?(typeof near.label==='function'?near.label():near.label):null);if(once('act')&&near&&!G.locked&&!(G.time-G.freed<.45)){const f=near.fn;near=null;sound.tick();G.story.safely(f);}signs();}}
 function floaters(dt){const w=G.world.def,h=G.hero,n=U.uNight.value,m=G.motes;const r=k=>(Math.random()-.5)*k;
-  if(w.id==='mountain'&&G.world.land(h.x,h.z)>14&&Math.random()<dt*70)m.add(camera.position.x+r(26),camera.position.y+5+r(6),camera.position.z+r(26),{color:'#ffffff',size:.07,life:5,vy:-1.1,vx:1.4,wob:.7,alpha:.85});
-  if(w.id==='desert'&&Math.random()<dt*(20+90*(G.storm||0)))m.add(camera.position.x+r(30),h.y+Math.random()*(1.2+6*(G.storm||0)),camera.position.z+r(30),{color:'#f0c48a',size:.1+.5*(G.storm||0),life:2.2,vx:5+16*(G.storm||0),vz:1.5,alpha:.32,wob:.6});
+  // Snow and sand drift outdoors only: not where a roof or a wall is.
+  const drift=(x,y,z,o)=>{if(!G.world.about(x,z).some(c=>c.y1>y-2&&G.world.over(c,x,z)))m.add(x,y,z,o);};
+  if(w.id==='mountain'&&G.world.land(h.x,h.z)>14&&Math.random()<dt*70)drift(camera.position.x+r(26),camera.position.y+5+r(6),camera.position.z+r(26),{color:'#ffffff',size:.07,life:5,vy:-1.1,vx:1.4,wob:.7,alpha:.85});
+  if(w.id==='desert'&&Math.random()<dt*(20+90*(G.storm||0)))drift(camera.position.x+r(30),h.y+Math.random()*(1.2+6*(G.storm||0)),camera.position.z+r(30),{color:'#f0c48a',size:.1+.5*(G.storm||0),life:2.2,vx:5+16*(G.storm||0),vz:1.5,alpha:.32,wob:.6});
   if((w.id==='oasis'||w.id==='city')&&n>.5&&Math.random()<dt*9)m.add(h.x+r(26),h.y+.5+Math.random()*2.6,h.z+r(26),{color:'#ffd27a',shine:3.4,size:.085,life:4,wob:.8,vy:.1});
   if(w.id==='oasis'&&n<.5&&Math.random()<dt*10)m.add(camera.position.x+r(20),h.y+.4+Math.random()*4,camera.position.z+r(20),{color:'#ffe2ac',shine:1.5,size:.045,life:5,wob:.35,vy:.05,alpha:.75});
   for(const q of G.world.lamps)if(q.k>=2&&q.k<3&&Math.random()<dt*7&&Math.hypot(q.x-h.x,q.z-h.z)<40)m.add(q.x+r(.4),q.y-.3,q.z+r(.4),{color:'#ff9a3a',shine:3,size:.07,life:1.5,vy:1.5,wob:.7});}

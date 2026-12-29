@@ -2,6 +2,7 @@
 import {T,U,lerp,clamp,damp,dampAngle,smooth} from './gfx.js';
 import {person,beast,pose,act,dispose} from './people.js';
 import * as sound from './sound.js';
+import {swell} from './world.js';
 
 export const G={ // the running game: main.js fills it
   scene:null,camera:null,world:null,motes:null,hero:null,npcs:new Map(),crowd:[],beasts:[],acts:[],goals:[],shot:null,time:0,
@@ -73,8 +74,8 @@ export function moveHero(dt){
   if(h.on&&h.mode==='walk'&&!deep(h.x,h.z)){h.safeT=(h.safeT||0)+dt;if(h.safeT>.4){h.safeT=0;h.safe=[h.x,h.y,h.z];}}
   if(h.y<-6||h.y<w.land(h.x,h.z)-1.2){place(h,h.safe[0],h.safe[2],h.a,h.safe[1]+.1);}
   const v=Math.hypot(h.vx,h.vz);f.speed=h.mode==='slide'?0:v;f.flying=!h.on;f.sliding=h.mode==='slide';f.carrying=!!h.carry;
-  if(h.on&&h.mode==='walk'&&v>.6){h.step+=v*dt;if(h.step>(v>6?1.75:.95)){h.step=0;const s=soil(h.x,h.z);sound.step(s,v);if(v>6||s==='snow')dust(h,2,.35);}}else if(h.mode==='slide')sound.slideLoop(h.on?h.sp:0);if(h.mode!=='slide')sound.slideLoop(0);
-  f.holder.position.set(h.x,h.y,h.z);f.holder.rotation.y=h.a;const lookAt=!G.locked?dampLook(h):f.look;f.look=lookAt;
+  if(f.falls!==h.falls){h.falls=f.falls;if(h.on&&h.mode==='walk'&&v>.6){const s=soil(h.x,h.z);sound.step(s,v);if(v>6||s==='snow')dust(h,2,.35);}}sound.slideLoop(h.mode==='slide'&&h.on?h.sp:0);
+  f.holder.position.set(h.x,h.y,h.z);f.holder.rotation.set(0,h.a,0);const lookAt=!G.locked?dampLook(h):f.look;f.look=lookAt;
   U.uHero.value.set(h.x,h.y+.4,h.z);
 }
 const dampLook=h=>{let d=(cam.yaw-h.a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return damp(h.f.look,h.f.speed<.5&&Math.abs(d)<1.6?d*.6:0,4,G.dt||.016);};
@@ -85,18 +86,18 @@ export function mount(b){const h=G.hero;h.mode='ride';h.mount=b;h.a=b.a;b.rider=
 export function dismount(){const h=G.hero,b=h.mount;if(!b)return;h.mode='walk';h.mount=null;b.rider=false;b.speed=0;b.f.speed=0;h.f.riding=false;place(h,b.x+Math.cos(b.a)*1.5,b.z-Math.sin(b.a)*1.5,b.a);}
 function ride(h,m,dt,free){const b=h.mount,w=G.world,f=h.f,want=m.d*(keys.run||stick.on&&m.d>.95?15.5:9)*(b.quick||1);b.speed=damp(b.speed||0,want,want>b.speed?1.5:2.6,dt);if(m.d>.05){const a=Math.atan2(m.x,m.z);let d=(a-b.a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;b.a+=clamp(d*4,-1,1)*dt*lerp(2.7,1.65,smooth(3,14,b.speed));}
   const n=Math.max(1,Math.ceil(b.speed*dt/.3));for(let i=0;i<n;i++){const px=b.x,pz=b.z,p={x:b.x+Math.sin(b.a)*b.speed*dt/n,z:b.z+Math.cos(b.a)*b.speed*dt/n,y:b.y};if(w.push(p,.85,2.2,.55)&&Math.hypot(p.x-px,p.z-pz)<b.speed*dt/n*.5)b.speed*=.9;const [sx,sz]=w.slope(p.x,p.z);if(deep(p.x,p.z)){b.speed*=.8;break;}if((sx*(p.x-px)+sz*(p.z-pz))/Math.max(.001,Math.hypot(p.x-px,p.z-pz))>1.15)b.speed=Math.min(b.speed,4.5);b.x=p.x;b.z=p.z;}
-  const L=w.size/2-10;b.x=clamp(b.x,-L,L);b.z=clamp(b.z,-L,L);b.y=damp(b.y,w.land(b.x,b.z),12,dt);const [sx,sz]=w.slope(b.x,b.z);b.f.pitch=clamp((sx*Math.sin(b.a)+sz*Math.cos(b.a))*-.55,-.4,.4);b.f.speed=b.speed;h.x=b.x;h.z=b.z;h.y=b.y;h.a=b.a;h.on=true;h.vx=Math.sin(b.a)*b.speed;h.vz=Math.cos(b.a)*b.speed;f.speed=0;f.flying=false;f.sliding=false;
+  const L=w.size/2-10;b.x=clamp(b.x,-L,L);b.z=clamp(b.z,-L,L);b.y=damp(b.y,w.land(b.x,b.z),12,dt);b.f.speed=b.speed;h.x=b.x;h.z=b.z;h.y=b.y;h.a=b.a;h.on=true;h.vx=Math.sin(b.a)*b.speed;h.vz=Math.cos(b.a)*b.speed;f.speed=0;f.flying=false;f.sliding=false;
   if(b.speed>2){h.step+=b.speed*dt;if(h.step>1.9){h.step=0;sound.step('sand',4);if(b.speed>8)G.motes.burst(b.x,b.y+.1,b.z,3,{color:'#edbd84',size:.45,grow:1.2,life:.8,alpha:.35,speed:1.4,up:.7,spread:.5,drag:1.5});}}
-  const top=b.f.seat+Math.abs(Math.sin(b.f.ph))*.06*clamp(b.speed/3);f.holder.position.set(b.x-Math.sin(b.a)*.1,b.y+top-.82*f.k,b.z-Math.cos(b.a)*.1);f.holder.rotation.y=b.a;f.sway=Math.sin(b.f.ph)*.35*clamp(b.speed/4);U.uHero.value.set(h.x,h.y,h.z);
+  f.holder.position.set(b.x+Math.sin(b.a)*b.f.seat[1],b.y+b.f.seat[0]-.82*f.k,b.z+Math.cos(b.a)*b.f.seat[1]);f.holder.rotation.y=b.a;f.sway=Math.sin(b.f.ph)*.35*clamp(b.speed/4);U.uHero.value.set(h.x,h.y,h.z);
   if(free&&once('off'))dismount();once('jump');}
 
 // ---- a small boat ----
 function sail(h,dt,free){const b=h.boat,w=G.world,m=free?{side:(keys.right?1:0)-(keys.left?1:0)+stick.x,ahead:(keys.up?1:0)-(keys.down?1:0)+stick.y}:{side:0,ahead:0};const q=w.pools.find(q=>Math.abs(b.x-(q.x||0))<q.w/2&&Math.abs(b.z-(q.z||0))<q.d/2)||w.pools[0];
   b.v=damp(b.v,m.ahead>0?m.ahead*(keys.run||stick.on?11.5:8):m.ahead*2.4,.8,dt);b.turn=damp(b.turn||0,-m.side*lerp(.5,1.05,clamp(Math.abs(b.v)/6)),3,dt);b.a+=b.turn*dt;const x=b.x+Math.sin(b.a)*b.v*dt,z=b.z+Math.cos(b.a)*b.v*dt;const free2=(X,Z)=>w.land(X,Z)<q.level-.75&&Math.abs(X)<w.size/2-14&&Z<w.size/2-10&&!w.about(X,Z).some(c=>c!==b.solid&&c.y1>q.level+.2&&w.over(c,X,Z,1.0));
   const nose=[x+Math.sin(b.a)*2.2,z+Math.cos(b.a)*2.2];if(free2(x,z)&&free2(...nose)){b.x=x;b.z=z;}else{if(Math.abs(b.v)>3){G.shake=.3;sound.thud();}b.v*=-.35;}
-  const t=G.time,wave=Math.sin(t*1.3+b.x*.35)*.1;b.y=q.level+wave;b.mesh.position.set(b.x,b.y,b.z);b.mesh.rotation.set(Math.sin(t*1.1)*.03-b.v*.006,b.a,Math.sin(t*.9)*.045+b.turn*b.v*.028,'YXZ');h.x=b.x;h.z=b.z;h.y=b.y;h.a=b.a;h.on=true;h.vx=Math.sin(b.a)*b.v;h.vz=Math.cos(b.a)*b.v;
-  h.f.holder.position.set(b.x-Math.sin(b.a)*1.5,b.y+.35,b.z-Math.cos(b.a)*1.5);h.f.holder.rotation.y=b.a;h.f.sitting=true;h.f.speed=0;h.f.flying=false;
-  if(Math.abs(b.v)>2&&Math.random()<dt*28)for(const s of [1,-1])G.motes.add(b.x+Math.sin(b.a)*1.6+Math.cos(b.a)*.6*s,b.y+.15,b.z+Math.cos(b.a)*1.6-Math.sin(b.a)*.6*s,{color:'#f4ffff',size:.28,grow:.8,life:.9,alpha:.6,vx:Math.cos(b.a)*s*1.4,vz:-Math.sin(b.a)*s*1.4,vy:.7,fall:1.6});
+  const t=G.time;b.y=q.level+swell(b.x,b.z,q.wave);b.mesh.position.set(b.x,b.y,b.z);b.mesh.rotation.set(Math.sin(t*1.1)*.03-b.v*.006,b.a,Math.sin(t*.9)*.045+b.turn*b.v*.028,'YXZ');h.x=b.x;h.z=b.z;h.y=b.y;h.a=b.a;h.on=true;h.vx=Math.sin(b.a)*b.v;h.vz=Math.cos(b.a)*b.v;
+  h.f.holder.rotation.copy(b.mesh.rotation);h.f.holder.position.set(0,-.09,-1.45).applyEuler(b.mesh.rotation).add(b.mesh.position);h.f.sitting='bench';h.f.speed=0;h.f.flying=false;
+  if(Math.abs(b.v)>2&&Math.random()<dt*45)for(const s of [1,-1])G.motes.add(b.x+Math.sin(b.a)*(1.2+Math.random())+Math.cos(b.a)*.7*s,b.y+.05,b.z+Math.cos(b.a)*(1.2+Math.random())-Math.sin(b.a)*.7*s,{color:'#f4ffff',size:.1+Math.random()*.14,grow:1.5,life:.8,alpha:.34,vx:Math.cos(b.a)*s*1.4,vz:-Math.sin(b.a)*s*1.4,vy:.7,fall:1.6});
   U.uHero.value.set(1e4,0,0);}
 
 // ---- the camera ----

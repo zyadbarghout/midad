@@ -1,11 +1,11 @@
-// Sculpts the people of the story game: heads, hands, clothes, hats, hair and beards. Writes reading-room/gharib/folk.bin.
+// Sculpts the people and the animals of the story game: heads, hands, clothes, hats, hair, beards, and the five beasts of bones.js. Writes reading-room/gharib/folk.bin.
 //   node tools/gharib-folk.mjs [part…]      with names, only those parts are made again, the rest is kept
 // Each part is a solid described by a distance function. Its surface is found on a grid, thinned out, and given normals, soft shade and bone weights.
 import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {fileURLToPath} from 'node:url';
 import os from 'node:os';
-import {LEAN,ARM,UPPER,LOWER,EYE,EYE_R,HEAD_Y,names} from '../reading-room/gharib/bones.js';
+import {LEAN,ARM,UPPER,LOWER,EYE,EYE_R,HEAD_Y,HAND,names,herd,herdNames,right} from '../reading-room/gharib/bones.js';
 const OUT=new URL('../reading-room/gharib/folk.bin',import.meta.url);
 
 // ---- small mathematics ----
@@ -63,13 +63,15 @@ function drape(x,y,z,{out=0,fold=.013,n=11,seed=0,wide=1}={}){const [rx,rz,cz]=t
 function sleeve(x,y,z,{out=0,end=.485,cuff=.07,seed=0}={}){const [a,b,c]=toArm(x,y,z),t=-b/end,B=clamp(-b,-.02,end+.03),r=lerp(.066,.052,smooth(0,.24,B))+(cuff-.052)*smooth(.24,end,B)+out,th=atan2(a,c);
   const el=smooth(.13,.24,B)*smooth(.36,.27,B),f=.0052*(el*(pleat(B*30+.6*sin(th)+seed)-.5)*2+smooth(.3,.46,B)*(pleat(th/PI/2*6+noise(th*2+seed,B*9)*1.4)-.5)*1.6+.5*smooth(.0,.1,B)*(noise(th*2+seed,B*16)-.5)*2);
   return{d:max(hypot(a,c*.96,max(0,b)*1.35)-lerp(r,.043+out,smooth(-.09,.01,b))-f,(-b-end)),t,b,end,r};}
+// A joint and its half-turned helper: t runs from 0 (all above the joint) to 1 (all below it).
+const joint=(W,k,t,above,half,below)=>{W[above]=(W[above]||0)+k*max(0,1-2*t);W[half]=(W[half]||0)+k*(1-abs(2*t-1));W[below]=(W[below]||0)+k*max(0,2*t-1);};
 // What part of the body moves each bit of cloth.
 export function clothW(p){const [x,y,z]=p,q=x>=0?'L':'R',[a,b,c]=toArm(x,y,z),t=-b,r=hypot(a,c),W={};
   let arm=smooth(-.05,.085,t)*smooth(.112,.074,r)*smooth(.07,.135,abs(x));if(t>.16&&r<.15)arm=max(arm,smooth(.15,.115,r));arm=clamp(arm);
-  const fore=smooth(UPPER-.055,UPPER+.055,t),cl=(1-arm)*smooth(1.3,1.4,y)*smooth(.05,.15,abs(x))*.7;W['arm'+q]=arm*(1-fore);W['fore'+q]=arm*fore;W['clav'+q]=cl;let rest=1-arm-cl;
-  const nk=smooth(1.445,1.485,y)*rest;W.neck=nk;rest-=nk;const u=smooth(.97,.6,y)*rest;rest-=u;if(u>0){const l=hypot(x,z*1.15)||1,sx=x/l,sz=z*1.15/l;const f=u*sz*sz,b=smooth(.6,.44,y),n=sz>0?'skF':'skB';W[n]=f*(1-b);W[n+'2']=f*b;W[sx>0?'skL':'skR']=u*sx*sx;}
-  const s1=smooth(.98,1.12,y),s2=smooth(1.14,1.32,y);W.hips=rest*(1-s1);W.spine=rest*s1*(1-s2);W.chest=rest*s1*s2;return W;}
-const legW=p=>{const q=p[0]>=0?'L':'R',k=smooth(.57,.43,p[1]),h=smooth(.84,.97,p[1]),f=smooth(.13,.07,p[1]);return{hips:h,['leg'+q]:(1-h)*(1-k),['shin'+q]:(1-h)*k*(1-f),['foot'+q]:(1-h)*k*f};};
+  const cl=(1-arm)*smooth(1.3,1.4,y)*smooth(.05,.15,abs(x))*.7;joint(W,max(0,2*arm-1),smooth(UPPER-.08,UPPER+.08,t),'arm'+q,'elbow'+q,'fore'+q);W['shoulder'+q]=1-abs(2*arm-1);arm=max(0,2*arm-1)+W['shoulder'+q]*.5;W['shoulder'+q]*=.5;W['clav'+q]=cl;let rest=1-arm-cl;
+  const nk=smooth(1.445,1.485,y)*rest;W.neck=nk;rest-=nk;const u=smooth(.985,.77,y)*rest;rest-=u;if(u>0){const l=hypot(x,z*1.15)||1,sx=x/l,sz=z*1.15/l;const f=u*sz*sz,b=smooth(.62,.42,y),n=sz>0?'front':'back',L=smooth(-.03,.03,x);for(const [s,k] of [['L',L],['R',1-L]]){W[n+s]=f*k*(1-b);W[n+'Low'+s]=f*k*b;}W['flank'+q]=u*sx*sx*(1-b);W['flankLow'+q]=u*sx*sx*b;}
+  const s1=smooth(.95,1.07,y),s2=smooth(1.07,1.2,y),s3=smooth(1.2,1.34,y);W.hips=rest*(1-s1);W.spine=rest*s1*(1-s2);W.rib=rest*s2*(1-s3);W.chest=rest*s3;return W;}
+const legW=p=>{const q=p[0]>=0?'L':'R',h=smooth(.84,.97,p[1]),f=smooth(.13,.07,p[1]),t=smooth(.075,.125,p[2])*f,W={hips:h};joint(W,(1-h)*(1-f),smooth(.6,.4,p[1]),'leg'+q,'knee'+q,'shin'+q);W['foot'+q]=(1-h)*f*(1-t);W['toe'+q]=(1-h)*f*t;return W;};
 const only=n=>()=>({[n]:1});
 const hatW=p=>{const y=p[1]-HEAD_Y,n=smooth(-.07,-.16,y);if(!n)return{head:1};const w=clothW(p);const o={head:1-n};for(const k in w)o[k]=(o[k]||0)+w[k]*n;return o;};
 
@@ -96,7 +98,10 @@ shoe.cut=(x,y,z)=>[y-.14+.012*sin(z*30),.0155-y];
 const hand=(x,y,z)=>{const [a,b0,c]=toArm(x,y,z),k=1.06,A=a/k,B=(b0+UPPER+LOWER)/k,C=c/k;let d=cone(A,B,C*.9,0,.13,0,0,-.01,0,.031,.0225);d=smin(d,box(A,B,C,-.001,-.05,.0,.0135,.0425,.036,.013),.022);d=smin(d,ell(A,B,C,-.007,-.04,.022,.014,.03,.017),.014);
   for(const [z0,L,s] of [[.0285,.066,.004],[.0098,.074,.001],[-.0092,.069,-.002],[-.0272,.055,-.006]])d=smin(d,chain(A,B,C,[[0,-.082,z0,.0098],[-.004,-.082-L*.5,z0+s,.0088],[-.0165,-.082-L*.93,z0+s*1.4,.0076]],.004),.0052);
   d=smin(d,chain(A,B,C,[[-.006,-.018,.026,.0125],[-.013,-.052,.05,.0108],[-.02,-.083,.0555,.0088]],.006),.011);return d*k;};
-const handW=p=>{const [,b]=toArm(...p),B=b+UPPER+LOWER,h=smooth(.035,-.012,B),f=smooth(-.075,-.108,B);return{foreL:1-h,handL:h*(1-f),fingL:h*f};};
+// The forearm turns with the palm, a little more the nearer to the hand. The first finger and the thumb move by themselves.
+const handW=p=>{const [,b0,c0]=toArm(...p),B=(b0+UPPER+LOWER)/HAND.k,C=c0/HAND.k,h=smooth(.03,-.012,B),W={foreL:(1-h)*smooth(.02,.12,B),wristL:(1-h)*smooth(.12,.02,B)};
+  const th=smooth(-.004,.004,C-lerp(.0275,.0425,smooth(-.03,-.085,B)))*smooth(-.008,-.03,B),first=smooth(.0172,.0212,C)*(1-th),k=h*(1-th),f=smooth(-.066,-.094,B),t=smooth(-.106,-.128,B);
+  W.handL=k*(1-f);W.indexL=k*f*first*(1-t);W.indexTipL=k*f*first*t;W.fingL=k*f*(1-first)*(1-t);W.tipL=k*f*(1-first)*t;const j=smooth(-.04,-.064,B);W.thumbL=h*th*(1-j);W.thumbTipL=h*th*j;return W;};
 
 // ---- on the head ----
 const lines=(x,y,z,n,a)=>a*(pleat(n)-.5)*2;
@@ -172,6 +177,23 @@ export const parts={
   scarfTail:[scarfTail,[[-.13,.8,-.27],[.13,1.49,-.07]],.0038,[900,200],tailW],
   bag:[bag,[[-.29,.75,-.14],[.13,1.5,.16]],.0036,[1500,340],bagW]};
 
+// ---- animals: flesh round the bones, softly joined, and each bit of skin follows the bones it lies on ----
+for(const [kind,a] of Object.entries(herd)){const u=1/a.big,segs=a.flesh.map(s=>[s[0],...s.slice(1,9).map(v=>v*u),s[9]||1]),near=(s,x,y,z)=>{const q=s[9];return cone(x/q,y,z,s[1]/q,s[2],s[3],s[5]/q,s[6],s[7],s[4]/q,s[8]/q)*q;},trunk=/^(hips|loin|chest|neck1)$/;
+  const body=(x,y,z)=>{const X=abs(x);let d=9;for(const s of segs)d=smin(d,near(s,s[1]||s[5]?X:x,y,z),min(s[4],s[8])*(/1$/.test(s[0])?.9:.5)+.004*u);if(kind==='camel')d=smin(d,ell(x,y,z,0,.97,-.09,.09,.13,.17),.09);
+    if(a.wool&&d<.1&&y>.3){const k=smooth(.52,.4,z)*smooth(.33,.42,y);d-=k*a.wool*(noise(x*17+3,y*17+5,z*17+9)*1.5-.35);}return max(d,-y);};
+  const [nx,ny,nz,nr]=a.nose.map(v=>v*u),foot=segs.find(s=>s[0]==='fl4')[2]*.55,tail=segs.find(s=>s[0]==='tail3'),mane=kind==='donkey'?(x,y,z)=>min(.024-abs(x),(y-.98-(z-.36)*1.03)*.7-.05,.76-z,z-.2):()=>-1;
+  body.cut=(x,y,z)=>[max(a.wool?max(.3-y,z-.5):foot-y,nr-hypot(x-nx,y-ny,z-nz),kind==='cat'?-1:tail[8]*1.5-hypot(x-tail[5],y-tail[6],z-tail[7]),mane(x,y,z),kind==='goat'?min(y-.94,.4-z+.05):-1,kind==='camel'?y-1.06:-1),
+    kind==='donkey'?max(.105-hypot(x-nx,y-ny,z-nz),.765-y-max(0,abs(z)-.25)*2):kind==='cat'?max(.03-hypot(x,y-.272*2,z-.245*2),.33-y-max(0,abs(z)-.12)*2-(y<.2?1:0),y<.05?.05-y:-1):-1];
+  const weigh=only=>p=>{const W={};for(const s of segs){if(only&&!only.test(s[0]))continue;const n=p[0]<0?right(s[0]):s[0],r=max(.004,lerp(s[4],s[8],.5)),q=max(.25,1+near(s,abs(p[0]),p[1],p[2])/r);W[n]=max(W[n]||0,q**-7);}return W;};
+  const lo=[9,0,9],hi=[-9,-9,-9];for(const s of segs)for(const o of [1,5])for(let i=0;i<3;i++){lo[i]=min(lo[i],s[o+i]-s[o+3]-.05);hi[i]=max(hi[i],s[o+i]+s[o+3]+.05);}lo[0]=-hi[0];lo[1]=-.02;if(kind==='camel')hi[1]=1.16;
+  parts['beast-'+kind]=[body,[lo,hi],(hi[2]-lo[2])/190,[kind==='camel'?4200:kind==='sheep'?3600:2800],weigh(),p=>p[2]>nz-nr*4||abs(body.cut(...p)[0])<.02*u?3:1];
+  if(kind==='camel'){const line=(x,z)=>.7+.05*cos(z*9),rug=(x,y,z)=>smax(smax(body(x,y,z)-.017,line(x,z)-y,.02),abs(z+.075)-.19,.02);
+    const seat=(x,y,z)=>{let d=rug(x,y,z);d=smin(d,ell(x,y,z,0,1.075,-.05,.105,.035,.15),.04);const X=abs(x);d=smin(d,chain(X,y,z,[[.05,1.0,.085,.013],[.012,1.13,.11,.013],[0,1.155,.112,.018]]),.012);return smin(d,chain(X,y,z,[[.06,1.0,-.19,.013],[.014,1.15,-.225,.013],[0,1.18,-.23,.018]]),.012);};
+    seat.cut=(x,y,z)=>[max(line(x,z)+.032-y,y-1.125),-1];
+    const packs=(x,y,z)=>{const X=abs(x);let d=smin(box(X,y,z,.205,.76,-.165,.045,.1,.075,.035),box(X,y,z,.2,.77,.0,.038,.075,.06,.03),.012);return min(d,smax(abs(body(x,y,z)-.022)-.006,max(abs(z+.165)-.012,.8-y),.005));};
+    packs.cut=(x,y,z)=>[min(y-.79+abs(z+.165)*.25,.235-abs(x)+.05),-1];
+    const B=[[-.28,.6,-.33],[.28,1.27,.17]];parts['beast-saddle']=[seat,B,.0052,[2600],weigh(/hips|loin|chest/),p=>abs(seat.cut(...p)[0])<.012?4:1];parts['beast-packs']=[packs,B,.0052,[1600],weigh(/hips|loin|chest/)];}}
+
 // ---- from solid to surface ----
 export function surface(f,[lo,hi],h){const n=lo.map((v,i)=>Math.ceil((hi[i]-v)/h)+1),[nx,ny,nz]=n,F=new Float32Array(nx*ny*nz),at=(i,j,k)=>i+nx*(j+ny*k),B=5;
   for(let K=0;K<nz;K+=B)for(let J=0;J<ny;J+=B)for(let I=0;I<nx;I+=B){const m=f(lo[0]+(I+B/2)*h,lo[1]+(J+B/2)*h,lo[2]+(K+B/2)*h),far=abs(m)>B*h*1.9;for(let k=K;k<min(nz,K+B);k++)for(let j=J;j<min(ny,J+B);j++)for(let i=I;i<min(nx,I+B);i++)F[at(i,j,k)]=far?m:f(lo[0]+i*h,lo[1]+j*h,lo[2]+k*h);}
@@ -196,12 +218,12 @@ function thin({P,T},goal,care){const nv=P.length/3,Q=new Float64Array(nv*10),ali
     P[a*3]=p[0];P[a*3+1]=p[1];P[a*3+2]=p[2];for(let i=0;i<10;i++)Q[a*10+i]+=Q[b*10+i];if(im)im[a]=max(im[a],im[b]);for(const t of ring[b]){if(ring[a].has(t)){alive[t]=0;left--;for(let k=0;k<3;k++)ring[T[t*3+k]].delete(t);}else{for(let k=0;k<3;k++)if(T[t*3+k]===b)T[t*3+k]=a;ring[a].add(t);}}ring[b]=new Set();ver[a]++;ver[b]++;for(const v of near(a))v<a?edge(v,a):edge(a,v);}
   const map=new Map(),V=[],I=[];for(let t=0;t<alive.length;t++)if(alive[t])for(let k=0;k<3;k++){const v=T[t*3+k];if(!map.has(v)){map.set(v,map.size);V.push(P[v*3],P[v*3+1],P[v*3+2]);}I.push(map.get(v));}return{P:Float64Array.from(V),T:Int32Array.from(I)};}
 
-export function make(name){const [f,b,h0,goals,weight,care]=parts[name],out=[];
+export function make(name){const [f,b,h0,goals,weight,care]=parts[name],out=[],list=name.startsWith('beast-')?herdNames:names;
   for(const goal of goals){solid=out.length>0;const h=solid?h0*1.35:h0,raw=surface(f,b,h);if(raw.P.length<30)throw Error(name+' came out empty');settle(f,raw.P,h);const m=thin(raw,goal,care);settle(f,m.P,h*1.2,2);const n=m.P.length/3,pos=new Int16Array(n*3),nor=new Int8Array(n*4),cut=new Int16Array(n*2),bi=new Uint8Array(n*4),bw=new Uint8Array(n*4);
     for(let i=0;i<n;i++){const p=[m.P[i*3],m.P[i*3+1],m.P[i*3+2]],g=grad(f,...p,h*.55);for(let k=0;k<3;k++){pos[i*3+k]=Math.round(p[k]*16000);nor[i*4+k]=Math.round(g[k]*127);}
       let ao=0,w=1;for(let q=1;q<6;q++){const s=(name==='head'||h<.004?.0065:.014)*q;ao+=w*max(0,s-f(p[0]+g[0]*s,p[1]+g[1]*s,p[2]+g[2]*s))/s;w*=.72;}nor[i*4+3]=Math.round(clamp(1-ao*.42)*127);
       const c=f.cut?f.cut(...p):[-.03,-.03];cut[i*2]=Math.round(clamp(c[0],-1,1)*32767);cut[i*2+1]=Math.round(clamp(c[1],-1,1)*32767);
-      const e=Object.entries(weight(p)).filter(q=>q[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,4),s=e.reduce((a,q)=>a+q[1],0);let l=255;e.forEach(([k,v],j)=>{const id=names.indexOf(k);if(id<0)throw Error('no bone '+k);const u=j===e.length-1?l:min(l,Math.round(v/s*255));l-=u;bi[i*4+j]=id;bw[i*4+j]=u;});}
+      const e=Object.entries(weight(p)).filter(q=>q[1]>.004).sort((a,b)=>b[1]-a[1]).slice(0,4),s=e.reduce((a,q)=>a+q[1],0);let l=255;e.forEach(([k,v],j)=>{const id=list.indexOf(k);if(id<0)throw Error('no bone '+k);const u=j===e.length-1?l:min(l,Math.round(v/s*255));l-=u;bi[i*4+j]=id;bw[i*4+j]=u;});}
     out.push({pos,nor,cut,bi,bw,idx:Uint16Array.from(m.T)});}
   return out;}
 

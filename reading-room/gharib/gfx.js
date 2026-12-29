@@ -159,7 +159,7 @@ const ca=new C(),cb=new C();const blend=(out,a,b,t)=>out.copy(ca.set(a)).lerp(cb
 
 export function createLight(scene){
   const sun=new T.DirectionalLight('#fff',3),sky=new T.HemisphereLight('#fff','#333',1.2),fill=[];
-  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const k=sun.shadow.camera;k.left=k.bottom=-46;k.right=k.top=46;k.near=1;k.far=260;sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;sun.shadow.radius=3;
+  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const k=sun.shadow.camera;k.left=k.bottom=-46;k.right=k.top=46;k.near=1;k.far=260;sun.shadow.bias=-.00018;sun.shadow.normalBias=.035;sun.shadow.radius=3;
   scene.add(sun,sun.target,sky);
   for(let i=0;i<4;i++){const p=new T.PointLight('#ffa24d',0,15,1.7);scene.add(p);fill.push(p);}
   const L={sun,sky,fill,exposure:1,hour:8,air:{density:.0045,fall:.03,base:0},tint:null,

@@ -95,7 +95,10 @@ People helped in side stories come to the hearing, and each one is an extra lamp
 ## How it looks, sounds and moves
 
 - **View.** Moving the mouse turns the view. No button is held. Q and R turn it from the keyboard.
-- **Characters.** Heads, hands, hats and clothes are sculpted by `tools/gharib-folk.mjs` into `folk.bin` and moved by 46 bones (`bones.js`). `cast.js` gives each face its own nose, jaw, cheeks and age.
+- **Characters.** Heads, hands, hats and clothes are sculpted by `tools/gharib-folk.mjs` into `folk.bin` and moved by 66 bones (`bones.js`): shoulders, elbows, wrists, fingers, a three-part back, knees, toes, and four panels of robe that follow the thighs. `cast.js` gives each face its own nose, jaw, cheeks and age.
+- **Steps.** A foot that stands stays where it is until its next step, and is laid on the slope or stair under it (`tread` in `people.js`). The body is carried by the legs, and the sound of a step plays when a foot lands.
+- **Animals.** The camel, donkey, goat, sheep and cat are sculpted too, on 30 bones each, and step by the same rule with gaits of their own. A rider sits on the saddle wherever it goes. After changing any list of bones run `node tools/gharib-folk.mjs`, or the skins hang on the wrong ones.
+- **Boats.** The sea is one flat sheet. A cover that is never drawn lies under each boat's rim and keeps the water out of it (`lid` in `kit.js`). Boats ride the same waves the water shows (`swell` in `world.js`).
 - **Voices.** In Microsoft Edge each character speaks Arabic with a voice of their own, at the pitch and pace of their age. Edge makes these voices on Microsoft's servers, so the character's line is sent there. The player's name never is. Browsers without Arabic voices, such as Brave, get a voice without words. Verses, hadith and dhikr are never read by the machine. The menu turns voices off.
 - **One speaker at a time.** Only one script holds the word (`voice` in `story.js`). Whoever takes it must give it back through `free()`: a word that was kept is what once froze the game.
 
@@ -120,7 +123,7 @@ People helped in side stories come to the hearing, and each one is an extra lamp
 | `cast.js` | How each person looks and sounds |
 | `story.js` | The stage directions the tales are written in (`go`, `talk`, `lines`, `duel`, `learn`), the notebook, map and menu |
 | `games.js`, `games2.js` | The playable tasks: water, goats, lanterns, stars, slide, race, sailing, rooftops, puzzles. Then: cave, shafts, pulling, ledgers, lighthouse, water maps, flood, fishing, kite, mosaic |
-| `folk.bin`, `bones.js` | The sculpted people (built file) and their skeleton |
+| `folk.bin`, `bones.js` | The sculpted people and animals (built file) and their skeletons |
 | `voice.js` | Who speaks with which voice, and the voice without words |
 | `lands.js`, `kit.js`, `shape.js`, `people.js` | The six lands and the parts they are built from |
 | `world.js`, `gfx.js`, `play.js`, `sound.js`, `ui.js`, `main.js` | Ground and walls, light and water, moving and camera, sounds, screen, start-up |
@@ -134,13 +137,13 @@ People helped in side stories come to the hearing, and each one is an extra lamp
 
 | Command | What it proves |
 | --- | --- |
-| `node --test tests/gharib.test.mjs` | Texts and gradings match the pages, answers exist, sums come out |
+| `node --test tests/gharib.test.mjs` | Texts and gradings match the pages, answers exist, sums come out, every skin hangs on bones that exist |
 | `node tests/gharib-play.mjs` | A bot plays every chapter and side story in hidden Edge (0 is chapter 1, 5 is the ending of the first part, 6 to 8 are chapters 6 to 8). Add numbers or side story ids to play only some, `--girl`, or `--clumsy` to answer wrongly first |
 | `node tests/gharib-walk.mjs` | Every place the bot was sent to, and every hidden page, can be reached on foot. Run the bot first: it writes the places down |
-
+| `node tests/gharib-stand.mjs` | In every land and at the opening of every mission, people and animals stand on the ground, clear of walls and of each other |
 | `node tests/gharib-freeze.mjs` | The cases that once froze a conversation, then a careless player who presses anything at any time |
 | `node tests/gharib-voice.mjs` | Every character has a voice of their own, the mouth moves, and no quoted text is read aloud |
 
-The bot jumps from goal to goal, so after moving a building or a goal run both.
+The bot jumps from goal to goal, so after moving a building or a goal run the first three browser checks.
 
 Three.js r170 is included as `three.module.min.js` under its MIT licence (`three.LICENSE`). Everything else, models and sounds included, is made by the code here.
